@@ -263,6 +263,7 @@ p {
 	flex-direction: column;
 	height: 100vh;
 	font-family: var(--font-family);
+	font-variant-numeric: tabular-nums;
 	margin: 0 !important;
 	color: var(--text-color);
 	overflow: hidden; /* Prevent body scroll - scroll happens in .scroll-wrapper */

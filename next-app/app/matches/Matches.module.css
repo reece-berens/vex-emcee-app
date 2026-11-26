@@ -9,6 +9,15 @@
 .page {
 }
 
+/* Ramps between the global 768px and 1024px steps, so the cards resize smoothly */
+.page :global(.layout-content) {
+	max-width: clamp(600px, 600px + (100vw - 768px) * 0.78125, 800px);
+}
+
+.page :global(.cardback) {
+	padding-inline: clamp(var(--space-lg), var(--space-lg) + (100vw - 600px) * 0.0476, var(--space-xl));
+}
+
 .pageTitle {
 	color: var(--background-color3);
 }
@@ -30,10 +39,12 @@
 	height: 250px;
 }
 
+/* Size container for the card layout */
 .cardGrid {
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-md);
+	container-type: inline-size;
 }
 
 /* display: flex would otherwise win over the hidden attribute */
@@ -89,6 +100,18 @@
 	}
 }
 
+/* Sizes will scale with the card width */
+.card,
+.skeletonCard {
+	--card-pad: clamp(8px, 5.2px + 0.9cqi, 12px);
+	--card-text: clamp(16px, 14.6px + 0.45cqi, 18px);
+	--card-small: clamp(14px, 13.3px + 0.23cqi, 15px);
+	--card-label: clamp(12px, 11.3px + 0.23cqi, 13px);
+	--card-score: clamp(24px, 18.4px + 1.8cqi, 32px);
+	--card-side-room: calc((100cqi - 2 * var(--card-pad) - 2 * var(--space-sm) - 5.06 * var(--card-score)) / 2);
+	--card-side: min(22.5cqi, var(--card-side-room));
+}
+
 .card {
 	display: flex;
 	flex-direction: column;
@@ -96,22 +119,22 @@
 	background-color: var(--background-color1-transparent);
 }
 
+/* Match name on the left, then the time or LIVE or scored check on the right */
 .topRow {
 	height: 24px;
-	display: grid;
+	display: flex;
 	align-items: center;
-	grid-template-columns: 1fr 1fr;
-	padding: var(--space-xs) var(--space-md);
+	gap: var(--space-sm);
+	padding: var(--space-xs) var(--card-pad);
 	border-bottom: 1px solid var(--primary-color-transparent);
 	background-color: var(--background-color3);
 }
 
-.topRow.timeIncluded {
-	grid-template-columns: 1fr 1fr 1fr;
-}
-
 .matchName {
+	flex: 1;
+	min-width: 0;
 	font-family: var(--font-display);
+	font-size: var(--card-text);
 	font-weight: 600;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -119,15 +142,15 @@
 }
 
 .scheduled {
-	display: flex;
-	justify-content: center;
-	align-items: center;
 	font-family: var(--font-display);
-	font-size: var(--font-size-sm);
+	font-size: var(--card-small);
+	white-space: nowrap;
 	color: var(--text-muted);
+    font-weight: 500;
 }
 
 .statusWrapper {
+	flex: none;
 	display: flex;
 	justify-content: flex-end;
 	align-items: center;
@@ -173,163 +196,215 @@
 	}
 }
 
-/* VS Wrapper (VS, WIN, TIE) - only shows on tablet size or larger */
-.vsWrapper {
-	display: none;
+/* ============================================
+   ALLIANCES
+   ============================================ */
+
+/* [ red teams | red score | blue score | blue teams ] */
+.alliances {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+	column-gap: 0;
 }
 
-@media (min-width: 768px) {
-	.vsWrapper {
-		position: absolute;
-		align-self: center;
-		justify-self: center;
-		display: flex;
-		align-items: center;
-		gap: var(--space-xs);
-		padding: var(--space-sm);
-	}
-}
-
-.vsText {
-	font-size: var(--font-size-sm);
-	font-weight: 500;
-	color: var(--text-muted);
-}
-
-/* .vsText.redWin {
-	color: var(--accent-red);
-}
-
-.vsText.blueWin {
-	color: var(--accent-blue);
-}
-
-.vsText.tie {
-	color: var(--ui-purple-dark);
-} */
-
-.middleRow {
-	display: flex;
+.allianceRow {
+	display: grid;
+	grid-template-columns: subgrid;
 	align-items: center;
-	padding: var(--space-xs);
+	column-gap: var(--space-sm);
+	padding-bottom: var(--card-pad);
 }
 
-/* Each half is a size container, so the team numbers can shrink to fit it on one line */
-.alliance {
+.allianceRow.red {
+	grid-column: 1 / 3;
+	padding-left: var(--card-pad);
+}
+
+.allianceRow.blue {
+	grid-column: 3 / 5;
+	padding-right: var(--card-pad);
+}
+
+/* The flag and the teams */
+.side {
+	grid-row: 1;
+	align-self: start;
 	display: flex;
-	justify-content: center;
-	align-items: center;
+	flex-direction: column;
 	gap: var(--space-xs);
-	padding: var(--space-xs);
-	flex: 1;
-	min-width: 0;
-	container-type: inline-size;
+	width: var(--card-side);
+	max-width: 100%;
 }
 
-/* 10cqi keeps two six-character team numbers on one line in a 320px-wide screen */
-.teamRed,
-.teamBlue {
-	font-family: var(--font-display);
-	font-size: clamp(11px, 10cqi, 16px);
-	font-weight: 600;
+.red .side {
+	grid-column: 1;
+	justify-self: start;
+}
+
+.blue .side {
+	grid-column: 2;
+	justify-self: end;
+}
+
+/* A flag from the card edge with a sloped end */
+.allianceName {
+	position: relative;
 	white-space: nowrap;
+	text-align: center;
+	font-family: var(--font-display);
+	font-size: var(--card-label);
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
 	color: var(--background-color3);
-	border-radius: var(--border-radius-label);
-	padding: 1px 0.5em;
+	padding-block: 1px;
 }
 
-.teamRed {
+.red .allianceName {
+	margin-left: calc(-1 * var(--card-pad));
+	padding-left: var(--card-pad);
 	background-color: var(--accent-red);
 }
 
-.teamBlue {
+.blue .allianceName {
+	margin-right: calc(-1 * var(--card-pad));
+	padding-right: var(--card-pad);
 	background-color: var(--accent-blue);
 }
 
-/* Two equal columns, so each score is centered under its alliance whatever its width */
-.bottomRow {
-	position: relative;
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	justify-items: center;
-	align-items: center;
-	padding: 0px var(--space-xs) var(--space-xs);
+.allianceName::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 1.35em;
+	background-color: inherit;
 }
 
+.red .allianceName::after {
+	left: 100%;
+	clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.blue .allianceName::after {
+	right: 100%;
+	clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+/* Teams are stacked on narrow cards or one line on wider ones (below) */
+.teams {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0 var(--space-md);
+}
+
+.team {
+	font-family: var(--font-display);
+	font-size: var(--card-text);
+	font-weight: 600;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+
+/* Score is padded on the inner side for the winner arrow */
 .score {
 	position: relative;
+	grid-row: 1;
+	min-width: 2.5ch;
 	font-family: var(--font-display);
-	font-size: var(--font-size-hero);
+	font-size: var(--card-score);
 	font-weight: 600;
-	text-align: center;
-	padding-inline: var(--space-xxs);
-	padding-bottom: 1px;
-	border-bottom: 3px solid transparent;
 }
 
-.score.tieLine {
-	border-bottom-color: var(--ui-purple-dark);
+.red .score {
+	grid-column: 2;
+	padding-right: 0.5em;
+	text-align: right;
 }
 
-.score.winLine {
-	border-bottom-color: var(--ui-green);
+.blue .score {
+	grid-column: 1;
+	padding-left: 0.5em;
+	text-align: left;
 }
 
-/* Winner and Tie pill, centered between the scores. Positioned outside the flow, so the scores stay centered under their teams */
-.resultTag {
+.winner .score {
+	font-weight: 800;
+}
+
+/* Centered in the whole area below the header (the row's bottom padding included) */
+.score {
+	top: calc(var(--card-pad) / 2);
+}
+
+/* "=" between the two scores on a tie, hidden from screen readers (who hear "tie") */
+.red.tie .score::after {
+	content: "=" / "";
 	position: absolute;
 	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
-	display: inline-flex;
-	align-items: center;
-	gap: var(--space-xs);
-	font-family: var(--font-display);
-	font-size: var(--font-size-xs);
-	font-weight: 500;
+	right: 0;
+	transform: translate(50%, -50%);
+	font-size: 0.6em;
+	font-weight: 700;
 	line-height: 1;
-	letter-spacing: 0.5px;
-	text-transform: uppercase;
-	white-space: nowrap;
-	color: var(--background-color3);
-	border-radius: var(--border-radius-label);
-	/* Letter spacing adds 0.5px after the last letter, so the left side gets 0.5px more to match.
-	   Capital letters are sitting slightly high in the line, so the top gets 0.5px more too. */
-	padding: 3.5px var(--space-xs) 2.5px calc(var(--space-xs) + 0.5px);
 }
 
-.tieTag {
-	background-color: var(--ui-purple-dark);
+.noScore {
+	display: inline-block;
+	width: 1.352em;
+	text-align: center;
 }
 
-.winnerTag {
-	background-color: var(--ui-green);
-}
-
-/* Arrow inside the Winner pill, on the side of the winning score */
-.winnerTag::before {
+/* Arrow pointing at the winning score */
+.winner .score::after {
 	content: "";
-	border-block: 4px solid transparent;
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	border-block: 0.21em solid transparent;
 }
 
-.winnerTag.pointLeft::before {
-	border-right: 5px solid currentColor;
+.red.winner .score::after {
+	right: 0;
+	border-right: 0.25em solid currentColor;
 }
 
-.winnerTag.pointRight::before {
-	order: 1;
-	border-left: 5px solid currentColor;
+.blue.winner .score::after {
+	left: 0;
+	border-left: 0.25em solid currentColor;
+}
+
+@container (min-width: 525px) {
+	.card,
+	.skeletonCard {
+		--card-side: min(32cqi, var(--card-side-room) - 1.35 * var(--card-label));
+	}
+
+	.teams {
+		flex-direction: row;
+		justify-content: center;
+	}
 }
 
 /* ============================================
    SKELETON LOADING
    ============================================ */
 
+/* Same height as a card: header, flag, gap, team lines, bottom padding */
 .skeletonCard {
-	height: 111px;
+	--team-lines: 2;
+	height: calc(33px + var(--card-label) * 1.3 + 2px + var(--space-xs) + var(--card-text) * 1.3 * var(--team-lines) + var(--card-pad));
 	background: linear-gradient(90deg, rgba(0, 0, 0, 0.09) 25%, rgba(0, 0, 0, 0.06) 50%, rgba(0, 0, 0, 0.09) 75%);
 	background-size: 200% 100%;
 	border-radius: var(--border-radius);
+}
+
+@container (min-width: 525px) {
+	.skeletonCard {
+		--team-lines: 1;
+	}
 }
 
 @media (prefers-reduced-motion: no-preference) {

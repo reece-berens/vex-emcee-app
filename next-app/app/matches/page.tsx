@@ -3,8 +3,6 @@
  *
  * The match list for the registered event, in the server's order, under headings:
  * the latest results, then what's up next, then earlier results (closed to start).
- * Each card shows the match name and time, both alliances' teams and scores,
- * and opens the match screen.
  *
  * This page is only accessible after event registration
  * (controlled by eventRegistered state in AppWrapper).
@@ -26,7 +24,12 @@ type Match = VEXEmcee.API.Objects.MatchList.V5RC;
 // Unplayed matches come with 0 for both scores, which would look and sound like a 0 to 0 result
 const noScore = (
 	<>
-		<span aria-hidden="true">-</span>
+		<span
+			aria-hidden="true"
+			className={styles.noScore}
+		>
+			-
+		</span>
 		<span className="sr-only">no score yet</span>
 	</>
 );
@@ -69,25 +72,58 @@ export default function Matches() {
 
 	const groups = groupMatches(matches);
 
+	/**
+     * Renders one half of the card per alliance.
+	 */
+	const renderAlliance = (match: Match, color: "red" | "blue") => {
+		const alliance = color === "red" ? match.Red : match.Blue;
+		const won = match.Scored && (color === "red" ? match.RedWin : match.BlueWin);
+		const tied = match.Scored && match.Tie;
+
+		return (
+			<div className={`${styles.allianceRow} ${styles[color]} ${won ? styles.winner : ""} ${tied ? styles.tie : ""}`}>
+				<span className={styles.side}>
+					<span className={styles.allianceName}>{color === "red" ? "Red" : "Blue"}</span>
+					<span className={styles.teams}>
+						{alliance.TeamNumbers.map((team) => (
+							<span
+								key={team}
+								className={styles.team}
+							>
+								{team}
+							</span>
+						))}
+					</span>
+				</span>
+				<span className={styles.score}>
+					{match.Scored ? alliance.Score : noScore}
+					{won && <span className="sr-only">, winner</span>}
+					{tied && <span className="sr-only">, tie</span>}
+				</span>
+			</div>
+		);
+	};
+
 	const renderCard = (match: Match) => (
 		<Link
 			key={match.Key}
 			href={`/match/${match.Key}`}
 			className={`card ${styles.card}`}
 		>
-			<div className={`${styles.topRow} ${match.Scheduled ? styles.timeIncluded : ""}`}>
+			<div className={styles.topRow}>
 				<span className={styles.matchName}>{matchLabelFromKey(match.Key) ?? match.MatchName}</span>
-				{match.Scheduled && (
-					<span className={styles.scheduled}>
-						{new Date(match.Scheduled).toLocaleTimeString("en-US", {
-							hour: "numeric",
-							minute: "2-digit",
-							hour12: true,
-						})}
-					</span>
-				)}
 
 				<div className={styles.statusWrapper}>
+					{/* Time, only until the match starts */}
+					{!match.Scored && !match.Started && match.Scheduled && (
+						<span className={styles.scheduled}>
+							{new Date(match.Scheduled).toLocaleTimeString("en-US", {
+								hour: "numeric",
+								minute: "2-digit",
+								hour12: true,
+							})}
+						</span>
+					)}
 					{/* COMPLETED status */}
 					{match.Scored && (
 						<svg
@@ -111,108 +147,9 @@ export default function Matches() {
 					{!match.Scored && match.Started && <span className={styles.liveText}>LIVE</span>}
 				</div>
 			</div>
-			<div>
-				<div className={styles.middleRow}>
-					<div className={styles.alliance}>
-						<span className="sr-only">Red alliance</span>
-						{match.Red.TeamNumbers.map((team) => (
-							<span
-								key={team}
-								className={styles.teamRed}
-							>
-								{team}
-							</span>
-						))}
-					</div>
-					<div className={styles.alliance}>
-						<span className="sr-only">Blue alliance</span>
-						{match.Blue.TeamNumbers.map((team) => (
-							<span
-								key={team}
-								className={styles.teamBlue}
-							>
-								{team}
-							</span>
-						))}
-					</div>
-				</div>
-				<div className={styles.vsWrapper}>
-					{/* {match.RedWin && (
-						<>
-							<svg
-								data-slot="icon"
-								fill="var(--accent-red)"
-								viewBox="0 0 24 24"
-								xmlns="http://www.w3.org/2000/svg"
-								aria-hidden="true"
-								height="20"
-								width="20"
-							>
-								<path
-									clipRule="evenodd"
-									fillRule="evenodd"
-									d="M11.03 3.97a.75.75 0 0 1 0 1.06l-6.22 6.22H21a.75.75 0 0 1 0 1.5H4.81l6.22 6.22a.75.75 0 1 1-1.06 1.06l-7.5-7.5a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 0 1 1.06 0Z"
-								></path>
-							</svg>
-							<span className={[styles.vsText, styles.redWin].join(" ")}>
-								WIN
-							</span>
-						</>
-					)}
-					{match.BlueWin && (
-						<>
-							<span className={[styles.vsText, styles.blueWin].join(" ")}>
-								WIN
-							</span>
-							<svg
-								data-slot="icon"
-								fill="var(--accent-blue)"
-								viewBox="0 0 24 24"
-								xmlns="http://www.w3.org/2000/svg"
-								aria-hidden="true"
-								height="20"
-								width="20"
-							>
-								<path
-									clipRule="evenodd"
-									fillRule="evenodd"
-									d="M12.97 3.97a.75.75 0 0 1 1.06 0l7.5 7.5a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 1 1-1.06-1.06l6.22-6.22H3a.75.75 0 0 1 0-1.5h16.19l-6.22-6.22a.75.75 0 0 1 0-1.06Z"
-								></path>
-							</svg>
-						</>
-					)}
-					{match.Tie && (
-						<span className={[styles.vsText, styles.tie].join(" ")}>TIE</span>
-					)}
-					{!match.Scored && <span className={styles.vsText}>VS</span>}*/}
-					<span className={styles.vsText}>VS</span>
-				</div>
-				<div className={styles.bottomRow}>
-					<span
-						className={`${styles.score} ${match.Scored && match.Tie ? styles.tieLine : ""} ${match.Scored && match.RedWin ? styles.winLine : ""}`}
-					>
-						<span className="sr-only">Red </span>
-						{match.Scored ? match.Red.Score : noScore}
-					</span>
-
-					{match.Scored && match.Tie && <span className={`${styles.resultTag} ${styles.tieTag}`}>Tie</span>}
-
-					{match.Scored && (match.RedWin || match.BlueWin) && (
-						<span
-							className={`${styles.resultTag} ${styles.winnerTag} ${match.RedWin ? styles.pointLeft : styles.pointRight}`}
-						>
-							<span aria-hidden="true">Winner</span>
-							<span className="sr-only">{match.RedWin ? "Red wins" : "Blue wins"}</span>
-						</span>
-					)}
-
-					<span
-						className={`${styles.score} ${match.Scored && match.Tie ? styles.tieLine : ""} ${match.Scored && match.BlueWin ? styles.winLine : ""}`}
-					>
-						<span className="sr-only">Blue </span>
-						{match.Scored ? match.Blue.Score : noScore}
-					</span>
-				</div>
+			<div className={styles.alliances}>
+				{renderAlliance(match, "red")}
+				{renderAlliance(match, "blue")}
 			</div>
 		</Link>
 	);
