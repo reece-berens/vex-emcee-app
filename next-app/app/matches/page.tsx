@@ -83,7 +83,10 @@ export default function Matches() {
 		return (
 			<div className={`${styles.allianceRow} ${styles[color]} ${won ? styles.winner : ""} ${tied ? styles.tie : ""}`}>
 				<span className={styles.side}>
-					<span className={styles.allianceName}>{color === "red" ? "Red" : "Blue"}</span>
+					<span className={styles.allianceName}>
+						{color === "red" ? "Red" : "Blue"}
+						<span className={styles.allianceWord}> Alliance</span>
+					</span>
 					<span className={styles.teams}>
 						{alliance.TeamNumbers.map((team) => (
 							<span

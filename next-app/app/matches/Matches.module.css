@@ -246,9 +246,10 @@
 	justify-self: end;
 }
 
-/* A flag from the card edge with a sloped end */
+/* A flag from the card edge with a sloped end, as one shape so the slope meets the top edge cleanly.
+   The extra inner padding is the slope, and the matching negative margin keeps the layout in place. */
 .allianceName {
-	position: relative;
+	--slope: 1.35em;
 	white-space: nowrap;
 	text-align: center;
 	font-family: var(--font-display);
@@ -263,33 +264,24 @@
 
 .red .allianceName {
 	margin-left: calc(-1 * var(--card-pad));
+	margin-right: calc(-1 * var(--slope));
 	padding-left: var(--card-pad);
+	padding-right: var(--slope);
 	background-color: var(--accent-red);
+	clip-path: polygon(0 0, 100% 0, calc(100% - var(--slope)) 100%, 0 100%);
 }
 
 .blue .allianceName {
 	margin-right: calc(-1 * var(--card-pad));
+	margin-left: calc(-1 * var(--slope));
 	padding-right: var(--card-pad);
+	padding-left: var(--slope);
 	background-color: var(--accent-blue);
+	clip-path: polygon(0 0, 100% 0, 100% 100%, var(--slope) 100%);
 }
 
-.allianceName::after {
-	content: "";
-	position: absolute;
-	top: 0;
-	bottom: 0;
-	width: 1.35em;
-	background-color: inherit;
-}
-
-.red .allianceName::after {
-	left: 100%;
-	clip-path: polygon(0 0, 100% 0, 0 100%);
-}
-
-.blue .allianceName::after {
-	right: 100%;
-	clip-path: polygon(0 0, 100% 0, 100% 100%);
+.allianceWord {
+	display: none;
 }
 
 /* Teams are stacked on narrow cards or one line on wider ones (below) */
@@ -385,6 +377,10 @@
 	.teams {
 		flex-direction: row;
 		justify-content: center;
+	}
+
+	.allianceWord {
+		display: inline;
 	}
 }
 
