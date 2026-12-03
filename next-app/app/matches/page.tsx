@@ -99,7 +99,13 @@ export default function Matches() {
 					</span>
 				</span>
 				<span className={styles.score}>
-					{match.Scored ? alliance.Score : noScore}
+					<span
+						className={styles.marker}
+						aria-hidden="true"
+					>
+						{won && <span className={styles.winTag}>W</span>}
+					</span>
+					<span className={styles.points}>{match.Scored ? alliance.Score : noScore}</span>
 					{won && <span className="sr-only">, winner</span>}
 					{tied && <span className="sr-only">, tie</span>}
 				</span>
@@ -152,6 +158,12 @@ export default function Matches() {
 			</div>
 			<div className={styles.alliances}>
 				{renderAlliance(match, "red")}
+				<span
+					className={styles.vs}
+					aria-hidden="true"
+				>
+					{match.Scored && match.Tie ? <span className={styles.tieTag}>Tie</span> : "VS"}
+				</span>
 				{renderAlliance(match, "blue")}
 			</div>
 		</Link>
