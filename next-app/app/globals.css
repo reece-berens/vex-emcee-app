@@ -39,19 +39,11 @@
 	/* --------------------------------------------
 	   Background Colors
 	   -------------------------------------------- */
-	--background-color1: #e8e6e3; /* Light gray - main bg */
-	--background-color2: #cccccc; /* Medium gray - card backs */
-	--background-color3: #f7f6f4; /* Lightest - cards, inputs */
+	--background-color1: #f0ebe5; /* Cream - main bg */
+	--background-color2: #d9d4cc; /* Darker cream - card backs */
+	--background-color3: #faf8f5; /* Lightest - cards, inputs */
 	--background-color1-transparent: rgba(232, 230, 227, 0.5); /* For frosted glass effect */
 	--background-very-transparent: rgba(255, 255, 255, 0.2); /* Subtle overlays */
-
-	--background-color1: #f0ebe5; /* Warmer cream instead of #e8e6e3 */
-	--background-color2: #d9d4cc; /* Warmer divider instead of #cccccc */
-	--background-color3: #faf8f5; /* Warmer white instead of #f7f6f4 */
-
-	/* --background-color1: #f5f2ea;
-	--background-color2: #e6e3db; or #d8d5cd
-	--background-color3: #ffffff; */
 
 	/* --------------------------------------------
 	   Semantic Colors
@@ -62,7 +54,7 @@
 	   Purple UI Palette
 	   Used for interactive elements (buttons, links, focus states)
 	   -------------------------------------------- */
-	--ui-purple-light: #f8f6fb; /* Hover backgrounds, subtle highlightss */
+	--ui-purple-light: #f8f6fb; /* Hover backgrounds, subtle highlights */
 	--ui-purple: #7958ae; /* Primary accent - buttons, links. 5.19:1 with --background-color3 text on it */
 	--ui-purple-dark: #7958ae; /* Strong emphasis - active states. Same purple, so every purple in the app matches */
 	--ui-purple-disabled: #a8a4c9; /* Disabled button state */
@@ -74,8 +66,7 @@
 	--accent-red: #d4042b; /* Red alliance. 4.6:1 on --background-color1, 5.45:1 with white text on it */
 	--accent-blue: #0167cc; /* Blue alliance. 4.65:1 on --background-color1, 5.51:1 with white text on it */
 
-	/* The original brighter colors, only for things that blend them and have no text on top
-	   (the page background and the Teams search ring) */
+	/* Brighter versions for the page background and the Teams search ring, which have no text on them */
 	--gradient-red: #ff0035;
 	--gradient-blue: #0a84ff;
 	--gradient-purple: #8b6bc2;
@@ -84,7 +75,7 @@
 	   Status Colors
 	   Colors used for match success or other statuses
 	   -------------------------------------------- */
-	--ui-green: #237a3b; /* 5.06:1 against --background-color3, which is what it sits on for both the text and the icons */
+	--ui-green: #237a3b; /* 5.06:1 on --background-color3 */
 	--ui-gold: gold;
 
 	/* --------------------------------------------
@@ -215,7 +206,7 @@ p {
 .text-white {
 	color: var(--background-color3);
 }
-/* Only to be used over a lighter background such as a cardback or actual solid background color  */
+/* Only on a light background, like a cardback */
 .text-error {
 	color: var(--error-color1);
 }
@@ -268,56 +259,7 @@ p {
 	color: var(--text-color);
 	overflow: hidden; /* Prevent body scroll - scroll happens in .scroll-wrapper */
 
-	/* ============================================
-	   BACKGROUND OPTIONS
-	   Uncomment ONE option at a time.
-	   ============================================ */
-
-	/*
-	 * OPTION 1: MORE PURPLE (Default - Light text, saturated purple/blue/red)
-	 * Full gradient with parallax blobs. Use with light text (text-white class).
-	 */
-	/* background-image:
-		url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E"),
-		radial-gradient(circle at 25% 25%, rgba(139, 107, 194, 0.8) 0%, transparent 60%),
-		radial-gradient(circle at 75% 75%, rgba(255, 0, 53, 0.7) 0%, transparent 55%),
-		radial-gradient(circle at 50% 10%, rgba(53, 149, 218, 0.6) 0%, transparent 50%),
-		radial-gradient(circle at 10% 80%, rgba(139, 107, 194, 0.5) 0%, transparent 45%),
-		linear-gradient(135deg, var(--ui-purple) 0%, var(--accent-blue) 50%, var(--accent-red) 100%);
-	background-size:
-		100px 100px,
-		200vw 200vh,
-		180vw 180vh,
-		160vw 160vh,
-		140vw 140vh,
-		100% 100%;
-	background-position:
-		0 0,
-		calc(-50vw + var(--scroll-x, 0px) * 2) calc(-50vh + var(--scroll-y, 0px)),
-		calc(-40vw - var(--scroll-x, 0px)) calc(-40vh - var(--scroll-y, 0px) * 1.5),
-		calc(-30vw + var(--scroll-x, 0px) * 0.5) calc(-30vh + var(--scroll-y, 0px) * 2),
-		calc(-20vw - var(--scroll-x, 0px) * 1.5) calc(-20vh - var(--scroll-y, 0px)),
-		center center; */
-
-	/*
-	 * OPTION 2: LIGHT MODE (Dark text, cream background with subtle blobs)
-	 * Use with dark text (text-color). Change cardback to use frosted glass.
-	 * Uncomment below and comment out Option 1 above.
-	 */
-	/* background-image:
-		url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E"),
-		radial-gradient(circle at 10% 15%, rgba(10, 132, 255, 0.55) 0%, transparent 40%),
-		radial-gradient(circle at 90% 85%, rgba(255, 0, 53, 0.5) 0%, transparent 40%),
-		radial-gradient(circle at 85% 20%, rgba(139, 107, 194, 0.25) 0%, transparent 30%);
-	background-color: #f0ebe5;
-	background-size: 100px 100px, 100% 100%, 100% 100%, 100% 100%;
-	background-position: 0 0, 0 0, 0 0, 0 0; */
-
-	/*
-	 * OPTION 3: BALANCED AND FLIPPED (Light text, less purple, more blue/red, red/blue gradient flipped horizontally)
-	 * Similar to current but with reduced purple. Use with light text.
-	 * Uncomment below and comment out Option 1 above.
-	 */
+	/* Noise texture over red, purple and blue blobs on a diagonal gradient */
 	background-image:
 		url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E"),
 		radial-gradient(circle at 75% 30%, rgba(10, 132, 255, 0.75) 0%, transparent 55%),
@@ -342,29 +284,35 @@ p {
 }
 
 /**
- * Fixed header with frosted glass effect
- * Opacity is controlled dynamically based on scroll position
+ * Fixed header. The title and the frosted background fade in separately as you scroll;
+ * the background fades through --header-bg (0 to 1)
  */
 .layout-header {
 	position: fixed;
 	top: 0;
 	left: 0;
 	right: 0;
-	height: 21px; /* Hard set height 54px - 1px border - 32px padding = 21px */
+	height: 22px; /* 54px total with the padding */
 	color: var(--text-color);
 	padding: var(--space-lg);
-	transition: background var(--transition);
 	text-align: center;
-
-	/* Frosted glass effect */
-	background: var(--background-color1-transparent);
-	-webkit-backdrop-filter: blur(20px) saturate(200%) brightness(1.1);
-	backdrop-filter: blur(20px) saturate(200%) brightness(1.1);
-
-	border-bottom: 1px solid var(--primary-color-transparent);
 	z-index: 100;
 	overflow: hidden;
 	flex-shrink: 0;
+}
+
+/* Frosted glass. The clip-path has to be here: on the header it would stop the blur from reaching the page */
+.layout-header::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	opacity: var(--header-bg, 1);
+	transition: background var(--transition);
+	background: var(--background-color1-transparent);
+	-webkit-backdrop-filter: blur(20px) saturate(200%) brightness(1.1);
+	backdrop-filter: blur(20px) saturate(200%) brightness(1.1);
+	border-bottom: 1px solid var(--primary-color-transparent);
 	clip-path: inset(0 0 0 0);
 }
 
@@ -392,9 +340,7 @@ p {
 	min-width: 0;
 	overflow-y: auto;
 
-	/* Space for the scrollbar is always reserved on both sides, so content
-	   never shifts when it appears and the content column stays centered.
-	   Phones use overlay scrollbars, which take no space. */
+	/* Reserve scrollbar space on both sides so content stays centered and doesn't shift (phones overlay theirs) */
 	scrollbar-gutter: stable both-edges;
 	scrollbar-width: thin;
 	scrollbar-color: var(--ui-purple-light) transparent;
@@ -442,7 +388,7 @@ p {
 	gap: var(--space-xs);
 	font-size: var(--font-size);
 	text-decoration: none;
-    font-family: inherit;
+	font-family: inherit;
 	cursor: pointer;
 	border: 1px solid transparent;
 	border-radius: var(--border-radius);
