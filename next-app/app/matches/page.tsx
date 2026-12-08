@@ -181,7 +181,7 @@ export default function Matches() {
 					Matches
 				</h1>
 				{loading && (
-					<section className={`cardback bg-transparent ${styles.section}`}>
+					<section className="cardback bg-transparent">
 						<p
 							className="sr-only"
 							role="status"
@@ -222,7 +222,7 @@ export default function Matches() {
 					</section>
 				)}
 				{!loading && !error && matches.length > 0 && (
-					<section className={`cardback bg-transparent ${styles.section}`}>
+					<section className="cardback bg-transparent">
 						{groups ? (
 							groups.map((group) => (
 								<MatchGroup

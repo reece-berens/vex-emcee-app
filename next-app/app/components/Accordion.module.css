@@ -3,7 +3,7 @@
  */
 
 .accordion {
-	margin-bottom: var(--space-lg);
+	margin-bottom: var(--pad-panel);
 	border: 1px solid transparent;
 	transition: border-color var(--transition);
 }

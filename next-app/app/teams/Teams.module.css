@@ -18,7 +18,7 @@
 }
 
 .pageTitle {
-	padding-inline: var(--space-lg);
+	padding-inline: var(--page-edge);
 	color: var(--background-color3);
 	margin-bottom: 0px;
 }
@@ -40,7 +40,7 @@
 	top: 54px;
 	z-index: 10;
 	padding: var(--space-lg) 0px;
-	padding-bottom: var(--space-xxl); /* Extra space for fade */
+	padding-bottom: 32px; /* Extra space for fade */
 	align-items: center;
 }
 
@@ -61,7 +61,7 @@
 	position: relative;
 	flex: 1;
 	border-radius: var(--border-radius-pill);
-	margin-inline: var(--space-lg);
+	margin-inline: var(--page-edge);
 }
 
 .searchInputWrapper::before {
@@ -115,7 +115,7 @@
 .searchInput {
 	position: relative;
 	z-index: 1;
-	padding: calc(var(--space-lg) + 1px) var(--space-lg) var(--space-lg) calc(var(--space-xxl) + 12px);
+	padding: calc(var(--space-lg) + 1px) var(--space-lg) var(--space-lg) 44px;
 	border-radius: var(--border-radius-pill);
 	background: var(--background-color3);
 	flex: 1;
@@ -145,8 +145,7 @@
 
 /** Section cardback that holds cardgrid */
 .section {
-	margin-inline: var(--space-xxl);
-	padding-block: var(--space-xl);
+	margin-inline: 32px;
 }
 
 .messageSection {
@@ -156,14 +155,14 @@
 	justify-content: center;
 	align-items: center;
 	height: 250px;
-	margin-inline: var(--space-xxl);
+	margin-inline: 32px;
 }
 
 /** List/grid of team cards */
 .cardGrid {
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-md);
+	gap: var(--gap);
 }
 
 /** Individual team card */

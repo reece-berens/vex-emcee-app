@@ -30,7 +30,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: var(--space-lg);
+	padding: var(--space-lg) var(--page-edge);
 	padding-bottom: var(--space-xl);
 }
 
@@ -83,7 +83,7 @@
 	align-items: center;
 	gap: var(--space-md);
 	margin-bottom: var(--space-lg);
-	padding-inline: var(--space-lg);
+	padding-inline: var(--page-edge);
 }
 
 .navButton {
@@ -111,7 +111,7 @@
 
 .teamHeader {
 	margin-bottom: var(--space-xl);
-	padding-inline: var(--space-lg);
+	padding-inline: var(--page-edge);
 }
 
 .teamName {
@@ -129,7 +129,7 @@
    SECTION WRAPPER (wraps accordions)
    ============================================ */
 .sectionWrapper {
-	padding-inline: var(--space-lg);
+	padding-inline: var(--page-edge);
 }
 
 /* ============================================
@@ -139,7 +139,7 @@
 .sectionContent {
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-md);
+	gap: var(--gap);
 }
 
 .subheader {
@@ -159,13 +159,13 @@
 .statRow {
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
-	gap: var(--space-md);
+	gap: var(--gap);
 }
 
 .statRowTriple {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
-	gap: var(--space-md);
+	gap: var(--gap);
 }
 
 /* ============================================
@@ -175,7 +175,7 @@
 .statCard {
 	background: var(--background-color3);
 	border-radius: var(--border-radius);
-	padding: var(--space-md);
+	padding: var(--pad-box);
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-xs);
@@ -227,7 +227,7 @@
 	align-items: center;
 	gap: var(--space-md);
 	margin-bottom: var(--space-lg);
-	padding-inline: var(--space-lg);
+	padding-inline: var(--page-edge);
 }
 
 .skeletonButton {
@@ -242,7 +242,7 @@
 
 .skeletonHeader {
 	margin-bottom: var(--space-xl);
-	padding-inline: var(--space-lg);
+	padding-inline: var(--page-edge);
 }
 
 .skeletonName {
@@ -257,9 +257,9 @@
 }
 
 .skeletonAccordion {
-	margin-inline: var(--space-lg);
-	margin-bottom: var(--space-lg);
-	padding: var(--space-lg);
+	margin-inline: var(--page-edge);
+	margin-bottom: var(--pad-panel);
+	padding: var(--pad-panel);
 	background: var(--background-color2);
 	border-radius: var(--border-radius-big);
 }
@@ -279,15 +279,15 @@
 .skeletonStatRow {
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
-	gap: var(--space-md);
-	margin-bottom: var(--space-md);
+	gap: var(--gap);
+	margin-bottom: var(--gap);
 }
 
 .skeletonStatRowTriple {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
-	gap: var(--space-md);
-	margin-bottom: var(--space-md);
+	gap: var(--gap);
+	margin-bottom: var(--gap);
 }
 
 .skeletonStatCard {
@@ -296,7 +296,7 @@
 
 .skeletonStatCardFull {
 	height: 80px;
-	margin-bottom: var(--space-md);
+	margin-bottom: var(--gap);
 }
 
 @keyframes shimmer {

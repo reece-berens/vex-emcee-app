@@ -30,7 +30,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: var(--space-lg);
+	padding: var(--space-lg) var(--page-edge);
 	padding-bottom: var(--space-xl);
 }
 
@@ -89,7 +89,7 @@
 	justify-content: center;
 	gap: var(--space-sm);
 	margin-bottom: var(--space-lg);
-	padding-inline: var(--space-lg);
+	padding-inline: var(--page-edge);
 }
 
 .matchTitle {
@@ -105,7 +105,7 @@
 
 .scoreSection {
 	margin-bottom: var(--space-xl);
-	padding-inline: var(--space-lg);
+	padding-inline: var(--page-edge);
 }
 
 .scoreRow {
@@ -218,7 +218,7 @@
 
 .allianceSection {
 	flex: 1;
-	padding-inline: var(--space-lg);
+	padding-inline: var(--page-edge);
 }
 
 .allianceHeader {
@@ -310,8 +310,8 @@
 	gap: var(--space-md);
 	background: var(--background-color2);
 	border-radius: var(--border-radius-big);
-	padding-top: var(--space-lg);
-	margin-bottom: var(--space-lg);
+	padding-top: var(--pad-panel);
+	margin-bottom: var(--pad-panel);
 	border-left: 4px solid;
 }
 
@@ -327,7 +327,7 @@
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-xs);
-	padding-inline: var(--space-lg);
+	padding-inline: var(--pad-panel);
 }
 
 .teamCardHeaderMain {
@@ -410,7 +410,7 @@
    SUMMARY STATS ROW
    ============================================ */
 .highlightsSection {
-	padding-inline: var(--space-lg);
+	padding-inline: var(--pad-panel);
 }
 
 .highlightsHeader {
@@ -431,7 +431,7 @@
 
 .summaryRow {
 	display: flex;
-	gap: var(--space-md);
+	gap: var(--gap);
 }
 
 .summaryBox {
@@ -464,7 +464,7 @@
 .statContent {
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-md);
+	gap: var(--gap);
 }
 
 .subheader {
@@ -492,13 +492,13 @@
 .statRow {
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
-	gap: var(--space-md);
+	gap: var(--gap);
 }
 
 .statCard {
 	background: var(--background-color3);
 	border-radius: var(--border-radius);
-	padding: var(--space-md);
+	padding: var(--pad-box);
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
@@ -605,12 +605,12 @@
 	background: var(--background-color2);
 	border-radius: var(--border-radius-big);
 	padding-block: var(--space-xl);
-	margin-bottom: var(--space-lg);
+	margin-bottom: var(--pad-panel);
 	border-left: 4px solid rgba(0, 0, 0, 0.06);
 }
 
 .skeletonHighlightsSection {
-	padding-inline: var(--space-lg);
+	padding-inline: var(--pad-panel);
 }
 
 .skeletonHighlightsHeader {

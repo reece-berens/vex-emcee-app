@@ -30,7 +30,7 @@ export default function MatchGroup({ title, count, defaultOpen = true, children 
 
 	return (
 		<section className={styles.group}>
-			<h2 className={styles.groupHeading}>
+			<h2 className={`panel-heading ${styles.groupHeading}`}>
 				<button
 					type="button"
 					className={styles.groupToggle}

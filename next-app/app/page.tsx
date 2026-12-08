@@ -129,7 +129,7 @@ export default function Home() {
 							    Program and Region selection
 							    ========================================== */}
 							<div className={styles.filtersSection}>
-								<h2 className="text-base text-bold text-white">Filter and Select Your Event</h2>
+								<h2 className="panel-heading text-base text-bold text-white">Filter and Select Your Event</h2>
 
 								{/* Program dropdown - fetches from API */}
 								<ApiDropdown

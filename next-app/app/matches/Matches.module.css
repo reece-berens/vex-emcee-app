@@ -22,10 +22,6 @@
    MATCH LIST
    ============================================ */
 
-.section {
-	padding-block: var(--space-xl);
-}
-
 .messageSection {
 	display: flex;
 	flex-direction: column;
@@ -39,7 +35,7 @@
 .cardGrid {
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-md);
+	gap: var(--gap);
 	container-type: inline-size;
 }
 
@@ -53,11 +49,15 @@
    ============================================ */
 
 .group + .group {
-	margin-top: var(--space-xl);
+	margin-top: var(--gap-section);
+}
+
+.group + .group .groupHeading {
+	padding-top: 0;
 }
 
 .groupHeading {
-	margin: 0 0 var(--space-sm);
+	margin: 0 0 var(--gap);
 }
 
 .groupToggle {
@@ -65,7 +65,7 @@
 	align-items: center;
 	gap: var(--space-sm);
 	width: 100%;
-	padding: var(--space-xs) 0;
+	padding: 0;
 	background: none;
 	border: none;
 	font-family: var(--font-family);

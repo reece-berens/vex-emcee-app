@@ -93,12 +93,11 @@
 	/* --------------------------------------------
 	   Border Radius
 	   -------------------------------------------- */
-	/* Panels have 16px of padding, so anything inside one gets 22 - 16 = 6px and the corners nest */
 	--border-radius-label: 3px; /* W, TIE, LIVE and other small tags */
-	--border-radius-input: 6px; /* Form inputs */
-	--border-radius: 6px; /* Cards, buttons, dropdowns, stat boxes */
+	--border-radius-input: 8px; /* Form inputs */
+	--border-radius: 8px; /* Cards, buttons, dropdowns, stat boxes */
 	--border-radius-big: 22px; /* Panels: cardbacks, accordions, team cards */
-	--border-radius-pill: 100px; /* Standalone controls: search, nav pill, back buttons */
+	--border-radius-pill: 100px; /* Search, nav pill, back buttons */
 
 	/* --------------------------------------------
 	   Spacing Scale
@@ -110,7 +109,13 @@
 	--space-md: 0.75rem; /* 12px */
 	--space-lg: 1rem; /* 16px */
 	--space-xl: 1.5rem; /* 24px */
-	--space-xxl: 2rem; /* 32px */
+
+	--page-edge: 14px;
+	--pad-panel: 14px; /* --border-radius-big - --border-radius */
+	--pad-card: 16px;
+	--pad-box: 12px;
+	--gap: 10px; /* Between list items, and below headings */
+	--gap-section: 24px;
 
 	/* --------------------------------------------
 	   Transitions
@@ -180,16 +185,9 @@ p {
 	margin-bottom: var(--space-lg);
 }
 
-.heading-secondary {
-	font-weight: 600;
-	color: var(--text-color);
-	margin-bottom: var(--space-md);
-}
-
-.heading-tertiary {
-	font-weight: 500;
-	color: var(--text-color);
-	margin-bottom: var(--space-sm);
+/* Section heading inside a panel, 20px from the panel's top edge */
+.panel-heading {
+	padding-top: calc(20px - var(--pad-panel));
 }
 
 /* Text modifiers */
@@ -352,7 +350,7 @@ p {
  * Adds padding and accounts for fixed header height
  */
 .layout-main {
-	padding-inline: var(--space-lg);
+	padding-inline: var(--page-edge);
 	padding-top: 54px; /* Height of header */
 }
 
@@ -670,8 +668,8 @@ input::placeholder {
 .cardback {
 	background: var(--background-color2);
 	border-radius: var(--border-radius-big);
-	padding: var(--space-lg);
-	margin-bottom: var(--space-xl);
+	padding: var(--pad-panel);
+	margin-bottom: var(--gap-section);
 	position: relative;
 }
 
@@ -687,7 +685,7 @@ input::placeholder {
 	background: var(--background-color3);
 	box-shadow: var(--shadow-default);
 	border-radius: var(--border-radius);
-	padding: var(--space-lg);
+	padding: var(--pad-card);
 	position: relative;
 	overflow: hidden;
 	cursor: pointer;

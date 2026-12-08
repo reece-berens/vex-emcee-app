@@ -21,7 +21,7 @@
 	height: 54px;
 	flex-shrink: 0; /* The scroll area is a flex column, so without this a long page squashes the row */
 	margin-bottom: -54px;
-	padding-inline: var(--space-lg);
+	padding-inline: var(--page-edge);
 	pointer-events: none; /* A label only, so it never blocks taps on what's underneath */
 }
 
