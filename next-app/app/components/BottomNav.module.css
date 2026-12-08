@@ -54,10 +54,6 @@
 	z-index: 100; /* Above the sliding pill */
 }
 
-.tab:hover:not(.disabled) {
-	/* color: var(--ui-purple-dark); */
-}
-
 /* Hover ghost effect - fades in behind the tab on hover */
 .tab::before {
 	content: "";
@@ -68,7 +64,7 @@
 	right: 10%;
 
 	background: var(--background-color3);
-	border-radius: var(--border-radius-big);
+	border-radius: var(--border-radius-pill);
 	box-shadow: var(--shadow-inset);
 
 	opacity: 0; /* Hidden by default */
@@ -77,9 +73,10 @@
 }
 
 /* Show ghost on hover (but not on active or disabled tabs) */
-.tab:hover:not(.disabled):not(.active)::before,
-.tab:focus-visible:not(.disabled):not(.active)::before {
-	opacity: 0.3;
+@media (hover: hover) {
+	.tab:hover:not(.disabled):not(.active)::before {
+		opacity: 0.3;
+	}
 }
 
 .tab.active {
@@ -143,6 +140,6 @@
 	right: 10%;
 
 	background: var(--background-color3);
-	border-radius: var(--border-radius-big);
+	border-radius: var(--border-radius-pill);
 	box-shadow: var(--shadow-inset);
 }

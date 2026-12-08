@@ -93,11 +93,12 @@
 	/* --------------------------------------------
 	   Border Radius
 	   -------------------------------------------- */
-	--border-radius-label: 6px; /* Team numbers, little labels */
-	--border-radius-input: 8px; /* Form inputs */
-	--border-radius: 12px; /* Cards, buttons */
-	--border-radius-big: 24px; /* Large containers */
-	--border-radius-pill: 100px; /* Pill shapes */
+	/* Panels have 16px of padding, so anything inside one gets 22 - 16 = 6px and the corners nest */
+	--border-radius-label: 3px; /* W, TIE, LIVE and other small tags */
+	--border-radius-input: 6px; /* Form inputs */
+	--border-radius: 6px; /* Cards, buttons, dropdowns, stat boxes */
+	--border-radius-big: 22px; /* Panels: cardbacks, accordions, team cards */
+	--border-radius-pill: 100px; /* Standalone controls: search, nav pill, back buttons */
 
 	/* --------------------------------------------
 	   Spacing Scale
@@ -396,14 +397,16 @@ p {
 	transition:
 		background var(--transition),
 		color var(--transition),
-		border-color var(--transition);
+		border-color var(--transition),
+		transform var(--transition);
 }
 
-.btn:is(:hover, :focus-visible) {
-	background: var(--ui-purple-light);
-	opacity: 0.9;
-	border-color: var(--primary-color);
-	color: var(--text-color);
+@media (hover: hover) {
+	.btn:hover {
+		background: var(--ui-purple-light);
+		border-color: var(--primary-color);
+		color: var(--text-color);
+	}
 }
 
 /* Button variants */
@@ -454,10 +457,12 @@ input::placeholder {
 	font-style: italic;
 }
 
-input:is(:hover, :focus-visible) {
-	background: var(--ui-purple-light);
-	box-shadow: var(--shadow-inset);
-	border-color: var(--primary-color);
+@media (hover: hover) {
+	input:hover {
+		background: var(--ui-purple-light);
+		box-shadow: var(--shadow-inset);
+		border-color: var(--primary-color);
+	}
 }
 
 /* ============================================
@@ -492,10 +497,12 @@ input:is(:hover, :focus-visible) {
 	align-items: center;
 }
 
-.custom-dropdown:is(:hover, :focus-visible) {
-	background-color: var(--ui-purple-light);
-	border: 1px solid var(--primary-color);
-	box-shadow: var(--shadow-inset);
+@media (hover: hover) {
+	.custom-dropdown:hover {
+		background-color: var(--ui-purple-light);
+		border: 1px solid var(--primary-color);
+		box-shadow: var(--shadow-inset);
+	}
 }
 
 /* Dropdown arrow icon */
@@ -558,9 +565,10 @@ input:is(:hover, :focus-visible) {
 	position: absolute;
 	top: calc(100% + 4px);
 	left: -1px;
-	width: calc(100%);
+	width: calc(100% + 2px);
 	background: var(--background-color3);
-	border: 1px solid var(--primary-color);
+	outline: 1px solid var(--primary-color);
+	outline-offset: -1px;
 	border-radius: var(--border-radius);
 	box-shadow: var(--shadow-focus);
 	z-index: 200;
@@ -603,9 +611,11 @@ input:is(:hover, :focus-visible) {
 	border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
-.dropdown-list li:is(:hover, :focus-visible) {
-	background: var(--ui-purple);
-	color: var(--background-color3);
+@media (hover: hover) {
+	.dropdown-list li:hover {
+		background: var(--ui-purple);
+		color: var(--background-color3);
+	}
 }
 
 .dropdown-list li:last-child {
@@ -624,18 +634,28 @@ input:is(:hover, :focus-visible) {
 	background: var(--background-color1);
 }
 
-/* Keyboard-focused or hovered item */
-.dropdown-item.focused,
-.dropdown-item:hover {
+/* Keyboard-focused item */
+.dropdown-item.focused {
 	background: var(--ui-purple);
 	color: var(--background-color3);
 }
 
-/* Selected AND focused/hovered */
-.dropdown-item.selected.focused,
-.dropdown-item.selected:hover {
+/* Selected AND focused */
+.dropdown-item.selected.focused {
 	background: var(--ui-purple-dark);
 	color: var(--background-color3);
+}
+
+@media (hover: hover) {
+	.dropdown-item:hover {
+		background: var(--ui-purple);
+		color: var(--background-color3);
+	}
+
+	.dropdown-item.selected:hover {
+		background: var(--ui-purple-dark);
+		color: var(--background-color3);
+	}
 }
 
 /* ============================================
@@ -671,17 +691,35 @@ input:is(:hover, :focus-visible) {
 	position: relative;
 	overflow: hidden;
 	cursor: pointer;
-	transition: all var(--transition);
+	transition:
+		background var(--transition),
+		box-shadow var(--transition),
+		transform var(--transition);
 }
 
-.card:is(:hover, :focus-visible) {
-	box-shadow: var(--shadow-hover);
-	background: var(--ui-purple-light);
+@media (hover: hover) {
+	.card:hover {
+		box-shadow: var(--shadow-hover);
+		background: var(--ui-purple-light);
+	}
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	.card:is(:hover, :focus-visible) {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.card:hover {
 		transform: translateY(-2px);
+	}
+}
+
+/* Pressed active state. Without motion it darkens whatever background the element has instead. */
+@media (prefers-reduced-motion: no-preference) {
+	:is(.card, .btn):active {
+		transform: scale(0.98);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:is(.card, .btn):active {
+		filter: brightness(0.95);
 	}
 }
 
@@ -702,13 +740,6 @@ a.card:focus {
    9. RESPONSIVE BREAKPOINTS
    ============================================
 */
-
-/* Tablet (768px+) */
-@media (min-width: 768px) {
-	.cardback {
-		padding-inline: var(--space-xl);
-	}
-}
 
 /* Desktop (1024px+) */
 @media (min-width: 1024px) {

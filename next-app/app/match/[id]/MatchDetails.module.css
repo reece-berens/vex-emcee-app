@@ -243,8 +243,10 @@
 	transition: opacity var(--transition);
 }
 
-.collapseButton:hover {
-	opacity: 0.7;
+@media (hover: hover) {
+	.collapseButton:hover {
+		opacity: 0.7;
+	}
 }
 
 .allianceHeader.red .collapseButton {
@@ -356,20 +358,38 @@
 	padding: var(--space-xs);
 	background: var(--background-color3);
 	border: 1px solid transparent;
-	border-radius: var(--border-radius);
+	border-radius: 50%;
 	color: var(--text-color);
 	cursor: pointer;
-	transition: all var(--transition);
+	transition:
+		background var(--transition),
+		border-color var(--transition),
+		transform var(--transition);
 }
 
-.teamLink:is(:hover, :focus-visible) {
-	border-color: var(--primary-color);
-	background: var(--ui-purple-light);
+@media (hover: hover) {
+	.teamLink:hover {
+		border-color: var(--primary-color);
+		background: var(--ui-purple-light);
+	}
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	.teamLink:is(:hover, :focus-visible) {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.teamLink:hover {
 		transform: translateY(-2px);
+	}
+}
+
+/* Same pressed state as cards and buttons (globals.css) */
+@media (prefers-reduced-motion: no-preference) {
+	.teamLink:active {
+		transform: scale(0.95);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.teamLink:active {
+		filter: brightness(0.95);
 	}
 }
 
@@ -515,17 +535,16 @@
 	border-radius: 0 !important;
 }
 
-.accordionTop:hover {
-	background: rgba(0, 0, 0, 0.02);
-}
-
 .accordionBottom {
 	margin-bottom: 0 !important;
 	border-radius: 0 0 var(--border-radius-big) var(--border-radius-big) !important;
 }
 
-.accordionBottom:hover {
-	background: rgba(0, 0, 0, 0.02);
+@media (hover: hover) {
+	.accordionTop:hover,
+	.accordionBottom:hover {
+		background: rgba(0, 0, 0, 0.02);
+	}
 }
 
 /* ============================================

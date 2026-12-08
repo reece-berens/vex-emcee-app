@@ -254,6 +254,13 @@ export default function AppWrapper({ children, footer }: { children: ReactNode; 
 		return () => element?.removeEventListener("scroll", handleScroll);
 	}, []);
 
+	/** safari only shows the active pressed state when the page listens for touches */
+	useEffect(() => {
+		const noop = () => {};
+		document.addEventListener("touchstart", noop, { passive: true });
+		return () => document.removeEventListener("touchstart", noop);
+	}, []);
+
 	return (
 		<RefreshContext.Provider value={{ key: refreshKey, trigger: triggerRefresh }}>
 			<ScrollContext.Provider value={scrollY}>

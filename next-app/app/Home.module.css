@@ -112,11 +112,12 @@
 	text-decoration: underline;
 }
 
-.clearButton:is(:hover, :focus-visible) {
-	background: none;
-	opacity: 1;
-	border: none;
-	color: var(--text-color);
+@media (hover: hover) {
+	.clearButton:hover {
+		background: none;
+		border: none;
+		color: var(--text-color);
+	}
 }
 
 /* ============================================

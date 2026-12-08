@@ -14,10 +14,6 @@
 	max-width: clamp(600px, 600px + (100vw - 768px) * 0.78125, 800px);
 }
 
-.page :global(.cardback) {
-	padding-inline: clamp(var(--space-lg), var(--space-lg) + (100vw - 600px) * 0.0476, var(--space-xl));
-}
-
 .pageTitle {
 	color: var(--background-color3);
 }

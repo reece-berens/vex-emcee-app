@@ -60,7 +60,7 @@
 	display: flex;
 	position: relative;
 	flex: 1;
-	border-radius: 999px;
+	border-radius: var(--border-radius-pill);
 	margin-inline: var(--space-lg);
 }
 
@@ -68,7 +68,7 @@
 	content: "";
 	position: absolute;
 	inset: -3px;
-	border-radius: 999px;
+	border-radius: var(--border-radius-pill);
 	background: conic-gradient(from var(--gradient-angle), var(--gradient-red), var(--gradient-blue), var(--gradient-red));
 	z-index: -1;
 	opacity: 0;
@@ -82,9 +82,15 @@
 	}
 }
 
-.searchInputWrapper:hover::before,
+/* The ring is this input's focus indicator so focus always shows it */
 .searchInputWrapper:focus-within::before {
 	opacity: 1;
+}
+
+@media (hover: hover) {
+	.searchInputWrapper:hover::before {
+		opacity: 1;
+	}
 }
 
 @keyframes rotate-gradient {
@@ -110,7 +116,7 @@
 	position: relative;
 	z-index: 1;
 	padding: calc(var(--space-lg) + 1px) var(--space-lg) var(--space-lg) calc(var(--space-xxl) + 12px);
-	border-radius: 999px;
+	border-radius: var(--border-radius-pill);
 	background: var(--background-color3);
 	flex: 1;
 	box-shadow: var(--shadow-focus);
@@ -121,10 +127,12 @@
 	outline: none;
 }
 
-.searchInput:is(:hover, :focus-visible) {
-	background: var(--ui-purple-light);
-	box-shadow: var(--shadow-focus);
-	border-color: transparent;
+@media (hover: hover) {
+	.searchInput:hover {
+		background: var(--ui-purple-light);
+		box-shadow: var(--shadow-focus);
+		border-color: transparent;
+	}
 }
 
 .searchInput::placeholder {

@@ -8,8 +8,10 @@
 	transition: border-color var(--transition);
 }
 
-.accordion:not(.noHoverBorder):has(.header:is(:hover, :focus-visible)) {
-	border-color: var(--primary-color);
+@media (hover: hover) {
+	.accordion:not(.noHoverBorder):has(.header:hover) {
+		border-color: var(--primary-color);
+	}
 }
 
 .header {
