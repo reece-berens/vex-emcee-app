@@ -105,7 +105,7 @@ export default function Matches() {
 					>
 						{won && <span className={styles.winTag}>W</span>}
 					</span>
-					<span className={styles.points}>{match.Scored ? alliance.Score : noScore}</span>
+					<span className={styles.points}>{match.Scored || match.Started ? alliance.Score : noScore}</span>
 					{won && <span className="sr-only">, winner</span>}
 					{tied && <span className="sr-only">, tie</span>}
 				</span>

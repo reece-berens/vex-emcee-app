@@ -450,8 +450,8 @@ export const buildTeamInfo = (teamId: number): VEXEmcee.API.Responses.GetTeamInf
 export const buildMatchList = (): VEXEmcee.API.Responses.GetMatchListResponse<VEXEmcee.API.Objects.MatchList.V5RC> => ({
 	...success,
 	Matches: SORTED_MATCHES.map((match, index) => {
-		const red = match.Result?.Red ?? 0;
-		const blue = match.Result?.Blue ?? 0;
+		const red = match.Result?.Red ?? match.Live?.Red ?? 0;
+		const blue = match.Result?.Blue ?? match.Live?.Blue ?? 0;
 		const scored = isScored(match);
 		return {
 			Key: matchKey(match),
@@ -476,8 +476,8 @@ export const buildMatchInfo = (key: string): VEXEmcee.API.Responses.GetMatchInfo
 	}
 
 	const match = SORTED_MATCHES[index];
-	const red = match.Result?.Red ?? 0;
-	const blue = match.Result?.Blue ?? 0;
+	const red = match.Result?.Red ?? match.Live?.Red ?? 0;
+	const blue = match.Result?.Blue ?? match.Live?.Blue ?? 0;
 	const scored = isScored(match);
 
 	return {

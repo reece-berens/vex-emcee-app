@@ -48,6 +48,8 @@ export interface DemoMatch {
 	Blue: [string, string];
 	/** Final scores, and which alliance won the autonomous period. Missing until the match is scored */
 	Result?: { Red: number; Blue: number; Auto: AllianceColor | "tie" };
+	/** Score so far for the match in progress (demo only) */
+	Live?: { Red: number; Blue: number };
 }
 
 export const EVENT_ID = 99001;
@@ -479,7 +481,7 @@ export const DEMO_MATCHES: DemoMatch[] = [
 	{ MatchNumber: 21, Red: ["26604E", "8204A"], Blue: ["60418V", "67021D"], Result: { Red: 57, Blue: 40, Auto: "red" } },
 	{ MatchNumber: 22, Red: ["418R", "6150W"], Blue: ["3912S", "1781H"], Result: { Red: 53, Blue: 56, Auto: "blue" } },
 	// Not scored yet. Q23 has started; the rest are upcoming
-	{ MatchNumber: 23, Red: ["31170C", "14882B"], Blue: ["45116F", "903Z"] },
+	{ MatchNumber: 23, Red: ["31170C", "14882B"], Blue: ["45116F", "903Z"], Live: { Red: 18, Blue: 11 } },
 	{ MatchNumber: 24, Red: ["38851J", "5430X"], Blue: ["94205C", "7263M"] },
 	{ MatchNumber: 25, Red: ["14882B", "2045P"], Blue: ["31170C", "13348T"] },
 	{ MatchNumber: 26, Red: ["45116F", "67021D"], Blue: ["60418V", "8204A"] },
