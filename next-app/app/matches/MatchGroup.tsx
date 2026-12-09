@@ -2,7 +2,7 @@
  * MatchGroup Component
  *
  * One headed group on the matches page ("Latest results", "Up next", ...).
- * The heading is a button that opens and closes the group. A closed group is hidden,
+ * The heading is a button that opens and closes the group. A closed group is inert,
  * so Tab and screen readers skip its cards.
  *
  * Props:
@@ -30,7 +30,7 @@ export default function MatchGroup({ title, count, defaultOpen = true, children 
 
 	return (
 		<section className={styles.group}>
-			<h2 className={`panel-heading ${styles.groupHeading}`}>
+			<h2 className={`panel-heading ${styles.groupHeading} ${isOpen ? styles.open : ""}`}>
 				<button
 					type="button"
 					className={styles.groupToggle}
@@ -59,11 +59,15 @@ export default function MatchGroup({ title, count, defaultOpen = true, children 
 				</button>
 			</h2>
 			<div
-				id={listId}
-				className={styles.cardGrid}
-				hidden={!isOpen}
+				className={`${styles.groupBody} ${isOpen ? styles.open : ""}`}
+				inert={!isOpen}
 			>
-				{children}
+				<div
+					id={listId}
+					className={styles.cardGrid}
+				>
+					{children}
+				</div>
 			</div>
 		</section>
 	);

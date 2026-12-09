@@ -18,17 +18,20 @@
 	display: flex;
 	align-items: center;
 	gap: var(--space-xs);
-	width: calc(100% + 2 * var(--space-md));
-	padding: var(--space-md);
-	margin: calc(-1 * var(--space-md));
+	width: calc(100% + 2 * var(--pad-panel));
+	padding: var(--space-lg) var(--pad-panel);
+	margin: calc(-1 * var(--pad-panel));
 	background: none;
 	border: none;
+	border-radius: inherit;
 	cursor: pointer;
 	text-align: left;
 }
 
 .header.open {
-	padding: var(--space-lg) var(--space-md) var(--space-xl) var(--space-md);
+	padding: 20px var(--pad-panel) calc(var(--pad-panel) + var(--gap));
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
 }
 
 .chevron {

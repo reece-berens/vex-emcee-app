@@ -39,11 +39,6 @@
 	container-type: inline-size;
 }
 
-/* display: flex would otherwise win over the hidden attribute */
-.cardGrid[hidden] {
-	display: none;
-}
-
 /* ============================================
    GROUPS (Latest results, Up next, ...)
    ============================================ */
@@ -52,12 +47,51 @@
 	margin-top: var(--gap-section);
 }
 
-.group + .group .groupHeading {
-	padding-top: 0;
+/* Opens like the Accordion */
+.groupBody {
+	display: grid;
+	grid-template-rows: 0fr;
+	visibility: hidden;
+}
+
+.groupBody.open {
+	grid-template-rows: 1fr;
+	visibility: visible;
+}
+
+/* Room for the card shadows inside the clip */
+.groupBody > .cardGrid {
+	min-height: 0;
+	overflow: hidden;
+	padding: 4px 16px 10px;
+	margin: -4px -16px -10px;
 }
 
 .groupHeading {
 	margin: 0 0 var(--gap);
+}
+
+.groupHeading:not(.open) {
+	padding-top: calc(16px - var(--pad-panel));
+	margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.groupHeading {
+		transition:
+			padding-top 0.3s ease,
+			margin-bottom 0.3s ease;
+	}
+
+	.groupBody {
+		transition:
+			grid-template-rows 0.3s ease,
+			visibility 0.3s;
+	}
+}
+
+.group + .group .groupHeading {
+	padding-top: 0;
 }
 
 .groupToggle {
