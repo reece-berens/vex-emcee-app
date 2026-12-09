@@ -16,6 +16,10 @@
 	margin-block: auto;
 }
 
+.homeMain :global(.layout-content) {
+	max-width: 480px;
+}
+
 /** Adding extra padding to top of hero text since it doesn't clip away near the top like on other screens */
 .heroText {
 	padding-top: var(--space-lg);

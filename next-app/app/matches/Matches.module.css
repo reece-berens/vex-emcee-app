@@ -165,46 +165,6 @@
 	align-items: center;
 }
 
-.liveText {
-	display: flex;
-	align-items: center;
-	gap: var(--space-xs);
-	font-family: var(--font-display);
-	font-size: var(--font-size-sm);
-	font-weight: 600;
-	letter-spacing: 0.5px;
-	color: var(--background-color3);
-	background-color: var(--ui-purple-dark);
-	border-radius: var(--border-radius-label);
-	padding: 0px var(--space-sm) 1px;
-}
-
-/* Little dot before the LIVE text */
-.liveText::before {
-	content: "";
-	width: 6px;
-	height: 6px;
-	background-color: currentColor;
-	border-radius: var(--border-radius-pill);
-}
-
-/* Only the dot pulses, so the LIVE text keeps its contrast */
-@media (prefers-reduced-motion: no-preference) {
-	.liveText::before {
-		animation: pulse 1.5s steps(4) infinite;
-	}
-}
-
-@keyframes pulse {
-	0%,
-	100% {
-		opacity: 1;
-	}
-	50% {
-		opacity: 0.3;
-	}
-}
-
 /* ============================================
    ALLIANCES
    ============================================ */
@@ -378,6 +338,11 @@
 	letter-spacing: 0;
 	color: var(--text-color);
 	background-color: var(--ui-gold);
+}
+
+.liveText {
+	composes: tieTag;
+	background-color: var(--text-color);
 }
 
 .noScore {
