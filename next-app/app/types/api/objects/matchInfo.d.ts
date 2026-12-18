@@ -10,6 +10,8 @@ namespace VEXEmcee {
                     //Qualification, Round of 16, QF, SF, etc.
                     MatchRound: number;
                     Scored: boolean;
+                    // Optional ISO date-time. Only the sample data sets it, for the LIVE tag
+                    Started?: string;
                     NextMatchKey: string | null;
                     PreviousMatchKey: string | null;
                 }

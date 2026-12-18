@@ -4,7 +4,7 @@
 
 .accordion {
 	margin-bottom: var(--pad-panel);
-	border: 1px solid transparent;
+	border: var(--panel-border) solid transparent;
 	transition: border-color var(--transition);
 }
 

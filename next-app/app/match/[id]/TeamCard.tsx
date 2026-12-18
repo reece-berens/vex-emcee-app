@@ -39,10 +39,12 @@ export default function TeamCard({ team, color, highlights, accordions = {}, onT
 	const summary = getTeamSummary(team);
 
 	return (
-		<div className={`${styles.teamCard} ${color === "red" ? styles.redBorder : styles.blueBorder}`}>
+		<div className={`${styles.teamCard} ${styles[color]}`}>
 			<div className={styles.teamCardHeader}>
 				<div className={styles.teamCardHeaderMain}>
-					<span className={styles.teamNumber}>{team.TeamNumber}</span>
+					<span className={styles.flagWrap}>
+						<span className={`${styles.flag} ${styles.teamNumber}`}>{team.TeamNumber}</span>
+					</span>
 					<Link
 						className={styles.teamLink}
 						href={`/team/${team.ID}?from=/match/${matchId}`}
@@ -117,7 +119,7 @@ export default function TeamCard({ team, color, highlights, accordions = {}, onT
 						isOpen={accordions.thisEvent ?? false}
 						onToggle={(open) => onToggle("thisEvent", open)}
 					>
-						<div className={styles.statContent}>{renderStatSections(stat.Display, summary.record, color)}</div>
+						<div className={`${styles.statContent} ${styles.statBody}`}>{renderStatSections(stat.Display, summary.record, color)}</div>
 					</Accordion>
 				))}
 
@@ -134,7 +136,7 @@ export default function TeamCard({ team, color, highlights, accordions = {}, onT
 						isOpen={accordions.seasonStats ?? false}
 						onToggle={(open) => onToggle("seasonStats", open)}
 					>
-						<div className={styles.statContent}>{renderStatSections(stat.Display, null, color)}</div>
+						<div className={`${styles.statContent} ${styles.statBody}`}>{renderStatSections(stat.Display, null, color)}</div>
 					</Accordion>
 				))}
 			</div>

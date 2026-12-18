@@ -51,7 +51,7 @@ export default function AllianceColumn({ color, teams, won, highlights, matchId 
 		<div className={styles.allianceSection}>
 			<div className={`${styles.allianceHeader} ${styles[color]}`}>
 				<span className={styles.allianceTitle}>{color === "red" ? "Red" : "Blue"} Alliance</span>
-				{won && <span className={styles.winnerBadge}>WINNER</span>}
+				{won && <span className="tag tag-win">WINNER</span>}
 				{hasAnyOpen && (
 					<button
 						className={styles.collapseButton}

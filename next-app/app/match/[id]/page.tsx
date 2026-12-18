@@ -57,6 +57,36 @@ export default function MatchDetail() {
 
 	const scoreBar = getScoreBarWidth();
 
+	// One side of the score card: the flag, a W if it won, and the score
+	const renderSide = (color: "red" | "blue") => {
+		if (!match) return null;
+		const alliance = color === "red" ? match.Red : match.Blue;
+		const won = match.Scored && (color === "red" ? match.RedWin : match.BlueWin);
+		const hasScore = match.Scored || match.Started;
+
+		return (
+			<div className={`${styles.scoreSide} ${styles[color]} ${won ? styles.winner : ""}`}>
+				<span className={styles.flagWrap}>
+					<span className={styles.flag}>{color === "red" ? "RED" : "BLUE"}</span>
+				</span>
+				{won && (
+					<span
+						className={`tag tag-win ${styles.winLetter}`}
+						aria-hidden="true"
+					>
+						W
+					</span>
+				)}
+				<span className={styles.scoreValue}>
+					{hasScore ? alliance.Score : <span aria-hidden="true">-</span>}
+					{!hasScore && <span className="sr-only">no score yet</span>}
+					{won && <span className="sr-only">, winner</span>}
+					{match.Scored && match.Tie && <span className="sr-only">, tie</span>}
+				</span>
+			</div>
+		);
+	};
+
 	return (
 		<div className={styles.page}>
 			{/* Sticky top bar with back button */}
@@ -177,25 +207,20 @@ export default function MatchDetail() {
 							<span className={styles.matchTitle}>
 								{matchLabel(match.MatchRound, match.MatchInstance, match.MatchNumber)}
 							</span>
-							{match.Scored && match.Tie && <span className={styles.tieBadge}>TIE</span>}
+							{!match.Scored && match.Started && <span className="tag tag-live">LIVE</span>}
 						</div>
 
 						{/* Score Display */}
 						<div className={styles.scoreSection}>
 							<div className={styles.scoreRow}>
-								<div
-									className={`${styles.scoreBox} ${styles.red} ${match.Scored && match.RedWin ? styles.winner : ""}`}
+								{renderSide("red")}
+								<span
+									className={styles.vs}
+									aria-hidden="true"
 								>
-									<span className={styles.allianceLabel}>RED</span>
-									<span className={styles.scoreValue}>{match.Red.Score}</span>
-								</div>
-								<span className={styles.vs}>vs</span>
-								<div
-									className={`${styles.scoreBox} ${styles.blue} ${match.Scored && match.BlueWin ? styles.winner : ""}`}
-								>
-									<span className={styles.allianceLabel}>BLUE</span>
-									<span className={styles.scoreValue}>{match.Blue.Score}</span>
-								</div>
+									{match.Scored && match.Tie ? <span className="tag">Tie</span> : "VS"}
+								</span>
+								{renderSide("blue")}
 							</div>
 							{/* Score Bar */}
 							<div className={styles.scoreBar}>

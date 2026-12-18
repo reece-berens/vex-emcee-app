@@ -139,6 +139,7 @@
 	--card-label: clamp(12px, 11.3px + 0.23cqi, 13px);
 	--card-score: clamp(24px, 18.4px + 1.8cqi, 32px);
 	--card-vs: clamp(11px, 10.3px + 0.23cqi, 12px);
+	--tag-size: var(--card-vs);
 	/* W tag slot: W is 1.07em wide in Sora 700, plus the tag's side padding */
 	--marker-h: calc(1.5 * var(--card-label));
 	--win-w: calc(1.07 * var(--card-vs) + 2 * var(--space-xs));
@@ -341,42 +342,10 @@
 	height: var(--marker-h);
 }
 
-/* Centered by layout, not by the text line, so it doesn't shift between pixels as the card resizes.
-   The extra top padding and the 0.4px on the left move Sora's capitals to the measured middle
-   (the letter spacing also leaves 0.5px after the last letter). */
-.tieTag {
-	box-sizing: border-box;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	height: 1.5em;
-	padding: 0.18em var(--space-xs) 0 calc(var(--space-xs) + 0.4px);
-	font-family: var(--font-display);
-	font-size: var(--card-vs);
-	font-weight: 500;
-	line-height: 1;
-	letter-spacing: 0.5px;
-	text-transform: uppercase;
-	white-space: nowrap;
-	color: var(--background-color3);
-	background-color: var(--ui-purple-dark);
-	border-radius: var(--border-radius-label);
-}
-
-/* Same tag as TIE, in black on gold (11.8:1). W is symmetrical, so its side padding is equal.
-   Dark text on a light background looks lighter, so it's heavier (700) to match the TIE lettering. */
-.winTag {
-	composes: tieTag;
+/* W is one symmetrical letter, so its side padding is equal and it has no letter spacing */
+.winLetter {
 	padding-inline: var(--space-xs);
-	font-weight: 700;
 	letter-spacing: 0;
-	color: var(--text-color);
-	background-color: var(--ui-gold);
-}
-
-.liveText {
-	composes: tieTag;
-	background-color: var(--text-color);
 }
 
 .noScore {

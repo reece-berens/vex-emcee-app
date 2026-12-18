@@ -103,7 +103,7 @@ export default function Matches() {
 						className={styles.marker}
 						aria-hidden="true"
 					>
-						{won && <span className={styles.winTag}>W</span>}
+						{won && <span className={`tag tag-win ${styles.winLetter}`}>W</span>}
 					</span>
 					<span className={styles.points}>{match.Scored || match.Started ? alliance.Score : noScore}</span>
 					{won && <span className="sr-only">, winner</span>}
@@ -155,7 +155,7 @@ export default function Matches() {
 						</svg>
 					)}
 					{/* LIVE status: started but not scored yet */}
-					{!match.Scored && match.Started && <span className={styles.liveText}>LIVE</span>}
+					{!match.Scored && match.Started && <span className="tag tag-live">LIVE</span>}
 				</div>
 			</div>
 			<div className={styles.alliances}>
@@ -164,7 +164,7 @@ export default function Matches() {
 					className={styles.vs}
 					aria-hidden="true"
 				>
-					{match.Scored && match.Tie ? <span className={styles.tieTag}>Tie</span> : "VS"}
+					{match.Scored && match.Tie ? <span className="tag">Tie</span> : "VS"}
 				</span>
 				{renderAlliance(match, "blue")}
 			</div>

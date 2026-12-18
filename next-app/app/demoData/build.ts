@@ -487,6 +487,7 @@ export const buildMatchInfo = (key: string): VEXEmcee.API.Responses.GetMatchInfo
 			MatchNumber: match.MatchNumber,
 			MatchRound: 2, // MatchRoundType.Qualification
 			Scored: scored,
+			Started: match.MatchNumber <= IN_PROGRESS_MATCH ? scheduledTime(match) : undefined,
 			// Previous and next follow the match list order, and stop at the ends
 			PreviousMatchKey: index > 0 ? matchKey(SORTED_MATCHES[index - 1]) : null,
 			NextMatchKey: index < SORTED_MATCHES.length - 1 ? matchKey(SORTED_MATCHES[index + 1]) : null,

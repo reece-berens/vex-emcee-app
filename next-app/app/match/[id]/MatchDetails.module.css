@@ -103,82 +103,139 @@
    SCORE SECTION
    ============================================ */
 
-.scoreSection {
-	margin-bottom: var(--space-xl);
-	padding-inline: var(--page-edge);
+.red {
+	--flag-color: var(--accent-red);
 }
 
+.blue {
+	--flag-color: var(--accent-blue);
+}
+
+/* Lines up with the match list's widest cards on desktop */
+.scoreSection {
+	--tag-size: 12px;
+	margin: 0 max(var(--page-edge), calc((100% - 772px) / 2)) var(--gap-section);
+	padding: var(--pad-panel) 0;
+	background: var(--background-color3);
+	border-radius: var(--border-radius-big);
+	box-shadow: var(--shadow-default);
+}
+
+/* VS stays in the middle, whatever the scores and flags measure */
 .scoreRow {
-	display: flex;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 	align-items: center;
-	justify-content: center;
-	gap: var(--space-lg);
+	gap: var(--space-sm);
 	margin-bottom: var(--space-md);
 }
 
-.scoreBox {
+.scoreSide {
 	display: flex;
-	flex-direction: column;
 	align-items: center;
-	justify-content: center;
-	width: 80px;
-	height: 75px;
-	border-radius: var(--border-radius);
-	background: var(--background-color2);
+	gap: 6px;
 }
 
-.scoreBox.blue {
-	border: 2px solid var(--accent-blue);
+.scoreSide.blue {
+	flex-direction: row-reverse;
 }
 
-.scoreBox.red {
-	border: 2px solid var(--accent-red);
+.scoreSide .flagWrap {
+	font-size: 13px;
+	margin-left: calc(-1 * var(--flag-out));
 }
 
-.scoreBox.winner {
-	box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
-}
-
-.scoreBox.blue.winner {
-	background: rgba(10, 132, 255, 0.15);
-}
-
-.scoreBox.red.winner {
-	background: rgba(255, 0, 53, 0.15);
-}
-
-.allianceLabel {
-	font-size: var(--font-size-xs);
-	font-weight: 600;
-	text-transform: uppercase;
-	letter-spacing: 0.5px;
-}
-
-.scoreBox.blue .allianceLabel {
-	color: var(--accent-blue);
-}
-
-.scoreBox.red .allianceLabel {
-	color: var(--accent-red);
+.scoreSide.red .flagWrap,
+.teamCardHeaderMain .flagWrap {
+	margin-right: auto;
 }
 
 .scoreValue {
 	font-family: var(--font-display);
-	font-size: var(--font-size-hero);
-	font-weight: 700;
+	font-size: clamp(24px, 3vw + 13px, 40px);
+	font-weight: 600;
+	line-height: 1;
 	color: var(--text-color);
 }
 
+.winner .scoreValue {
+	font-weight: 800;
+}
+
+.winLetter {
+	padding-inline: var(--space-xs);
+	letter-spacing: 0;
+}
+
 .vs {
-	font-size: var(--font-size-sm);
+	display: flex;
+	font-size: var(--font-size-xs);
+	font-weight: 500;
 	color: var(--text-muted);
+}
+
+/* ============================================
+   FLAGS
+   ============================================ */
+
+/* A colored flag from a panel's edge, sticking out past it with a darker fold underneath.
+   The wrapper holds the fold, since the clipped flag can't draw outside its own shape. */
+.flagWrap {
+	position: relative;
+	display: inline-flex;
+	flex-shrink: 0;
+	margin-left: calc(-1 * (var(--pad-panel) + var(--flag-out)));
+}
+
+.flagWrap::before {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 0;
+	width: var(--flag-out);
+	height: var(--flag-out);
+	background: color-mix(in srgb, var(--flag-color) 55%, #000);
+	clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.flag {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	padding: 0 calc(6px + var(--flag-slope)) 0 calc(var(--pad-panel) + var(--flag-out));
+	font-family: var(--font-display);
+	color: var(--background-color3);
+	background: var(--flag-color);
+	clip-path: polygon(0 0, 100% 0, calc(100% - var(--flag-slope)) 100%, 0 100%);
+}
+
+.scoreSide .flag {
+	height: 20px;
+}
+
+.scoreSide.blue .flagWrap {
+	margin-left: auto;
+	margin-right: calc(-1 * var(--flag-out));
+}
+
+.scoreSide.blue .flagWrap::before {
+	left: auto;
+	right: 0;
+	clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.scoreSide.blue .flag {
+	padding: 0 calc(var(--pad-panel) + var(--flag-out)) 0 calc(6px + var(--flag-slope));
+	clip-path: polygon(0 0, 100% 0, 100% 100%, var(--flag-slope) 100%);
 }
 
 /* Score Bar */
 .scoreBar {
+	--bar-inset: var(--pad-panel);
 	display: flex;
 	height: 8px;
-	border-radius: var(--border-radius-pill);
+	margin-inline: var(--bar-inset);
+	border-radius: var(--border-radius-label);
 	overflow: hidden;
 	background: var(--background-color2);
 }
@@ -280,26 +337,6 @@
 	color: var(--accent-red);
 }
 
-.winnerBadge {
-	font-family: var(--font-display);
-	font-size: var(--font-size-xs);
-	font-weight: 600;
-	padding: var(--space-xxs) var(--space-sm);
-	border-radius: var(--border-radius-label);
-	background: var(--ui-green);
-	color: var(--background-color3);
-}
-
-.tieBadge {
-	font-family: var(--font-display);
-	font-size: var(--font-size-xs);
-	font-weight: 600;
-	padding: var(--space-xxs) var(--space-sm);
-	border-radius: var(--border-radius-label);
-	background: var(--ui-purple-dark);
-	color: var(--background-color3);
-}
-
 /* ============================================
    TEAM CARDS
    ============================================ */
@@ -312,15 +349,6 @@
 	border-radius: var(--border-radius-big);
 	padding-top: var(--pad-panel);
 	margin-bottom: var(--pad-panel);
-	border-left: 4px solid;
-}
-
-.teamCard.blueBorder {
-	border-left-color: var(--accent-blue);
-}
-
-.teamCard.redBorder {
-	border-left-color: var(--accent-red);
 }
 
 .teamCardHeader {
@@ -344,10 +372,9 @@
 }
 
 .teamNumber {
-	font-family: var(--font-display);
+	padding-block: 1px;
 	font-size: var(--font-size-md);
 	font-weight: 600;
-	color: var(--text-color);
 }
 
 .teamLink {
@@ -388,7 +415,7 @@
 
 .teamName {
 	font-size: var(--font-size-sm);
-	color: var(--primary-color);
+	color: var(--text-color);
 	font-weight: 500;
 	display: block;
 }
@@ -460,10 +487,16 @@
 	gap: var(--gap);
 }
 
+/* The accordion clips its content, so widen the clip to the panel's outer edge for the subheader flags */
+.statBody {
+	margin-inline: calc(-1 * (var(--pad-panel) + var(--panel-border)));
+	padding-inline: calc(var(--pad-panel) + var(--panel-border));
+}
+
 .subheader {
 	font-size: var(--font-size-xs);
 	font-weight: 600;
-	color: var(--text-muted);
+	color: var(--text-color);
 	text-transform: uppercase;
 	letter-spacing: 0.5px;
 	margin-top: var(--space-sm);
@@ -474,12 +507,32 @@
 	margin-top: 0;
 }
 
-.subheaderRed {
-	color: var(--accent-red);
+.subheaderRed,
+.subheaderBlue {
+	display: flex;
+	align-items: center;
 }
 
-.subheaderBlue {
-	color: var(--accent-blue);
+/* A small flag from the panel's edge, at the same angle as the 20px flags with 13px text */
+.subheaderRed::before,
+.subheaderBlue::before {
+	--sub-flag-h: 10px;
+	--sub-slope: calc(var(--sub-flag-h) * 1.35 * 13 / 20);
+	content: "";
+	flex-shrink: 0;
+	width: calc(var(--pad-panel) + var(--panel-border) + var(--sub-slope));
+	height: var(--sub-flag-h);
+	margin-left: calc(-1 * (var(--pad-panel) + var(--panel-border)));
+	margin-right: 6px;
+	clip-path: polygon(0 0, 100% 0, calc(100% - var(--sub-slope)) 100%, 0 100%);
+}
+
+.subheaderRed::before {
+	background: var(--accent-red);
+}
+
+.subheaderBlue::before {
+	background: var(--accent-blue);
 }
 
 .statRow {
@@ -574,7 +627,7 @@
 
 .skeletonScoreBar {
 	height: 8px;
-	border-radius: var(--border-radius-pill);
+	border-radius: var(--border-radius-label);
 }
 
 .skeletonAllianceHeader {
