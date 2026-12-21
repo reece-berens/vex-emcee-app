@@ -35,7 +35,8 @@ export default function AllianceColumn({ color, teams, won, highlights, matchId 
 	// Track accordion open states: { teamId: { thisEvent: bool, seasonStats: bool } }
 	const [accordions, setAccordions] = useState<Record<number, OpenSections>>({});
 
-	const hasAnyOpen = Object.values(accordions).some((team) => team.thisEvent || team.seasonStats);
+	// Collapse-all is turned off for now. Uncomment this and the button below to bring it back
+	// const hasAnyOpen = Object.values(accordions).some((team) => team.thisEvent || team.seasonStats);
 
 	const setAccordion = (teamId: number, type: StatSection, isOpen: boolean) => {
 		setAccordions((prev) => ({
@@ -52,7 +53,7 @@ export default function AllianceColumn({ color, teams, won, highlights, matchId 
 			<div className={`${styles.allianceHeader} ${styles[color]}`}>
 				<span className={styles.allianceTitle}>{color === "red" ? "Red" : "Blue"} Alliance</span>
 				{won && <span className="tag tag-win">WINNER</span>}
-				{hasAnyOpen && (
+				{/* {hasAnyOpen && (
 					<button
 						className={styles.collapseButton}
 						onClick={() => setAccordions({})}
@@ -73,7 +74,7 @@ export default function AllianceColumn({ color, teams, won, highlights, matchId 
 							/>
 						</svg>
 					</button>
-				)}
+				)} */}
 			</div>
 			{teams.map((team) => (
 				<TeamCard

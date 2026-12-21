@@ -11,9 +11,17 @@
  */
 
 "use client";
-import { useState } from "react";
-import type { ReactNode } from "react";
+import { useState, useSyncExternalStore } from "react";
+import type { ReactNode, TransitionEvent } from "react";
 import styles from "./Accordion.module.css";
+
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+const subscribeReducedMotion = (onChange: () => void) => {
+	const query = window.matchMedia(REDUCED_MOTION);
+	query.addEventListener("change", onChange);
+	return () => query.removeEventListener("change", onChange);
+};
+const getReducedMotion = () => window.matchMedia(REDUCED_MOTION).matches;
 
 type AccordionProps = {
 	title: ReactNode;
@@ -40,6 +48,16 @@ export default function Accordion({
 	// Use controlled state if provided, otherwise internal
 	const isControlled = controlledIsOpen !== undefined;
 	const isOpen = isControlled ? controlledIsOpen : internalIsOpen;
+
+	// The content is clipped while it opens and closes. Once fully open the clip comes off, so card shadows
+	// and anything else drawn past the edge show. Without motion there's no animation to wait for.
+	const [finishedOpening, setFinishedOpening] = useState(isOpen);
+	const reducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false);
+	const settled = isOpen && (finishedOpening || reducedMotion);
+
+	const handleTransitionEnd = (e: TransitionEvent<HTMLDivElement>) => {
+		if (e.target === e.currentTarget && e.propertyName === "grid-template-rows") setFinishedOpening(isOpen);
+	};
 
 	const handleToggle = () => {
 		if (isControlled && onToggle) {
@@ -74,8 +92,9 @@ export default function Accordion({
 				<span className={styles.title}>{title}</span>
 			</button>
 			<div
-				className={`${styles.content} ${isOpen ? styles.open : ""}`}
+				className={`${styles.content} ${isOpen ? styles.open : ""} ${settled ? styles.settled : ""}`}
 				inert={!isOpen}
+				onTransitionEnd={handleTransitionEnd}
 			>
 				{children}
 			</div>

@@ -61,7 +61,8 @@ describe("AllianceColumn", () => {
 		expect(shown).toEqual(["First Team Stat", "Second Team Stat"]);
 	});
 
-	it("collapses only its own sections", () => {
+	// Collapse-all is turned off in AllianceColumn for now. Change back to it() when it returns
+	it.skip("collapses only its own sections", () => {
 		render(
 			<>
 				<AllianceColumn

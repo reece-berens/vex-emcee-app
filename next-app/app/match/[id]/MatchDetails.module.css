@@ -9,6 +9,7 @@
  */
 
 .page {
+	--stat-line: rgba(34, 34, 40, 0.12);
 	position: fixed;
 	inset: 0;
 	z-index: 300;
@@ -427,84 +428,62 @@
 }
 
 /* ============================================
-   SUMMARY STATS ROW
+   HIGHLIGHTS
    ============================================ */
 .highlightsSection {
 	padding-inline: var(--pad-panel);
 }
 
-.highlightsHeader {
-	display: flex;
-	align-items: center;
-	gap: var(--space-xs);
-	margin-bottom: var(--space-sm);
-	font-size: var(--font-size-xs);
-	color: var(--text-color);
-}
-
-.highlightsText {
-	text-transform: uppercase;
-	letter-spacing: 0.5px;
-	font-weight: 600;
-	padding-top: 1px;
-}
-
+/* Both highlights on one light card, label first like a stat read out loud */
 .summaryRow {
 	display: flex;
-	gap: var(--gap);
+	padding: 10px 0;
+	background: var(--background-color3);
+	border-radius: var(--border-radius);
+	box-shadow: var(--shadow-default);
 }
 
 .summaryBox {
 	flex: 1;
-	background: var(--background-color3);
-	border-radius: var(--border-radius);
-	padding: var(--space-sm) var(--space-md);
 	display: flex;
 	flex-direction: column;
-	align-items: center;
 	gap: 2px;
+	padding: 0 12px;
+}
+
+.summaryBox + .summaryBox {
+	border-left: 1px solid var(--stat-line);
+}
+
+.summaryLabel {
+	font-size: 13px;
+	font-weight: 500;
 }
 
 .summaryValue {
 	font-family: var(--font-display);
-	font-size: var(--font-size-md);
-	font-weight: 600;
-	color: var(--text-color);
-}
-
-.summaryLabel {
-	font-size: var(--font-size-xs);
-	color: var(--text-muted);
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1.1;
 }
 
 /* ============================================
-   STAT CONTENT (inside accordion)
+   STAT SECTIONS (inside accordion)
    ============================================ */
 
-.statContent {
+/* While the accordion animates it clips its content, so the clip reaches the panel's outer edge for the subheader flags */
+.statBody {
 	display: flex;
 	flex-direction: column;
-	gap: var(--gap);
-}
-
-/* The accordion clips its content, so widen the clip to the panel's outer edge for the subheader flags */
-.statBody {
+	gap: var(--pad-panel);
 	margin-inline: calc(-1 * (var(--pad-panel) + var(--panel-border)));
 	padding-inline: calc(var(--pad-panel) + var(--panel-border));
 }
 
 .subheader {
-	font-size: var(--font-size-xs);
+	font-size: 13px;
 	font-weight: 600;
-	color: var(--text-color);
-	text-transform: uppercase;
-	letter-spacing: 0.5px;
-	margin-top: var(--space-sm);
-	margin-bottom: var(--space-sm);
-}
-
-.subheader:first-child {
-	margin-top: 0;
+	margin-bottom: 6px;
 }
 
 .subheaderRed,
@@ -535,36 +514,67 @@
 	background: var(--accent-blue);
 }
 
-.statRow {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	gap: var(--gap);
-}
-
+/* One light card per section. Labels are regular, values semi-bold, both in the main text color */
 .statCard {
+	padding: 0 12px;
 	background: var(--background-color3);
 	border-radius: var(--border-radius);
-	padding: var(--pad-box);
+	box-shadow: var(--shadow-default);
+}
+
+.statRows {
+	margin: 0;
+}
+
+.statRow {
 	display: flex;
-	flex-direction: column;
-	gap: 2px;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: var(--space-md);
+	padding: var(--space-sm) 0;
 }
 
-.statLabel {
-	font-size: var(--font-size-xs);
-	color: var(--text-muted);
+.statRow + .statRow,
+.statTable tbody tr {
+	border-top: 1px solid var(--stat-line);
 }
 
-.statPrimary {
-	font-family: var(--font-display);
-	font-size: var(--font-size-lg);
-	font-weight: 600;
-	color: var(--text-color);
-}
-
-.statSecondary {
+.statRow dt {
 	font-size: var(--font-size-sm);
+}
+
+.statRow dd,
+.statTable tbody td {
+	margin: 0;
+	font-size: var(--font-size);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.statTable {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--font-size-sm);
+}
+
+/* Column headers are the one muted text in a section */
+.statTable thead th {
+	padding: var(--space-sm) 0 var(--space-xs);
+	font-size: var(--font-size-xs);
+	font-weight: 500;
 	color: var(--text-muted);
+	text-align: right;
+}
+
+.statTable tbody th {
+	padding: var(--space-sm) 0;
+	font-weight: 400;
+	text-align: left;
+}
+
+.statTable tbody td {
+	padding: var(--space-sm) 0 var(--space-sm) var(--space-md);
+	text-align: right;
 }
 
 /* ============================================

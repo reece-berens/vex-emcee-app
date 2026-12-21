@@ -61,8 +61,11 @@
 }
 
 .content > * {
-	overflow: hidden;
 	transition: transform 0.3s ease;
+}
+
+.content:not(.settled) > * {
+	overflow: hidden;
 }
 
 @media (prefers-reduced-motion: no-preference) {
