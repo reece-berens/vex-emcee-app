@@ -257,6 +257,7 @@
 	min-height: 20px;
 }
 
+/* Collapse-all button, commented out with its markup in AllianceColumn
 .collapseButton {
 	margin-left: auto;
 	display: flex;
@@ -282,6 +283,7 @@
 .allianceHeader.blue .collapseButton {
 	color: var(--accent-blue);
 }
+*/
 
 .allianceHeader.blue {
 	border-color: var(--accent-blue);
