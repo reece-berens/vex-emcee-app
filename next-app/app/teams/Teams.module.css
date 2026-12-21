@@ -188,33 +188,28 @@
 	font-family: var(--font-display);
 	font-weight: 600;
 	font-size: var(--font-size-md);
-	/* color: var(--background-color3); */
-	/* background-color: var(--background-color2);
-	border-radius: var(--border-radius-label);
-	padding: 1px var(--space-sm); */
-}
-
-/** Team name text */
-.teamName,
-.rankText,
-.recordText {
-	color: var(--text-muted);
-	font-size: var(--font-size-sm);
+	line-height: 1.2;
 }
 
 .teamName {
+	font-size: var(--font-size-sm);
 	overflow-wrap: break-word;
 }
 
-.rankNumber,
-.recordWLT {
+.label {
+	font-size: var(--font-size-xs);
+	font-weight: 500;
+	color: var(--text-muted);
+}
+
+.value {
 	font-family: var(--font-display);
-	color: var(--text-color);
+	font-size: var(--font-size);
 	font-weight: 600;
 }
 
 .skeletonCard {
-	height: 102px;
+	height: 104.6px;
 	background: linear-gradient(90deg, rgba(0, 0, 0, 0.09) 25%, rgba(0, 0, 0, 0.06) 50%, rgba(0, 0, 0, 0.09) 75%);
 	background-size: 200% 100%;
 	border-radius: var(--border-radius);

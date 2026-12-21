@@ -442,6 +442,7 @@ input {
 	background: var(--background-color3);
 	color: var(--text-color);
 	border-radius: var(--border-radius-input);
+	font-family: inherit;
 	font-size: var(--font-size);
 	transition:
 		background var(--transition),

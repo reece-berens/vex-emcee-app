@@ -165,14 +165,13 @@ export default function Teams() {
 									</div>
 									<span className={styles.teamName}>{team.TeamName}</span>
 									<div className={styles.bottomRow}>
-										<span className={styles.rankText}>
-											Rank{" "}
-											<span className={styles.rankNumber}>
-												{team.QualiRank ? "#" + team.QualiRank : "N/A"}
-											</span>
+										<span>
+											<span className={styles.label}>Rank</span>{" "}
+											<span className={styles.value}>{team.QualiRank ? "#" + team.QualiRank : "–"}</span>
 										</span>
-										<span className={styles.recordText}>
-											Record <span className={styles.recordWLT}>{team.EventWLT}</span>
+										<span>
+											<span className={styles.label}>Record</span>{" "}
+											<span className={styles.value}>{team.EventWLT}</span>
 										</span>
 									</div>
 								</Link>
