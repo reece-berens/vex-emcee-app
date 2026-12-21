@@ -30,7 +30,7 @@ namespace VEXEmcee.Logic.InternalLogic.TeamInfo
             if (thisTeam != null && teamStats_CurrentEvent != null && teamStats_Season != null)
 			{
 				response.TeamInfo.ID = thisTeam.ID;
-				response.TeamInfo.Location = $"{thisTeam.Organization} - {thisTeam.CityState_denorm}";
+				response.TeamInfo.Location = Helpers.Team.Location(thisTeam.Organization, thisTeam.CityState_denorm);
 				response.TeamInfo.Number = thisTeam.Number;
 				response.TeamInfo.TeamName = thisTeam.TeamName;
 				response.TeamInfo.Sections = [];

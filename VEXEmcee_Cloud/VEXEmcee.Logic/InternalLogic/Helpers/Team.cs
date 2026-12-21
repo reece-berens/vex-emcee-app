@@ -43,5 +43,13 @@
 
 			return sorted;
 		}
+
+		/// <summary>
+		/// "Organization - City, State", leaving out whichever part is missing.
+		/// </summary>
+		internal static string Location(string organization, string cityState)
+		{
+			return string.Join(" - ", new[] { organization, cityState }.Where(part => !string.IsNullOrWhiteSpace(part)));
+		}
 	}
 }

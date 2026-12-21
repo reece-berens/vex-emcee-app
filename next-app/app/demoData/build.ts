@@ -87,7 +87,7 @@ const scheduledTime = (match: DemoMatch): string => {
 };
 
 /** The API's team location: "Organization - City, State". With no organization it starts with " - " */
-const teamLocation = (team: DemoTeam): string => `${team.Organization ?? ""} - ${team.CityState}`;
+const teamLocation = (team: DemoTeam): string => [team.Organization, team.CityState].filter(Boolean).join(" - ");
 
 // ============================================
 // SORTING (copies Helpers/Team.cs and MatchList/V5RC.cs)
