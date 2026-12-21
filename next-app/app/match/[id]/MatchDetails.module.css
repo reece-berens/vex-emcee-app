@@ -9,7 +9,6 @@
  */
 
 .page {
-	--stat-line: rgba(34, 34, 40, 0.12);
 	position: fixed;
 	inset: 0;
 	z-index: 300;
@@ -141,13 +140,13 @@
 	flex-direction: row-reverse;
 }
 
-.scoreSide .flagWrap {
+.scoreSide :global(.flag-wrap) {
 	font-size: 13px;
 	margin-left: calc(-1 * var(--flag-out));
 }
 
-.scoreSide.red .flagWrap,
-.teamCardHeaderMain .flagWrap {
+.scoreSide.red :global(.flag-wrap),
+.teamCardHeaderMain :global(.flag-wrap) {
 	margin-right: auto;
 }
 
@@ -176,56 +175,25 @@
 }
 
 /* ============================================
-   FLAGS
+   FLAGS (shared .flag-wrap and .flag in globals.css)
    ============================================ */
 
-/* A colored flag from a panel's edge, sticking out past it with a darker fold underneath.
-   The wrapper holds the fold, since the clipped flag can't draw outside its own shape. */
-.flagWrap {
-	position: relative;
-	display: inline-flex;
-	flex-shrink: 0;
-	margin-left: calc(-1 * (var(--pad-panel) + var(--flag-out)));
-}
-
-.flagWrap::before {
-	content: "";
-	position: absolute;
-	top: 100%;
-	left: 0;
-	width: var(--flag-out);
-	height: var(--flag-out);
-	background: color-mix(in srgb, var(--flag-color) 55%, #000);
-	clip-path: polygon(0 0, 100% 0, 100% 100%);
-}
-
-.flag {
-	box-sizing: border-box;
-	display: inline-flex;
-	align-items: center;
-	padding: 0 calc(6px + var(--flag-slope)) 0 calc(var(--pad-panel) + var(--flag-out));
-	font-family: var(--font-display);
-	color: var(--background-color3);
-	background: var(--flag-color);
-	clip-path: polygon(0 0, 100% 0, calc(100% - var(--flag-slope)) 100%, 0 100%);
-}
-
-.scoreSide .flag {
+.scoreSide :global(.flag) {
 	height: 20px;
 }
 
-.scoreSide.blue .flagWrap {
+.scoreSide.blue :global(.flag-wrap) {
 	margin-left: auto;
 	margin-right: calc(-1 * var(--flag-out));
 }
 
-.scoreSide.blue .flagWrap::before {
+.scoreSide.blue :global(.flag-wrap)::before {
 	left: auto;
 	right: 0;
 	clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
-.scoreSide.blue .flag {
+.scoreSide.blue :global(.flag) {
 	padding: 0 calc(var(--pad-panel) + var(--flag-out)) 0 calc(6px + var(--flag-slope));
 	clip-path: polygon(0 0, 100% 0, 100% 100%, var(--flag-slope) 100%);
 }
@@ -465,116 +433,6 @@
 	font-size: 28px;
 	font-weight: 700;
 	line-height: 1.1;
-}
-
-/* ============================================
-   STAT SECTIONS (inside accordion)
-   ============================================ */
-
-/* While the accordion animates it clips its content, so the clip reaches the panel's outer edge for the subheader flags */
-.statBody {
-	display: flex;
-	flex-direction: column;
-	gap: var(--pad-panel);
-	margin-inline: calc(-1 * (var(--pad-panel) + var(--panel-border)));
-	padding-inline: calc(var(--pad-panel) + var(--panel-border));
-}
-
-.subheader {
-	font-size: 13px;
-	font-weight: 600;
-	margin-bottom: 6px;
-}
-
-.subheaderRed,
-.subheaderBlue {
-	display: flex;
-	align-items: center;
-}
-
-/* A small flag from the panel's edge, at the same angle as the 20px flags with 13px text */
-.subheaderRed::before,
-.subheaderBlue::before {
-	--sub-flag-h: 10px;
-	--sub-slope: calc(var(--sub-flag-h) * 1.35 * 13 / 20);
-	content: "";
-	flex-shrink: 0;
-	width: calc(var(--pad-panel) + var(--panel-border) + var(--sub-slope));
-	height: var(--sub-flag-h);
-	margin-left: calc(-1 * (var(--pad-panel) + var(--panel-border)));
-	margin-right: 6px;
-	clip-path: polygon(0 0, 100% 0, calc(100% - var(--sub-slope)) 100%, 0 100%);
-}
-
-.subheaderRed::before {
-	background: var(--accent-red);
-}
-
-.subheaderBlue::before {
-	background: var(--accent-blue);
-}
-
-/* One light card per section. Labels are regular, values semi-bold, both in the main text color */
-.statCard {
-	padding: 0 12px;
-	background: var(--background-color3);
-	border-radius: var(--border-radius);
-	box-shadow: var(--shadow-default);
-}
-
-.statRows {
-	margin: 0;
-}
-
-.statRow {
-	display: flex;
-	justify-content: space-between;
-	align-items: baseline;
-	gap: var(--space-md);
-	padding: var(--space-sm) 0;
-}
-
-.statRow + .statRow,
-.statTable tbody tr {
-	border-top: 1px solid var(--stat-line);
-}
-
-.statRow dt {
-	font-size: var(--font-size-sm);
-}
-
-.statRow dd,
-.statTable tbody td {
-	margin: 0;
-	font-size: var(--font-size);
-	font-weight: 600;
-	white-space: nowrap;
-}
-
-.statTable {
-	width: 100%;
-	border-collapse: collapse;
-	font-size: var(--font-size-sm);
-}
-
-/* Column headers are the one muted text in a section */
-.statTable thead th {
-	padding: var(--space-sm) 0 var(--space-xs);
-	font-size: var(--font-size-xs);
-	font-weight: 500;
-	color: var(--text-muted);
-	text-align: right;
-}
-
-.statTable tbody th {
-	padding: var(--space-sm) 0;
-	font-weight: 400;
-	text-align: left;
-}
-
-.statTable tbody td {
-	padding: var(--space-sm) 0 var(--space-sm) var(--space-md);
-	text-align: right;
 }
 
 /* ============================================

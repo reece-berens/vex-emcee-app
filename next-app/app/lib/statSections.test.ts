@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildStatSections } from "./statSections";
+import { buildStatSections, isFirstEventOfSeason } from "./statSections";
 
 const item = (SectionLabel: string, ...SectionData: string[]) => ({ SectionLabel, SectionData });
 
@@ -95,5 +95,76 @@ describe("buildStatSections", () => {
 	it("skips a section with no text, and still shows one it doesn't know", () => {
 		const sections = buildStatSections([item("Points Scored", ""), item("New Stat", "Best: 5")]);
 		expect(sections).toEqual([{ title: "New Stat", rows: [{ label: "Best", value: "5" }] }]);
+	});
+});
+
+describe("buildStatSections on the team screen", () => {
+	const teamQuali = (record: string) => item("Qualification W-L-T", record, "66.7% Win Rate");
+
+	it("puts the rank first in the event's Record section", () => {
+		const sections = buildStatSections([teamQuali("2-1-0"), item("Qualifications Ranking", "#3")]);
+		expect(sections.map((s) => s.title)).toEqual(["Record"]);
+		expect(sections[0].rows).toEqual([
+			{ label: "Rank", value: "#3" },
+			{ label: "Record", value: "2-1-0" },
+			{ label: "Win rate", value: "66.7%" },
+			{ label: "Matches", value: "3" },
+		]);
+	});
+
+	it("shows a dash for a rank of N/A", () => {
+		const [section] = buildStatSections([teamQuali("0-0-0"), item("Qualifications Ranking", "N/A")]);
+		expect(section.rows?.[0]).toEqual({ label: "Rank", value: "–" });
+	});
+
+	it("reads ranking points as a table of total and average", () => {
+		const [section] = buildStatSections([
+			item("WP-SP-AP", "Total: 4 WP - 159 SP - 24 AP", "Average per match: 1.3 WP - 53.0 SP - 8.0 AP"),
+		]);
+		expect(section.title).toBe("Ranking points");
+		expect(section.table).toEqual({
+			columns: ["WP", "SP", "AP"],
+			rows: [
+				{ label: "Total", cells: ["4", "159", "24"] },
+				{ label: "Average per match", cells: ["1.3", "53.0", "8.0"] },
+			],
+		});
+	});
+
+	it("reads skills runs as a table, one row per kind of run", () => {
+		const [section] = buildStatSections([
+			item("Skills Results", "Driver: 3 attempts, 38 high score", "Programming: 1 attempt, 12 high score"),
+		]);
+		expect(section.table?.rows).toEqual([
+			{ label: "Driver", cells: ["38", "3"] },
+			{ label: "Programming", cells: ["12", "1"] },
+		]);
+	});
+
+	it("shows a note when there are no skills runs", () => {
+		expect(buildStatSections([item("Skills Results")])).toEqual([{ title: "Skills", note: "No skills runs yet" }]);
+	});
+
+	it("titles the season record Record too", () => {
+		const [section] = buildStatSections([item("W-L-T", "25-12-0", "67.6% Win Rate")]);
+		expect(section.title).toBe("Record");
+		expect(section.rows?.[0]).toEqual({ label: "Record", value: "25-12-0" });
+	});
+});
+
+describe("isFirstEventOfSeason", () => {
+	const points = (wp: number) => item("WP-SP-AP", `Total: ${wp} WP - 100 SP - 10 AP`);
+	const event = [item("Qualification W-L-T", "2-1-0", "66.7% Win Rate"), points(4)];
+
+	it("is true when the season is exactly this event", () => {
+		expect(isFirstEventOfSeason(event, [item("W-L-T", "2-1-0", "66.7% Win Rate"), points(4)])).toBe(true);
+	});
+
+	it("is false once the season has other matches", () => {
+		expect(isFirstEventOfSeason(event, [item("W-L-T", "5-3-0", "62.5% Win Rate"), points(4)])).toBe(false);
+	});
+
+	it("is false when the records match but the season has more points", () => {
+		expect(isFirstEventOfSeason(event, [item("W-L-T", "2-1-0", "66.7% Win Rate"), points(9)])).toBe(false);
 	});
 });

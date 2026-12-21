@@ -1,0 +1,119 @@
+/**
+ * Stat section styles (StatSections.module.css)
+ *
+ * Section titles, the light card of label and value rows, and the small tables,
+ * inside the match and team screens' accordions.
+ */
+
+/* While the accordion animates it clips its content, so the clip reaches the panel's outer edge for the subheader flags */
+.statBody {
+	display: flex;
+	flex-direction: column;
+	gap: var(--pad-panel);
+	margin-inline: calc(-1 * (var(--pad-panel) + var(--panel-border)));
+	padding-inline: calc(var(--pad-panel) + var(--panel-border));
+}
+
+.subheader {
+	font-size: 13px;
+	font-weight: 600;
+	margin-bottom: 6px;
+}
+
+.subheaderRed,
+.subheaderBlue {
+	display: flex;
+	align-items: center;
+}
+
+/* A small flag from the panel's edge, at the same angle as the 20px flags with 13px text */
+.subheaderRed::before,
+.subheaderBlue::before {
+	--sub-flag-h: 10px;
+	--sub-slope: calc(var(--sub-flag-h) * 1.35 * 13 / 20);
+	content: "";
+	flex-shrink: 0;
+	width: calc(var(--pad-panel) + var(--panel-border) + var(--sub-slope));
+	height: var(--sub-flag-h);
+	margin-left: calc(-1 * (var(--pad-panel) + var(--panel-border)));
+	margin-right: 6px;
+	clip-path: polygon(0 0, 100% 0, calc(100% - var(--sub-slope)) 100%, 0 100%);
+}
+
+.subheaderRed::before {
+	background: var(--accent-red);
+}
+
+.subheaderBlue::before {
+	background: var(--accent-blue);
+}
+
+/* One light card per section. Labels are regular, values semi-bold, both in the main text color */
+.statCard {
+	padding: 0 12px;
+	background: var(--background-color3);
+	border-radius: var(--border-radius);
+	box-shadow: var(--shadow-default);
+}
+
+.statRows {
+	margin: 0;
+}
+
+.statRow {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: var(--space-md);
+	padding: var(--space-sm) 0;
+}
+
+.statRow + .statRow,
+.statTable tbody tr {
+	border-top: 1px solid var(--stat-line);
+}
+
+.statRow dt {
+	font-size: var(--font-size-sm);
+}
+
+.statRow dd,
+.statTable tbody td {
+	margin: 0;
+	font-size: var(--font-size);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.statTable {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--font-size-sm);
+}
+
+/* Column headers and "no data" notes are the only muted text in a section */
+.statTable thead th {
+	padding: var(--space-sm) 0 var(--space-xs);
+	font-size: var(--font-size-xs);
+	font-weight: 500;
+	color: var(--text-muted);
+	text-align: right;
+}
+
+.statTable tbody th {
+	padding: var(--space-sm) 0;
+	font-weight: 400;
+	text-align: left;
+}
+
+.statTable tbody td {
+	padding: var(--space-sm) 0 var(--space-sm) var(--space-md);
+	text-align: right;
+}
+
+.note {
+	margin: 0;
+	padding: var(--space-sm) 0;
+	font-size: var(--font-size-sm);
+	color: var(--text-muted);
+}

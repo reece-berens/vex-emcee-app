@@ -66,8 +66,8 @@ export default function MatchDetail() {
 
 		return (
 			<div className={`${styles.scoreSide} ${styles[color]} ${won ? styles.winner : ""}`}>
-				<span className={styles.flagWrap}>
-					<span className={styles.flag}>{color === "red" ? "RED" : "BLUE"}</span>
+				<span className="flag-wrap">
+					<span className="flag">{color === "red" ? "RED" : "BLUE"}</span>
 				</span>
 				{won && (
 					<span

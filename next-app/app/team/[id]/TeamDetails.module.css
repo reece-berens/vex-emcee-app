@@ -5,7 +5,7 @@
  * - Sticky top bar with blur backdrop for back button
  * - Prev/next navigation with team number centered
  * - Max-width content area for tablet/desktop
- * - Accordion sections with stat cards
+ * - Accordion sections
  */
 
 .page {
@@ -130,78 +130,6 @@
    ============================================ */
 .sectionWrapper {
 	padding-inline: var(--page-edge);
-}
-
-/* ============================================
-   SECTION CONTENT (inside accordion)
-   ============================================ */
-
-.sectionContent {
-	display: flex;
-	flex-direction: column;
-	gap: var(--gap);
-}
-
-.subheader {
-	font-size: var(--font-size-xs);
-	font-weight: 600;
-	color: var(--text-muted);
-	text-transform: uppercase;
-	letter-spacing: 0.5px;
-	margin-top: var(--space-sm);
-	margin-bottom: var(--space-sm);
-}
-
-/* ============================================
-   STAT ROWS - for side-by-side cards
-   ============================================ */
-
-.statRow {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	gap: var(--gap);
-}
-
-.statRowTriple {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: var(--gap);
-}
-
-/* ============================================
-   STAT CARDS
-   ============================================ */
-
-.statCard {
-	background: var(--background-color3);
-	border-radius: var(--border-radius);
-	padding: var(--pad-box);
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-xs);
-}
-
-.statLabel {
-	font-size: var(--font-size-xs);
-	color: var(--text-muted);
-}
-
-.statPrimary {
-	font-family: var(--font-display);
-	font-size: var(--font-size-lg);
-	font-weight: 600;
-	color: var(--text-color);
-}
-
-.statSecondary {
-	font-size: var(--font-size-sm);
-	color: var(--text-muted);
-}
-
-.statDetails {
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
 }
 
 

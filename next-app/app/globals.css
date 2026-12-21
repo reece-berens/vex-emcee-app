@@ -42,6 +42,7 @@
 	--background-color1: #f0ebe5; /* Cream - main bg */
 	--background-color2: #d9d4cc; /* Darker cream - card backs */
 	--background-color3: #faf8f5; /* Lightest - cards, inputs */
+	--stat-line: rgba(34, 34, 40, 0.12); /* Dividers between stat rows on light cards */
 	--background-color1-transparent: rgba(232, 230, 227, 0.5); /* For frosted glass effect */
 	--background-very-transparent: rgba(255, 255, 255, 0.2); /* Subtle overlays */
 
@@ -797,4 +798,36 @@ a.card:focus {
 
 .tag-live {
 	background-color: var(--text-color);
+}
+
+/* A colored flag from a panel's edge, sticking out past it with a darker fold underneath.
+   The wrapper holds the fold, since the clipped flag can't draw outside its own shape.
+   Set --flag-color on a parent. */
+.flag-wrap {
+	position: relative;
+	display: inline-flex;
+	flex-shrink: 0;
+	margin-left: calc(-1 * (var(--pad-panel) + var(--flag-out)));
+}
+
+.flag-wrap::before {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 0;
+	width: var(--flag-out);
+	height: var(--flag-out);
+	background: color-mix(in srgb, var(--flag-color) 55%, #000);
+	clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.flag {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	padding: 0 calc(6px + var(--flag-slope)) 0 calc(var(--pad-panel) + var(--flag-out));
+	font-family: var(--font-display);
+	color: var(--background-color3);
+	background: var(--flag-color);
+	clip-path: polygon(0 0, 100% 0, calc(100% - var(--flag-slope)) 100%, 0 100%);
 }

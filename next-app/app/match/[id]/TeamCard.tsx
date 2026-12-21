@@ -18,8 +18,8 @@
 "use client";
 import Link from "next/link";
 import Accordion from "../../components/Accordion";
+import StatSections, { subheaderClass } from "../../components/StatSections";
 import type { Highlight } from "../../lib/highlights";
-import { renderStatSections } from "./statSections";
 import type { AllianceColor } from "./statSections";
 import styles from "./MatchDetails.module.css";
 
@@ -40,8 +40,8 @@ export default function TeamCard({ team, color, highlights, accordions = {}, onT
 		<div className={`${styles.teamCard} ${styles[color]}`}>
 			<div className={styles.teamCardHeader}>
 				<div className={styles.teamCardHeaderMain}>
-					<span className={styles.flagWrap}>
-						<span className={`${styles.flag} ${styles.teamNumber}`}>{team.TeamNumber}</span>
+					<span className="flag-wrap">
+						<span className={`flag ${styles.teamNumber}`}>{team.TeamNumber}</span>
 					</span>
 					<Link
 						className={styles.teamLink}
@@ -72,7 +72,7 @@ export default function TeamCard({ team, color, highlights, accordions = {}, onT
 
 			{/* Highlights Stats */}
 			<div className={styles.highlightsSection}>
-				<div className={styles.subheader}>Highlights</div>
+				<div className={subheaderClass}>Highlights</div>
 				<div className={styles.summaryRow}>
 					{highlights.map((stat, idx) => (
 						<div
@@ -101,7 +101,7 @@ export default function TeamCard({ team, color, highlights, accordions = {}, onT
 						isOpen={accordions.thisEvent ?? false}
 						onToggle={(open) => onToggle("thisEvent", open)}
 					>
-						<div className={styles.statBody}>{renderStatSections(stat.Display)}</div>
+						<StatSections items={stat.Display} />
 					</Accordion>
 				))}
 
@@ -118,7 +118,7 @@ export default function TeamCard({ team, color, highlights, accordions = {}, onT
 						isOpen={accordions.seasonStats ?? false}
 						onToggle={(open) => onToggle("seasonStats", open)}
 					>
-						<div className={styles.statBody}>{renderStatSections(stat.Display)}</div>
+						<StatSections items={stat.Display} />
 					</Accordion>
 				))}
 			</div>

@@ -6,12 +6,11 @@ import { useParams, useSearchParams } from "next/navigation";
 import ServerConnector from "../../serverConnector";
 import Accordion from "../../components/Accordion";
 import SampleDataNotice from "../../components/SampleDataNotice";
-import { parsePercent, parsePoints, parseRankingPoints, parseRecord, parseSkill } from "../../lib/statText";
-import type { SkillsRun } from "../../lib/statText";
+import StatSections from "../../components/StatSections";
+import { isFirstEventOfSeason } from "../../lib/statSections";
 import styles from "./TeamDetails.module.css";
 
 type Team = VEXEmcee.API.Objects.TeamInfo;
-type StatItem = VEXEmcee.API.Objects.Display.SectionDisplay;
 
 // When there's no team to go to this is an <a> with no href, which loses its link role, so role="link" adds it back
 function TeamNavLink({ href, children }: { href: string | null; children: ReactNode }) {
@@ -60,141 +59,10 @@ export default function TeamDetail() {
 		fetchTeam();
 	}, [id]);
 
-	/**
-	 * Render a stat item with smart formatting based on data type
-	 * Returns null for empty/missing data
-	 */
-	const renderStatItem = (item: StatItem) => {
-		// Skip if no data
-		if (!item.SectionData || item.SectionData.length === 0) return null;
-
-		const firstValue = item.SectionData[0] || "";
-		const secondValue = item.SectionData[1] || "";
-
-		// Skip if first value is empty
-		if (!firstValue.trim()) return null;
-
-		// Check if it's a W-L-T with percentage
-		const record = parseRecord(firstValue);
-		const percent = parsePercent(secondValue);
-
-		if (record && percent) {
-			return (
-				<div key={item.SectionLabel}>
-					<div className={styles.subheader}>Record</div>
-					<div className={styles.statRow}>
-						<div className={styles.statCard}>
-							<span className={styles.statLabel}>W-L-T</span>
-							<span className={styles.statPrimary}>{record}</span>
-						</div>
-						<div className={styles.statCard}>
-							<span className={styles.statLabel}>Win Rate</span>
-							<span className={styles.statPrimary}>{percent}%</span>
-						</div>
-					</div>
-				</div>
-			);
-		}
-
-		// Check if it's WP-SP-AP format (render as 3-col grid)
-		const wpspap = parseRankingPoints(firstValue);
-		if (wpspap) {
-			const avgWpspap = item.SectionData[1] ? parseRankingPoints(item.SectionData[1]) : null;
-			return (
-				<div key={item.SectionLabel}>
-					<div className={styles.subheader}>Ranking Points</div>
-					<div className={styles.statRowTriple}>
-						<div className={styles.statCard}>
-							<span className={styles.statLabel}>WP</span>
-							<span className={styles.statPrimary}>{wpspap.wp}</span>
-							{avgWpspap && <span className={styles.statSecondary}>{avgWpspap.wp} avg</span>}
-						</div>
-						<div className={styles.statCard}>
-							<span className={styles.statLabel}>SP</span>
-							<span className={styles.statPrimary}>{wpspap.sp}</span>
-							{avgWpspap && <span className={styles.statSecondary}>{avgWpspap.sp} avg</span>}
-						</div>
-						<div className={styles.statCard}>
-							<span className={styles.statLabel}>AP</span>
-							<span className={styles.statPrimary}>{wpspap.ap}</span>
-							{avgWpspap && <span className={styles.statSecondary}>{avgWpspap.ap} avg</span>}
-						</div>
-					</div>
-				</div>
-			);
-		}
-
-		// Check if it's Skills Results (Driver, Programming, or both)
-		const skills = item.SectionData.map((line) => parseSkill(line));
-		if (skills.every((skill): skill is SkillsRun => skill !== null)) {
-			return (
-				<div key={item.SectionLabel}>
-					<div className={styles.subheader}>Skills</div>
-					<div className={styles.statRow}>
-						{skills.map((skill) => (
-							<div
-								key={skill.type}
-								className={styles.statCard}
-							>
-								<span className={styles.statLabel}>{skill.type}</span>
-								<span className={styles.statPrimary}>{skill.highScore}</span>
-								<span className={styles.statSecondary}>
-									{skill.attempts} {skill.attempts === "1" ? "attempt" : "attempts"}
-								</span>
-							</div>
-						))}
-					</div>
-				</div>
-			);
-		}
-
-		// Check if it's Points Scored - parse out just the numbers
-		if (item.SectionLabel === "Points Scored") {
-			const total = parsePoints(firstValue) ?? firstValue;
-			const avg = parsePoints(secondValue);
-
-			return (
-				<div key={item.SectionLabel}>
-					<div className={styles.subheader}>Scoring</div>
-					<div className={styles.statRow}>
-						<div className={styles.statCard}>
-							<span className={styles.statLabel}>Total</span>
-							<span className={styles.statPrimary}>{total}</span>
-						</div>
-						{avg && (
-							<div className={styles.statCard}>
-								<span className={styles.statLabel}>Average</span>
-								<span className={styles.statPrimary}>{avg}</span>
-							</div>
-						)}
-					</div>
-				</div>
-			);
-		}
-
-		// Default: single card with primary + secondary values
-		return (
-			<div
-				key={item.SectionLabel}
-				className={styles.statCard}
-			>
-				<span className={styles.statLabel}>{item.SectionLabel}</span>
-				{item.SectionData.length > 0 && <span className={styles.statPrimary}>{item.SectionData[0]}</span>}
-				{item.SectionData.length > 1 && (
-					<div className={styles.statDetails}>
-						{item.SectionData.slice(1).map((data, idx) => (
-							<span
-								key={idx}
-								className={styles.statSecondary}
-							>
-								{data}
-							</span>
-						))}
-					</div>
-				)}
-			</div>
-		);
-	};
+	// The season section only repeats This Event until the team has played somewhere else
+	const thisEvent = team?.Sections.find((s) => s.Name === "This Event");
+	const firstEvent = (section: Team["Sections"][number]) =>
+		section !== thisEvent && !!thisEvent && isFirstEventOfSeason(thisEvent.Display, section.Display);
 
 	return (
 		<div className={styles.page}>
@@ -334,9 +202,10 @@ export default function TeamDetail() {
 									title={section.Name}
 									defaultOpen={sectionIdx === 0}
 								>
-									<div className={styles.sectionContent}>
-										{section.Display.map((item) => renderStatItem(item))}
-									</div>
+									<StatSections
+										items={section.Display}
+										note={firstEvent(section) ? "First event this season" : undefined}
+									/>
 								</Accordion>
 							))}
 						</div>

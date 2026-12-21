@@ -1,12 +1,13 @@
 /**
- * Stat sections for the match screen's team cards.
+ * Stat sections for the match and team screens.
  *
- * Turns a team's Display items (inside the "This Event" and "Season Stats" accordions) into
- * sections of one-fact rows: label on the left, value on the right. Where several groups share
- * the same facts (the season record by match type), the section is a small table instead.
+ * Turns a team's Display items (inside the accordions) into sections of one-fact rows: label on
+ * the left, value on the right. Where several groups share the same facts (the record by match type,
+ * ranking points, skills), the section is a small table instead.
  */
 
-import { parsePercent, parsePoints, parseRecord } from "./statText";
+import { parsePercent, parsePoints, parseRankingPoints, parseRecord, parseSkill } from "./statText";
+import type { RankingPoints, SkillsRun } from "./statText";
 
 type StatItem = VEXEmcee.API.Objects.Display.SectionDisplay;
 
@@ -18,6 +19,8 @@ export type StatSectionView = {
 	color?: "red" | "blue";
 	rows?: StatRow[];
 	table?: StatTable;
+	/** Muted text for a section with nothing in it yet */
+	note?: string;
 };
 
 const DASH = "–";
@@ -58,12 +61,50 @@ const recordSection = (groups: RecordGroup[]): StatSectionView => {
 	};
 };
 
+// Match info calls it "Qualification WLT", team info "Qualification W-L-T"
 const OVERALL = "Overall WLT (Qualification + Elim.)";
-const QUALIFICATION = "Qualification WLT";
+const QUALIFICATION = ["Qualification WLT", "Qualification W-L-T"];
+const RANK = "Qualifications Ranking";
+const isEventRecord = (label: string) => label === OVERALL || QUALIFICATION.includes(label);
 
 function toSection({ SectionLabel: label, SectionData: data = [] }: StatItem): StatSectionView | null {
 	const [first, second] = data;
+
+	// Teams only get a line for the kinds of skills runs they've done, so this one can be empty
+	if (label === "Skills Results") {
+		const runs = data.map(parseSkill);
+		if (!runs.length) return { title: "Skills", note: "No skills runs yet" };
+		if (runs.every((run): run is SkillsRun => run !== null)) {
+			return {
+				title: "Skills",
+				table: {
+					columns: ["High score", "Attempts"],
+					rows: runs.map((run) => ({ label: run.type, cells: [run.highScore, run.attempts] })),
+				},
+			};
+		}
+	}
+
 	if (!first?.trim()) return null;
+
+	// Team info's season record: "25-12-0", "67.6% Win Rate"
+	if (label === "W-L-T") {
+		return recordSection([{ label: "All matches", record: parseRecord(first), percent: parsePercent(second) }]);
+	}
+
+	// "Total: 4 WP - 159 SP - 24 AP", "Average per match: 1.3 WP - 53.0 SP - 8.0 AP"
+	if (label === "WP-SP-AP") {
+		const points = data.map(parseRankingPoints);
+		if (points.every((p): p is RankingPoints => p !== null)) {
+			return {
+				title: "Ranking points",
+				table: {
+					columns: ["WP", "SP", "AP"],
+					rows: points.map((p, i) => ({ label: data[i].split(":")[0], cells: [p.wp, p.sp, p.ap] })),
+				},
+			};
+		}
+	}
 
 	const color = label.match(/^As (Red|Blue) Alliance WLT$/)?.[1];
 	if (color) {
@@ -114,9 +155,8 @@ function toSection({ SectionLabel: label, SectionData: data = [] }: StatItem): S
 }
 
 /**
- * The sections to show for one accordion, in order. This Event's Overall and Qualification records
- * become one "Record" section, shown as one group while they match, which they do until
- * elimination rounds start.
+ * Sections for one accordion, in order. Overall and Qualification become one Record section,
+ * with the team screen's rank as its first row.
  */
 export function buildStatSections(displayItems: StatItem[]): StatSectionView[] {
 	const hasText = (item: StatItem) => !!item.SectionData?.[0]?.trim();
@@ -124,19 +164,44 @@ export function buildStatSections(displayItems: StatItem[]): StatSectionView[] {
 		item && hasText(item) ? { label, record: parseRecord(item.SectionData[0]), percent: parsePercent(item.SectionData[1]) } : null;
 
 	const overall = group("Overall", displayItems.find((i) => i.SectionLabel === OVERALL));
-	const quali = group("Qualification", displayItems.find((i) => i.SectionLabel === QUALIFICATION));
+	const quali = group("Qualification", displayItems.find((i) => QUALIFICATION.includes(i.SectionLabel)));
 	const eventGroups = overall && quali && overall.record !== quali.record ? [overall, quali] : [quali ?? overall].filter((g): g is RecordGroup => g !== null);
+
+	// "#3", or "N/A" before the team has a rank
+	const rankText = displayItems.find((i) => i.SectionLabel === RANK)?.SectionData?.[0]?.trim();
+	const rank: StatRow | null = rankText ? { label: "Rank", value: rankText.startsWith("#") ? rankText : DASH } : null;
 
 	const sections: StatSectionView[] = [];
 	let recordAdded = false;
 	for (const item of displayItems) {
-		if (item.SectionLabel === OVERALL || item.SectionLabel === QUALIFICATION) {
-			if (!recordAdded && eventGroups.length) sections.push(recordSection(eventGroups));
+		if (isEventRecord(item.SectionLabel) || item.SectionLabel === RANK) {
+			if (recordAdded) continue;
 			recordAdded = true;
+			const record = eventGroups.length ? recordSection(eventGroups) : null;
+			if (record?.rows && rank) record.rows.unshift(rank);
+			else if (rank) sections.push({ title: "Rank", rows: [{ ...rank, label: "Qualification rank" }] });
+			if (record) sections.push(record);
 			continue;
 		}
 		const section = toSection(item);
 		if (section) sections.push(section);
 	}
 	return sections;
+}
+
+const recordOf = (items: StatItem[], labels: string[]) =>
+	parseRecord(items.find((i) => labels.includes(i.SectionLabel))?.SectionData?.[0]);
+const totalPointsOf = (items: StatItem[]) => items.find((i) => i.SectionLabel === "WP-SP-AP")?.SectionData?.[0] ?? null;
+
+/**
+ * True when This Season is exactly This Event's numbers. The season record includes this
+ * event's elims, so a team that made elims won't match.
+ */
+export function isFirstEventOfSeason(thisEvent: StatItem[], thisSeason: StatItem[]): boolean {
+	const eventRecord = recordOf(thisEvent, QUALIFICATION);
+	return (
+		eventRecord !== null &&
+		eventRecord === recordOf(thisSeason, ["W-L-T"]) &&
+		totalPointsOf(thisEvent) === totalPointsOf(thisSeason)
+	);
 }
