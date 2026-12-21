@@ -72,10 +72,10 @@
 
 /** Red pixels (VEX red alliance color) */
 .pixel.red {
-	background: var(--accent-red);
+	background: var(--gradient-red);
 }
 
 /** Blue pixels (VEX blue alliance color) */
 .pixel.blue {
-	background: var(--accent-blue);
+	background: var(--gradient-blue);
 }
