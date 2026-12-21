@@ -472,82 +472,39 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.skeleton {
+	.skeleton,
+	.skeletonCard {
 		animation: shimmer 1.5s infinite;
 	}
 }
 
-.skeletonMatchTitle {
-	width: 140px;
-	height: 24px;
-	margin-top: 1px;
+.skeletonText {
+	display: inline-block;
+	height: 1em;
+	vertical-align: middle;
 }
 
-.skeletonVs {
-	width: 20px;
+.skeletonCard {
+	background: linear-gradient(90deg, rgba(0, 0, 0, 0.09) 25%, rgba(0, 0, 0, 0.06) 50%, rgba(0, 0, 0, 0.09) 75%) 0 0 / 200% 100%;
+	box-shadow: none;
+}
+
+.skeletonCard *,
+.skeletonHidden {
+	visibility: hidden;
+}
+
+.skeletonIcon {
+	width: 16px;
 	height: 16px;
 }
 
-.skeletonScoreBox {
-	width: 80px;
-	height: 75px;
-}
-
-.skeletonScoreBar {
-	height: 8px;
-	border-radius: var(--border-radius-label);
-}
-
 .skeletonAllianceHeader {
-	display: flex;
-	align-items: center;
-	margin-bottom: var(--space-lg);
-	padding-bottom: var(--space-sm);
-	border-bottom: 2px solid rgba(0, 0, 0, 0.06);
-	min-height: 20px;
+	border-color: transparent;
 }
 
-.skeletonAllianceTitle {
-	width: 100px;
-	height: 14px;
-}
-
-.skeletonTeamCard {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-md);
-	background: var(--background-color2);
-	border-radius: var(--border-radius-big);
-	padding-block: var(--space-xl);
-	margin-bottom: var(--pad-panel);
-	border-left: 4px solid rgba(0, 0, 0, 0.06);
-}
-
-.skeletonHighlightsSection {
-	padding-inline: var(--pad-panel);
-}
-
-.skeletonHighlightsHeader {
-	width: 80px;
-	height: 15px;
-	margin-bottom: var(--space-sm);
-}
-
-.skeletonTeamNumber {
-	width: 70px;
-	height: 20px;
-}
-
-.skeletonTeamName {
-	width: 150px;
-	height: 14px;
-}
-
-.skeletonSummaryBox {
-	flex: 1;
-	height: 52px;
-	gap: var(--space-md);
-	border-radius: var(--border-radius);
+.skeletonAccordions svg {
+	display: none;
 }
 
 @keyframes shimmer {

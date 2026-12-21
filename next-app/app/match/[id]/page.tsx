@@ -8,6 +8,7 @@ import { pickHighlights } from "../../lib/highlights";
 import type { Highlight } from "../../lib/highlights";
 import { matchLabel } from "../../lib/matchLabel";
 import AllianceColumn from "./AllianceColumn";
+import MatchSkeleton from "./MatchSkeleton";
 import styles from "./MatchDetails.module.css";
 
 type Match = VEXEmcee.API.Objects.MatchInfo.V5RC;
@@ -125,74 +126,7 @@ export default function MatchDetail() {
 						>
 							Loading match
 						</p>
-
-						{/* Skeleton Match Header */}
-						<div className={styles.matchHeader}>
-							<div className={`${styles.skeleton} ${styles.skeletonMatchTitle}`} />
-						</div>
-
-						{/* Skeleton Score Section */}
-						<div className={styles.scoreSection}>
-							<div className={styles.scoreRow}>
-								<div className={`${styles.skeleton} ${styles.skeletonScoreBox}`} />
-								<div className={`${styles.skeleton} ${styles.skeletonVs}`} />
-								<div className={`${styles.skeleton} ${styles.skeletonScoreBox}`} />
-							</div>
-							<div className={`${styles.skeleton} ${styles.skeletonScoreBar}`} />
-						</div>
-
-						{/* Skeleton Alliance Sections */}
-						<div className={styles.alliancesContainer}>
-							{/* Red Alliance Skeleton */}
-							<div className={styles.allianceSection}>
-								<div className={styles.skeletonAllianceHeader}>
-									<div className={`${styles.skeleton} ${styles.skeletonAllianceTitle}`} />
-								</div>
-								{[1, 2].map((i) => (
-									<div
-										key={i}
-										className={styles.skeletonTeamCard}
-									>
-										<div className={styles.teamCardHeader}>
-											<div className={`${styles.skeleton} ${styles.skeletonTeamNumber}`} />
-											<div className={`${styles.skeleton} ${styles.skeletonTeamName}`} />
-										</div>
-										<div className={styles.skeletonHighlightsSection}>
-											<div className={`${styles.skeleton} ${styles.skeletonHighlightsHeader}`} />
-											<div className={styles.summaryRow}>
-												<div className={`${styles.skeleton} ${styles.skeletonSummaryBox}`} />
-												<div className={`${styles.skeleton} ${styles.skeletonSummaryBox}`} />
-											</div>
-										</div>
-									</div>
-								))}
-							</div>
-
-							{/* Blue Alliance Skeleton */}
-							<div className={styles.allianceSection}>
-								<div className={styles.skeletonAllianceHeader}>
-									<div className={`${styles.skeleton} ${styles.skeletonAllianceTitle}`} />
-								</div>
-								{[1, 2].map((i) => (
-									<div
-										key={i}
-										className={styles.skeletonTeamCard}
-									>
-										<div className={styles.teamCardHeader}>
-											<div className={`${styles.skeleton} ${styles.skeletonTeamNumber}`} />
-											<div className={`${styles.skeleton} ${styles.skeletonTeamName}`} />
-										</div>
-										<div className={styles.skeletonHighlightsSection}>
-											<div className={`${styles.skeleton} ${styles.skeletonHighlightsHeader}`} />
-											<div className={styles.summaryRow}>
-												<div className={`${styles.skeleton} ${styles.skeletonSummaryBox}`} />
-												<div className={`${styles.skeleton} ${styles.skeletonSummaryBox}`} />
-											</div>
-										</div>
-									</div>
-								))}
-							</div>
-						</div>
+						<MatchSkeleton />
 					</>
 				)}
 				{error && (

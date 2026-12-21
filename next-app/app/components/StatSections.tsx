@@ -91,3 +91,75 @@ export default function StatSections({ items, note }: { items: StatItem[]; note?
 		</div>
 	);
 }
+
+/** Bar widths in em: rows are [label, value], table rows are [label, ...cells] */
+export type SkeletonSection = { title: number; rows?: number[][]; table?: { columns: number[]; rows: number[][] } };
+
+export function StatSectionsSkeleton({
+	sections,
+	barClassName,
+	cardClassName,
+}: {
+	sections: SkeletonSection[];
+	barClassName: string;
+	cardClassName: string;
+}) {
+	const bar = (em: number) => (
+		<span
+			className={barClassName}
+			style={{ width: `${em}em` }}
+		/>
+	);
+
+	return (
+		<div className={styles.statBody}>
+			{sections.map((section, i) => (
+				<div key={i}>
+					<div className={styles.subheader}>{bar(section.title)}</div>
+					<div className={`${styles.statCard} ${cardClassName}`}>
+						{section.rows && (
+							<dl className={styles.statRows}>
+								{section.rows.map(([label, value], j) => (
+									<div
+										key={j}
+										className={styles.statRow}
+									>
+										<dt>{bar(label)}</dt>
+										<dd>{bar(value)}</dd>
+									</div>
+								))}
+							</dl>
+						)}
+						{section.table && (
+							<table className={styles.statTable}>
+								<thead>
+									<tr>
+										<td />
+										{section.table.columns.map((column, j) => (
+											<th
+												key={j}
+												scope="col"
+											>
+												{bar(column)}
+											</th>
+										))}
+									</tr>
+								</thead>
+								<tbody>
+									{section.table.rows.map(([label, ...cells], j) => (
+										<tr key={j}>
+											<th scope="row">{bar(label)}</th>
+											{cells.map((cell, k) => (
+												<td key={k}>{bar(cell)}</td>
+											))}
+										</tr>
+									))}
+								</tbody>
+							</table>
+						)}
+					</div>
+				</div>
+			))}
+		</div>
+	);
+}

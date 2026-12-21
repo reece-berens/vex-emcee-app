@@ -144,87 +144,29 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.skeleton {
+	.skeleton,
+	.skeletonCard {
 		animation: shimmer 1.5s infinite;
 	}
 }
 
-.skeletonNavRow {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	gap: var(--space-md);
-	margin-bottom: var(--space-lg);
-	padding-inline: var(--page-edge);
+.skeletonText {
+	display: inline-block;
+	height: 1em;
+	vertical-align: middle;
 }
 
-.skeletonButton {
-	width: 75px;
-	height: 34px;
+.skeletonCard {
+	background: linear-gradient(90deg, rgba(0, 0, 0, 0.09) 25%, rgba(0, 0, 0, 0.06) 50%, rgba(0, 0, 0, 0.09) 75%) 0 0 / 200% 100%;
+	box-shadow: none;
 }
 
-.skeletonTeamNumber {
-	width: 90px;
-	height: 28px;
+.skeletonCard * {
+	visibility: hidden;
 }
 
-.skeletonHeader {
-	margin-bottom: var(--space-xl);
-	padding-inline: var(--page-edge);
-}
-
-.skeletonName {
-	width: 220px;
-	height: 24px;
-	margin-bottom: var(--space-xs);
-}
-
-.skeletonLocation {
-	width: 300px;
-	height: 16px;
-}
-
-.skeletonAccordion {
-	margin-inline: var(--page-edge);
-	margin-bottom: var(--pad-panel);
-	padding: var(--pad-panel);
-	background: var(--background-color2);
-	border-radius: var(--border-radius-big);
-}
-
-.skeletonAccordionHeader {
-	width: 100px;
-	height: 16px;
-	margin-bottom: var(--space-xl);
-}
-
-.skeletonSubheader {
-	width: 80px;
-	height: 12px;
-	margin-bottom: var(--space-sm);
-}
-
-.skeletonStatRow {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	gap: var(--gap);
-	margin-bottom: var(--gap);
-}
-
-.skeletonStatRowTriple {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: var(--gap);
-	margin-bottom: var(--gap);
-}
-
-.skeletonStatCard {
-	height: 80px;
-}
-
-.skeletonStatCardFull {
-	height: 80px;
-	margin-bottom: var(--gap);
+.skeletonAccordions svg {
+	display: none;
 }
 
 @keyframes shimmer {

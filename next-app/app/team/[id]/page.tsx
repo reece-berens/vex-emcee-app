@@ -6,11 +6,34 @@ import { useParams, useSearchParams } from "next/navigation";
 import ServerConnector from "../../serverConnector";
 import Accordion from "../../components/Accordion";
 import SampleDataNotice from "../../components/SampleDataNotice";
-import StatSections from "../../components/StatSections";
+import StatSections, { StatSectionsSkeleton } from "../../components/StatSections";
+import type { SkeletonSection } from "../../components/StatSections";
 import { isFirstEventOfSeason } from "../../lib/statSections";
 import styles from "./TeamDetails.module.css";
 
 type Team = VEXEmcee.API.Objects.TeamInfo;
+
+const barClass = `${styles.skeleton} ${styles.skeletonText}`;
+
+// Since the chevron is hidden, accordion title bars start where it was (20px icon + 4px gap)
+const CHEVRON_EM = 1.5;
+
+function Bar({ em }: { em: number }) {
+	return (
+		<span
+			className={barClass}
+			style={{ width: `${em}em` }}
+		/>
+	);
+}
+
+// A team with driver and programming skills runs
+const EVENT_SKELETON: SkeletonSection[] = [
+	{ title: 3.7, rows: [[2.5, 1.4], [3.7, 3], [4.2, 3.2], [4.3, 0.7]] },
+	{ title: 7.8, table: { columns: [1.7, 1.3, 1.4], rows: [[2.5, 0.7, 2, 1.4], [9.6, 1.6, 2.3, 1.6]] } },
+	{ title: 2.8, table: { columns: [5.5, 4.9], rows: [[3.1, 1.4, 0.7], [6.9, 1.4, 0.7]] } },
+	{ title: 7.1, rows: [[2.5, 2], [9.6, 2.3]] },
+];
 
 // When there's no team to go to this is an <a> with no href, which loses its link role, so role="link" adds it back
 function TeamNavLink({ href, children }: { href: string | null; children: ReactNode }) {
@@ -113,11 +136,7 @@ export default function TeamDetail() {
 						</svg>
 						Prev
 					</TeamNavLink>
-					{loading ? (
-						<div className={`${styles.skeleton} ${styles.skeletonTeamNumber}`} />
-					) : (
-						<span className={styles.navTeamNumber}>{team?.Number}</span>
-					)}
+					<span className={styles.navTeamNumber}>{loading ? <Bar em={4} /> : team?.Number}</span>
 					<TeamNavLink href={nextHref}>
 						Next
 						<svg
@@ -146,38 +165,41 @@ export default function TeamDetail() {
 							Loading team
 						</p>
 
-						{/* Skeleton header */}
-						<div className={styles.skeletonHeader}>
-							<div className={`${styles.skeleton} ${styles.skeletonName}`} />
-							<div className={`${styles.skeleton} ${styles.skeletonLocation}`} />
+						<div
+							aria-hidden="true"
+							inert
+						>
+							<div className={styles.teamHeader}>
+								<h2 className={styles.teamName}>
+									<Bar em={9} />
+								</h2>
+								<p className={styles.teamLocation}>
+									<Bar em={21.3} />
+								</p>
+							</div>
+							<div className={`${styles.sectionWrapper} ${styles.skeletonAccordions}`}>
+								<Accordion
+									title={<Bar em={5.2 + CHEVRON_EM} />}
+									defaultOpen={true}
+								>
+									<StatSectionsSkeleton
+										sections={EVENT_SKELETON}
+										barClassName={barClass}
+										cardClassName={styles.skeletonCard}
+									/>
+								</Accordion>
+								<Accordion
+									title={
+										<>
+											<Bar em={13.75 + CHEVRON_EM} /> <Bar em={3.25} />
+										</>
+									}
+									defaultOpen={false}
+								>
+									{null}
+								</Accordion>
+							</div>
 						</div>
-
-						{/* Skeleton accordion */}
-						<div className={styles.skeletonAccordion}>
-							<div className={`${styles.skeleton} ${styles.skeletonAccordionHeader}`} />
-							{/* Subheader + 2 col */}
-							<div className={`${styles.skeleton} ${styles.skeletonSubheader}`} />
-							<div className={styles.skeletonStatRow}>
-								<div className={`${styles.skeleton} ${styles.skeletonStatCard}`} />
-								<div className={`${styles.skeleton} ${styles.skeletonStatCard}`} />
-							</div>
-							{/* Full width */}
-							<div className={`${styles.skeleton} ${styles.skeletonStatCardFull}`} />
-							{/* Subheader + 3 col */}
-							<div className={`${styles.skeleton} ${styles.skeletonSubheader}`} />
-							<div className={styles.skeletonStatRowTriple}>
-								<div className={`${styles.skeleton} ${styles.skeletonStatCard}`} />
-								<div className={`${styles.skeleton} ${styles.skeletonStatCard}`} />
-								<div className={`${styles.skeleton} ${styles.skeletonStatCard}`} />
-							</div>
-							{/* Subheader + 2 col */}
-							<div className={`${styles.skeleton} ${styles.skeletonSubheader}`} />
-							<div className={styles.skeletonStatRow}>
-								<div className={`${styles.skeleton} ${styles.skeletonStatCard}`} />
-								<div className={`${styles.skeleton} ${styles.skeletonStatCard}`} />
-							</div>
-						</div>
-						<div className={styles.skeletonAccordion} />
 					</>
 				)}
 
