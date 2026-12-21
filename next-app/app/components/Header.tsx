@@ -34,12 +34,12 @@ export default function Header({ scrollY }: { scrollY: number }) {
 			style={{ "--header-bg": backgroundOpacity } as CSSProperties}
 			aria-hidden="true"
 		>
-			<h3
+			<div
 				className="text-bold text-base"
 				style={{ opacity: titleOpacity }}
 			>
 				{title}
-			</h3>
+			</div>
 		</header>
 	);
 }
