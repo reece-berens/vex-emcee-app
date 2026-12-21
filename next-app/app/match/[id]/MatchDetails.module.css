@@ -97,6 +97,7 @@
 	font-size: var(--font-size-lg);
 	font-weight: 600;
 	color: var(--text-color);
+	overflow-wrap: break-word;
 }
 
 /* ============================================
@@ -389,6 +390,7 @@
 	color: var(--text-color);
 	font-weight: 500;
 	display: block;
+	overflow-wrap: break-word;
 }
 
 .teamLocation {

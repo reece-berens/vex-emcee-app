@@ -138,9 +138,9 @@ export default function MatchDetail() {
 					<>
 						{/* Match Header */}
 						<div className={styles.matchHeader}>
-							<span className={styles.matchTitle}>
+							<h1 className={styles.matchTitle}>
 								{matchLabel(match.MatchRound, match.MatchInstance, match.MatchNumber)}
-							</span>
+							</h1>
 							{!match.Scored && match.Started && <span className="tag tag-live">LIVE</span>}
 						</div>
 

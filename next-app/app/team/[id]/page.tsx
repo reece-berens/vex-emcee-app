@@ -136,7 +136,7 @@ export default function TeamDetail() {
 						</svg>
 						Prev
 					</TeamNavLink>
-					<span className={styles.navTeamNumber}>{loading ? <Bar em={4} /> : team?.Number}</span>
+					<h1 className={styles.navTeamNumber}>{loading ? <Bar em={4} /> : team?.Number}</h1>
 					<TeamNavLink href={nextHref}>
 						Next
 						<svg
@@ -170,9 +170,9 @@ export default function TeamDetail() {
 							inert
 						>
 							<div className={styles.teamHeader}>
-								<h2 className={styles.teamName}>
+								<p className={styles.teamName}>
 									<Bar em={9} />
-								</h2>
+								</p>
 								<p className={styles.teamLocation}>
 									<Bar em={21.3} />
 								</p>
@@ -213,7 +213,7 @@ export default function TeamDetail() {
 					<>
 						{/* Team Header */}
 						<div className={styles.teamHeader}>
-							<h2 className={styles.teamName}>{team.TeamName}</h2>
+							<p className={styles.teamName}>{team.TeamName}</p>
 							{team.Location && <p className={styles.teamLocation}>{team.Location}</p>}
 						</div>
 						<div className={styles.sectionWrapper}>

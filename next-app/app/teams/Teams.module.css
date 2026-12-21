@@ -202,6 +202,10 @@
 	font-size: var(--font-size-sm);
 }
 
+.teamName {
+	overflow-wrap: break-word;
+}
+
 .rankNumber,
 .recordWLT {
 	font-family: var(--font-display);
