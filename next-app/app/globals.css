@@ -276,9 +276,9 @@ p {
 		100% 100%;
 	background-position:
 		0 0,
-		calc(-40vw + var(--scroll-x, 0px) * 2) calc(-40vh + var(--scroll-y, 0px)),
-		calc(-30vw - var(--scroll-x, 0px)) calc(-30vh - var(--scroll-y, 0px) * 1.5),
-		calc(-20vw + var(--scroll-x, 0px) * 0.5) calc(-20vh + var(--scroll-y, 0px) * 2),
+		-40vw -40vh,
+		-30vw -30vh,
+		-20vw -20vh,
 		center center;
 
 	background-attachment: fixed;

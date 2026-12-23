@@ -1,3 +1,4 @@
+import type { ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { buildMatchInfo } from "../../demoData/build";
@@ -6,14 +7,16 @@ import TeamCard from "./TeamCard";
 import { getTeamSummary } from "./statSections";
 
 const matchKey = `${EVENT_ID}~${DIVISION_ID}~Qualification~1~3`;
-const team = buildMatchInfo(matchKey).MatchInfo.Red.Teams[0]; // 31170C
+const match = buildMatchInfo(matchKey).MatchInfo;
+if (!match) throw new Error("Q3 is missing from the demo data");
+const team = match.Red.Teams[0]; // 31170C
 // Made-up values that don't appear anywhere in the stat sections
 const highlights = [
 	{ label: "Test Stat", value: "12.3%" },
 	{ label: "Other Stat", value: "4.56" },
 ];
 
-const renderCard = (props = {}) =>
+const renderCard = (props: Partial<ComponentProps<typeof TeamCard>> = {}) =>
 	render(
 		<TeamCard
 			team={team}

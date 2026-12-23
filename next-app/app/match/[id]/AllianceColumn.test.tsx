@@ -1,3 +1,4 @@
+import type { ComponentProps } from "react";
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { buildMatchInfo } from "../../demoData/build";
@@ -7,8 +8,9 @@ import AllianceColumn from "./AllianceColumn";
 // Q3: 31170C and 8204A (red) against 38851J and 7263M (blue)
 const matchKey = `${EVENT_ID}~${DIVISION_ID}~Qualification~1~3`;
 const match = buildMatchInfo(matchKey).MatchInfo;
+if (!match) throw new Error("Q3 is missing from the demo data");
 
-const renderColumn = (props = {}) =>
+const renderColumn = (props: Partial<ComponentProps<typeof AllianceColumn>> = {}) =>
 	render(
 		<AllianceColumn
 			color="red"
