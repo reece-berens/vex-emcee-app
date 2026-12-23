@@ -227,14 +227,7 @@ export default function ApiDropdown<V extends string | number>({
 		return (
 			<div className="dropdown-wrapper">
 				{labelElement}
-				<div
-					className={`${className} custom-dropdown loading`}
-					role="combobox"
-					aria-expanded={false}
-					aria-disabled="true"
-					aria-busy="true"
-					{...nameProps}
-				>
+				<div className={`${className} custom-dropdown loading`}>
 					<span className="dropdown-text">Loading</span>
 					<span className="dropdown-arrow">
 						<svg
