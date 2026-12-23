@@ -58,7 +58,6 @@
 	--ui-purple-light: #f8f6fb; /* Hover backgrounds, subtle highlights */
 	--ui-purple: #7958ae; /* Primary accent - buttons, links. 5.19:1 with --background-color3 text on it */
 	--ui-purple-dark: #7958ae; /* Strong emphasis - active states. Same purple, so every purple in the app matches */
-	--ui-purple-disabled: #a8a4c9; /* Disabled button state */
 
 	/* --------------------------------------------
 	   VEX Alliance Colors
