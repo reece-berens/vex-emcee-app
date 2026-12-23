@@ -14,12 +14,25 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSetPageTitle, useScrollY, useEventRegistered, useRefreshKey } from "../components/AppWrapper";
 import ServerConnector from "../serverConnector";
-import { matchLabelFromKey } from "../lib/matchLabel";
+import { matchCardLabelFromKey, matchLabelFromKey } from "../lib/matchLabel";
 import { groupMatches } from "../lib/matchGroups";
 import MatchGroup from "./MatchGroup";
 import styles from "./Matches.module.css";
 
 type Match = VEXEmcee.API.Objects.MatchList.V5RC;
+
+// Screen readers still get the full name
+function CardLabel({ match }: { match: Match }) {
+	const fullLabel = matchLabelFromKey(match.Key) ?? match.MatchName;
+	const cardLabel = matchCardLabelFromKey(match.Key) ?? fullLabel;
+	if (cardLabel === fullLabel) return fullLabel;
+	return (
+		<>
+			<span aria-hidden="true">{cardLabel}</span>
+			<span className="sr-only">{fullLabel}</span>
+		</>
+	);
+}
 
 // Unplayed matches come with 0 for both scores, which would look and sound like a 0 to 0 result
 const noScore = (
@@ -120,7 +133,9 @@ export default function Matches() {
 			className={`card ${styles.card}`}
 		>
 			<div className={styles.topRow}>
-				<span className={styles.matchName}>{matchLabelFromKey(match.Key) ?? match.MatchName}</span>
+				<span className={styles.matchName}>
+					<CardLabel match={match} />
+				</span>
 
 				<div className={styles.statusWrapper}>
 					{/* Time, only until the match starts */}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { matchKey } from "../demoData/build";
 import { DEMO_MATCHES } from "../demoData/source";
-import { matchLabel, matchLabelFromKey } from "./matchLabel";
+import { matchCardLabel, matchCardLabelFromKey, matchLabel, matchLabelFromKey } from "./matchLabel";
 
 // Round numbers from RE.Objects/MatchRoundType.cs
 const PRACTICE = 1;
@@ -84,5 +84,36 @@ describe("matchLabelFromKey", () => {
 		expect(matchLabelFromKey("99001~1~qualification~1~3")).toBeNull();
 		expect(matchLabelFromKey("99001~1~Qualification~one~3")).toBeNull();
 		expect(matchLabelFromKey("99001~1~Qualification~1~")).toBeNull();
+	});
+});
+
+describe("matchCardLabel", () => {
+	it("shortens the Round of N rounds", () => {
+		expect(matchCardLabel(ROUND_128, 12, 1)).toBe("R128 · Match 12");
+		expect(matchCardLabel(ROUND_64, 5, 1)).toBe("R64 · Match 5");
+		expect(matchCardLabel(ROUND_32, 9, 1)).toBe("R32 · Match 9");
+		expect(matchCardLabel(ROUND_16, 3, 1)).toBe("R16 · Match 3");
+	});
+
+	it("adds the game number after a dash from game 2", () => {
+		expect(matchCardLabel(ROUND_128, 12, 3)).toBe("R128 · Match 12-3");
+		expect(matchCardLabel(ROUND_16, 3, 2)).toBe("R16 · Match 3-2");
+	});
+
+	it("keeps every other round's full label", () => {
+		expect(matchCardLabel(PRACTICE, 1, 2)).toBe("Practice Match 2");
+		expect(matchCardLabel(QUALIFICATION, 1, 36)).toBe("Qualification Match 36");
+		expect(matchCardLabel(QUARTERFINAL, 2, 2)).toBe("Quarterfinal 2, Game 2");
+		expect(matchCardLabel(SEMIFINAL, 1, 3)).toBe("Semifinal 1, Game 3");
+		expect(matchCardLabel(FINAL, 1, 2)).toBe("Final, Game 2");
+		expect(matchCardLabel(UNKNOWN, 1, 4)).toBe("Match 4");
+	});
+
+	it("reads match keys, and leaves every demo match as it was", () => {
+		expect(matchCardLabelFromKey("99001~1~Round128~12~3")).toBe("R128 · Match 12-3");
+		expect(matchCardLabelFromKey("not a key")).toBeNull();
+		for (const match of DEMO_MATCHES) {
+			expect(matchCardLabelFromKey(matchKey(match))).toBe(`Qualification Match ${match.MatchNumber}`);
+		}
 	});
 });

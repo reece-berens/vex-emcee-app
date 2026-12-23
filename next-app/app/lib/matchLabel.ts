@@ -1,5 +1,5 @@
 /**
- * Match labels for the match screen header.
+ * Match labels for the match screen header and the match list cards.
  *
  * Built from the round, series and game numbers the match info endpoint sends.
  * Round numbers are RobotEvents' MatchRoundType (RE.Objects/MatchRoundType.cs).
@@ -71,4 +71,17 @@ export function parseMatchKey(key: string): MatchKeyParts | null {
 export function matchLabelFromKey(key: string): string | null {
 	const parts = parseMatchKey(key);
 	return parts ? matchLabel(parts.round, parts.instance, parts.number) : null;
+}
+
+/** Shorter Round of N labels for the match list cards: "R128 · Match 12-3" */
+export function matchCardLabel(round: number, instance: number, number: number): string {
+	if (!ROUND_OF[round]) return matchLabel(round, instance, number);
+	const game = number >= 2 ? `-${number}` : "";
+	return `R${ROUND_OF[round]} · Match ${instance}${game}`;
+}
+
+/** The card label, read from a match key */
+export function matchCardLabelFromKey(key: string): string | null {
+	const parts = parseMatchKey(key);
+	return parts ? matchCardLabel(parts.round, parts.instance, parts.number) : null;
 }
