@@ -836,20 +836,23 @@ a.card:focus {
    Set --flag-color on a parent. */
 .flag-wrap {
 	position: relative;
+	isolation: isolate;
 	display: inline-flex;
 	flex-shrink: 0;
 	margin-left: calc(-1 * (var(--pad-panel) + var(--flag-out)));
 }
 
+/* Starts 1px up, behind the flag, so the two always overlap at any zoom */
 .flag-wrap::before {
 	content: "";
 	position: absolute;
-	top: 100%;
+	z-index: -1;
+	top: calc(100% - 1px);
 	left: 0;
 	width: var(--flag-out);
-	height: var(--flag-out);
+	height: calc(var(--flag-out) + 1px);
 	background: color-mix(in srgb, var(--flag-color) 55%, #000);
-	clip-path: polygon(0 0, 100% 0, 100% 100%);
+	clip-path: polygon(0 0, 100% 0, 100% 100%, 0 1px);
 }
 
 .flag {

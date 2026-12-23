@@ -191,7 +191,7 @@
 .scoreSide.blue :global(.flag-wrap)::before {
 	left: auto;
 	right: 0;
-	clip-path: polygon(0 0, 100% 0, 0 100%);
+	clip-path: polygon(0 0, 100% 0, 100% 1px, 0 100%);
 }
 
 .scoreSide.blue :global(.flag) {
