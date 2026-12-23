@@ -135,11 +135,12 @@ export default function Home() {
 								<ApiDropdown
 									fetchFunction={ServerConnector.GetPrograms}
 									dataField="programs"
-									placeholder="Select Program..."
+									placeholder="Choose a program"
 									value={filters.program}
 									onChange={(val) => updateFilter("program", val)}
 									enabled={!isRegistering}
-									aria-label="Program"
+									label="Program"
+									errorMessage="Couldn't load programs. Check your connection and reload the page."
 									displayField="Name"
 									valueField="ID"
 									className={styles.searchField}
@@ -148,13 +149,13 @@ export default function Home() {
 								{/* Region dropdown - static options for now */}
 								<ApiDropdown
 									staticOptions={[
-										{ ID: "", Name: "Any Region" },
+										{ ID: "", Name: "Any region" },
 										{ ID: "Kansas", Name: "Kansas" },
 									]}
-									placeholder="Select Region..."
+									placeholder="Any region"
 									value={filters.region}
 									onChange={(val) => updateFilter("region", val)}
-									aria-label="Region"
+									label="Region"
 									displayField="Name"
 									valueField="ID"
 									className={styles.searchField}
@@ -201,14 +202,16 @@ export default function Home() {
 										})
 									}
 									dataField="Events"
-									placeholder="Select Event..."
+									placeholder={filters.fetchKey > 0 ? "Choose an event" : "Apply filters to see events"}
 									emptyMessage="No events found"
+									emptyHint="Try a different program or region."
+									errorMessage="Couldn't load events. Check your connection and apply the filters again."
 									value={filters.event}
 									onChange={(val) => updateFilter("event", val)}
 									onDataLoaded={(data) => {
 										updateFilter("events", data as VEXEmcee.API.Objects.REEvent[]);
 									}}
-									aria-label="Event"
+									label="Event"
 									displayField="Name"
 									valueField="ID"
 									className={styles.eventDropdown}
@@ -218,10 +221,10 @@ export default function Home() {
 								{selectedEventData && (selectedEventData.Divisions?.length ?? 0) > 1 && (
 									<ApiDropdown
 										staticOptions={selectedEventData.Divisions}
-										placeholder="Select Division..."
+										placeholder="Choose a division"
 										value={filters.division}
 										onChange={(val) => updateFilter("division", val)}
-										aria-label="Division"
+										label="Division"
 										displayField="Name"
 										valueField="ID"
 										className={styles.searchField}

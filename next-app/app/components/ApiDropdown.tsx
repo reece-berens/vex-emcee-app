@@ -39,7 +39,9 @@
  * @param {Function} fetchFunction - Custom async function to fetch options (alternative to endpoint)
  * @param {Array} staticOptions - Array of options to use instead of fetching
  * @param {boolean} enabled - Whether the dropdown should fetch/be interactive (default: true)
- * @param {string} emptyMessage - Message shown when no options available
+ * @param {string} emptyMessage - Shown in the field when there are no options
+ * @param {string} emptyHint - Line under the field when there are no options, saying what to try
+ * @param {string} errorMessage - Line under the field when loading fails (the raw error is shown otherwise)
  * @param {string} dataField - Field name containing the options array in API response
  * @param {string} placeholder - Text shown when no option is selected
  * @param {any} value - Currently selected value (controlled)
@@ -48,7 +50,8 @@
  * @param {string} displayField - Object property to display as option text
  * @param {string} valueField - Object property to use as option value
  * @param {string} className - CSS class for styling
- * @param {string} aria-label - Name screen readers announce for the dropdown
+ * @param {string} label - Visible name shown above the field, also its name for screen readers
+ * @param {string} aria-label - Name screen readers announce when there's no label
  */
 
 import { useState, useEffect, useRef, useId } from "react";
@@ -62,6 +65,8 @@ type ApiDropdownProps<V extends string | number> = {
 	staticOptions?: object[];
 	enabled?: boolean;
 	emptyMessage?: string;
+	emptyHint?: string;
+	errorMessage?: string;
 	dataField?: string;
 	placeholder: string;
 	value: V | "";
@@ -70,6 +75,7 @@ type ApiDropdownProps<V extends string | number> = {
 	displayField: string;
 	valueField: string;
 	className?: string;
+	label?: string;
 	"aria-label"?: string;
 };
 
@@ -79,6 +85,8 @@ export default function ApiDropdown<V extends string | number>({
 	staticOptions,
 	enabled = true,
 	emptyMessage = "No results found",
+	emptyHint,
+	errorMessage,
 	dataField = "programs",
 	placeholder,
 	value,
@@ -87,10 +95,21 @@ export default function ApiDropdown<V extends string | number>({
 	displayField,
 	valueField,
 	className,
+	label,
 	"aria-label": ariaLabel,
 }: ApiDropdownProps<V>) {
 	// Links the dropdown to its options list for screen readers
 	const listId = useId();
+	const labelId = useId();
+	const nameProps = label ? { "aria-labelledby": labelId } : { "aria-label": ariaLabel };
+	const labelElement = label && (
+		<div
+			id={labelId}
+			className="dropdown-label"
+		>
+			{label}
+		</div>
+	);
 
 	// ============================================
 	// STATE
@@ -206,8 +225,25 @@ export default function ApiDropdown<V extends string | number>({
 
 	if (loading) {
 		return (
-			<div className={`${className} custom-dropdown disabled`}>
-				<div className="dropdown-text">Loading...</div>
+			<div className="dropdown-wrapper">
+				{labelElement}
+				<div
+					className={`${className} custom-dropdown loading`}
+					role="combobox"
+					aria-expanded={false}
+					aria-disabled="true"
+					aria-busy="true"
+					{...nameProps}
+				>
+					<span className="dropdown-text">Loading</span>
+					<span className="dropdown-arrow">
+						<svg
+							width="20"
+							height="20"
+							aria-hidden="true"
+						/>
+					</span>
+				</div>
 			</div>
 		);
 	}
@@ -225,6 +261,7 @@ export default function ApiDropdown<V extends string | number>({
 
 	return (
 		<div className="dropdown-wrapper">
+			{labelElement}
 			<div
 				ref={dropdownRef}
 				className={`${className} custom-dropdown ${isOpen ? "open" : ""} ${error ? "has-error" : ""} ${isEmpty ? "disabled" : ""}`}
@@ -271,13 +308,13 @@ export default function ApiDropdown<V extends string | number>({
 				aria-expanded={isOpen}
 				aria-controls={listId}
 				aria-haspopup="listbox"
-				aria-label={ariaLabel}
+				{...nameProps}
 				aria-activedescendant={isOpen && focusedIndex >= 0 ? `${listId}-${focusedIndex}` : undefined}
 			>
-				{/* Selected value display (or placeholder) */}
+				{/* Selected value display (or placeholder, or the empty message) */}
 				<span className="dropdown-text">
 					{options.find((opt) => opt[valueField] === value)?.[displayField] || (
-						<span className="placeholder">{placeholder}</span>
+						<span className="placeholder">{showNoResults ? emptyMessage : placeholder}</span>
 					)}
 				</span>
 
@@ -290,7 +327,7 @@ export default function ApiDropdown<V extends string | number>({
 							height="20"
 							viewBox="0 0 24 24"
 							fill="none"
-							stroke="var(--error-color1)"
+							stroke="var(--accent-red)"
 							strokeWidth="1.5"
 							strokeLinecap="round"
 							strokeLinejoin="round"
@@ -362,10 +399,27 @@ export default function ApiDropdown<V extends string | number>({
 			</div>
 
 			{/* Error message (shown below dropdown) */}
-			{error && <span className="dropdown-error">{error}</span>}
+			{error && (
+				<span className="dropdown-error">
+					<svg
+						width="18"
+						height="18"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="1.5"
+						strokeLinecap="round"
+						strokeLinejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+					</svg>
+					{errorMessage ?? error}
+				</span>
+			)}
 
-			{/* Empty state message */}
-			{showNoResults && <span className="dropdown-message">{emptyMessage}</span>}
+			{/* What to try when there's nothing to pick */}
+			{showNoResults && emptyHint && <span className="dropdown-message">{emptyHint}</span>}
 		</div>
 	);
 }

@@ -422,9 +422,11 @@ p {
 	color: var(--background-color3);
 }
 
+/* Waiting on an earlier step: the light fill turns see-through over the gradient, the text stays readable */
 .btn:disabled {
-	background-color: var(--ui-purple-disabled);
-	color: rgba(255, 255, 255, 0.7);
+	background-color: rgba(250, 248, 245, 0.45);
+	color: var(--text-color);
+	border-color: transparent;
 	pointer-events: none;
 	box-shadow: none;
 }
@@ -476,6 +478,14 @@ input::placeholder {
    className strings rather than CSS modules.
 */
 
+/* Visible name above each dropdown, in the panels' section title style */
+.dropdown-label {
+	margin: 0 0 6px 2px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--background-color3);
+}
+
 /**
  * Dropdown trigger/button
  */
@@ -488,7 +498,8 @@ input::placeholder {
 	appearance: none;
 	-webkit-appearance: none;
 	-moz-appearance: none;
-	border: 1px solid var(--secondary-color);
+	border: 1px solid transparent;
+	box-shadow: var(--shadow-default);
 	transition:
 		background-color var(--transition),
 		color var(--transition),
@@ -500,11 +511,16 @@ input::placeholder {
 	align-items: center;
 }
 
+/* Same as a button's hover, and kept while the list is open */
+.custom-dropdown.open {
+	background-color: var(--ui-purple-light);
+	border-color: var(--primary-color);
+}
+
 @media (hover: hover) {
 	.custom-dropdown:hover {
 		background-color: var(--ui-purple-light);
-		border: 1px solid var(--primary-color);
-		box-shadow: var(--shadow-inset);
+		border-color: var(--primary-color);
 	}
 }
 
@@ -532,17 +548,49 @@ input::placeholder {
 	font-style: italic;
 }
 
-/* Error state */
-.custom-dropdown.has-error {
-	border-color: var(--error-color1);
-	opacity: 0.7;
+/* Loading: a grey shimmering block like the skeletons, the same size as the field */
+.custom-dropdown.loading {
+	background: linear-gradient(90deg, rgba(0, 0, 0, 0.09) 25%, rgba(0, 0, 0, 0.06) 50%, rgba(0, 0, 0, 0.09) 75%) 0 0 / 200% 100%;
+	box-shadow: none;
+	color: transparent;
 	pointer-events: none;
 }
 
-/* Disabled state */
-.custom-dropdown.disabled {
-	opacity: 0.7;
+.custom-dropdown.loading .dropdown-arrow {
+	visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.custom-dropdown.loading {
+		animation: dropdown-shimmer 1.5s infinite;
+	}
+}
+
+@keyframes dropdown-shimmer {
+	0% {
+		background-position: 200% 0;
+	}
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+/* Error: readable, with a 2px red edge (the inset shadow adds the second pixel without moving anything) */
+.custom-dropdown.has-error {
+	border-color: var(--accent-red);
+	box-shadow: inset 0 0 0 1px var(--accent-red);
 	pointer-events: none;
+}
+
+/* Waiting on an earlier step, or nothing to pick: the light fill turns see-through, the text stays readable */
+.custom-dropdown.disabled {
+	background-color: rgba(250, 248, 245, 0.45);
+	box-shadow: none;
+	pointer-events: none;
+}
+
+.custom-dropdown.disabled .placeholder {
+	color: var(--text-color);
 }
 
 /* Wrapper for dropdown + error message */
@@ -551,13 +599,17 @@ input::placeholder {
 	flex-direction: column;
 }
 
-/* Error and empty state messages */
+/* One line under a field for hints, no results and errors */
 .dropdown-error,
 .dropdown-message {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 6px 0 0 2px;
 	color: var(--background-color3);
-	font-size: var(--font-size-sm);
-	margin-block: var(--space-xs);
-	padding-left: var(--space-sm);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.35;
 }
 
 /**
@@ -570,8 +622,6 @@ input::placeholder {
 	left: -1px;
 	width: calc(100% + 2px);
 	background: var(--background-color3);
-	outline: 1px solid var(--primary-color);
-	outline-offset: -1px;
 	border-radius: var(--border-radius);
 	box-shadow: var(--shadow-focus);
 	z-index: 200;
@@ -611,54 +661,35 @@ input::placeholder {
 	padding: var(--space-lg);
 	cursor: pointer;
 	transition: background var(--transition);
-	border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-@media (hover: hover) {
-	.dropdown-list li:hover {
-		background: var(--ui-purple);
-		color: var(--background-color3);
-	}
+	border-bottom: 1px solid var(--stat-line);
 }
 
 .dropdown-list li:last-child {
 	border-bottom: none;
 }
 
-/* Option content layout (text + checkmark) */
+/* Option content layout (text + checkmark, which takes the row's text color) */
 .dropdown-item {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
 }
 
-/* Currently selected item */
 .dropdown-item.selected {
-	background: var(--background-color1);
+	font-weight: 600;
 }
 
-/* Keyboard-focused item */
+/* Mouse: a light purple tint, a clear step from the plain rows but lighter than the keyboard purple */
+@media (hover: hover) {
+	.dropdown-item:hover {
+		background: color-mix(in srgb, var(--ui-purple) 50%, var(--background-color3));
+	}
+}
+
+/* Keyboard: the solid purple, on the selected row too */
 .dropdown-item.focused {
 	background: var(--ui-purple);
 	color: var(--background-color3);
-}
-
-/* Selected AND focused */
-.dropdown-item.selected.focused {
-	background: var(--ui-purple-dark);
-	color: var(--background-color3);
-}
-
-@media (hover: hover) {
-	.dropdown-item:hover {
-		background: var(--ui-purple);
-		color: var(--background-color3);
-	}
-
-	.dropdown-item.selected:hover {
-		background: var(--ui-purple-dark);
-		color: var(--background-color3);
-	}
 }
 
 /* ============================================
