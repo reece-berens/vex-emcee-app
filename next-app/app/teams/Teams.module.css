@@ -1,0 +1,231 @@
+/**
+ * Teams Page Styles (Teams.module.css)
+ *
+ * Styles for the teams list page including:
+ * - Page background override
+ * - Team list container
+ * - Team list items
+ */
+
+/* ============================================
+   PAGE LAYOUT
+   ============================================ */
+
+/** Override gradient background for list page */
+.page {
+	/* background: var(--background-color2); */
+	padding-inline: 0px;
+}
+
+.pageTitle {
+	padding-inline: var(--page-edge);
+	color: var(--background-color3);
+	margin-bottom: 0px;
+}
+
+/* ============================================
+   SEARCH BAR
+   ============================================ */
+
+@property --gradient-angle {
+	syntax: "<angle>";
+	initial-value: 0deg;
+	inherits: false;
+}
+
+/** Search bar input styles */
+.searchWrapper {
+	display: flex;
+	position: sticky;
+	top: 54px;
+	z-index: 10;
+	padding: var(--space-lg) 0px;
+	padding-bottom: 32px; /* Extra space for fade */
+	align-items: center;
+}
+
+.searchWrapper::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	-webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+	mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+	/* background: rgba(139, 107, 194, 0.1); TODO: Not decided on this yet... oh well */
+	z-index: -1;
+}
+
+.searchInputWrapper {
+	display: flex;
+	position: relative;
+	flex: 1;
+	border-radius: var(--border-radius-pill);
+	margin-inline: var(--page-edge);
+}
+
+.searchInputWrapper::before {
+	content: "";
+	position: absolute;
+	inset: -3px;
+	border-radius: var(--border-radius-pill);
+	background: conic-gradient(from var(--gradient-angle), var(--gradient-red), var(--gradient-blue), var(--gradient-red));
+	z-index: -1;
+	opacity: 0;
+	transition: opacity ease-in-out 0.3s;
+	box-shadow: var(--shadow-focus);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.searchInputWrapper::before {
+		animation: rotate-gradient 2s linear infinite;
+	}
+}
+
+/* The ring is this input's focus indicator so focus always shows it */
+.searchInputWrapper:focus-within::before {
+	opacity: 1;
+}
+
+@media (hover: hover) {
+	.searchInputWrapper:hover::before {
+		opacity: 1;
+	}
+}
+
+@keyframes rotate-gradient {
+	0% {
+		--gradient-angle: 0deg;
+	}
+	100% {
+		--gradient-angle: 360deg;
+	}
+}
+
+.searchIcon {
+	position: absolute;
+	left: var(--space-lg);
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--text-muted);
+	pointer-events: none;
+	z-index: 2;
+}
+
+.searchInput {
+	position: relative;
+	z-index: 1;
+	padding: calc(var(--space-lg) + 1px) var(--space-lg) var(--space-lg) 44px;
+	border-radius: var(--border-radius-pill);
+	background: var(--background-color3);
+	flex: 1;
+	box-shadow: var(--shadow-focus);
+	font-size: var(--font-size-md);
+}
+
+.searchInput:focus {
+	outline: none;
+}
+
+@media (hover: hover) {
+	.searchInput:hover {
+		background: var(--ui-purple-light);
+		box-shadow: var(--shadow-focus);
+		border-color: transparent;
+	}
+}
+
+.searchInput::placeholder {
+	font-size: var(--font-size);
+}
+
+/* ============================================
+   TEAM LIST
+   ============================================ */
+
+/** Section cardback that holds cardgrid */
+.section {
+	margin-inline: 32px;
+}
+
+.messageSection {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xs);
+	justify-content: center;
+	align-items: center;
+	height: 250px;
+	margin-inline: 32px;
+}
+
+/** List/grid of team cards */
+.cardGrid {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gap);
+}
+
+/** Individual team card */
+.card {
+	display: flex;
+	flex-direction: column;
+	justify-content: baseline;
+	gap: var(--space-xs);
+}
+
+.topRow {
+	display: flex;
+}
+
+.bottomRow {
+	display: flex;
+	gap: var(--space-lg);
+	margin-top: var(--space-xs);
+}
+
+/** Team number text */
+.teamNumber {
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: var(--font-size-md);
+	line-height: 1.2;
+}
+
+.teamName {
+	font-size: var(--font-size-sm);
+	overflow-wrap: break-word;
+}
+
+.label {
+	font-size: var(--font-size-xs);
+	font-weight: 500;
+	color: var(--text-muted);
+}
+
+.value {
+	font-family: var(--font-display);
+	font-size: var(--font-size);
+	font-weight: 600;
+}
+
+.skeletonCard {
+	height: 104.6px;
+	background: linear-gradient(90deg, rgba(0, 0, 0, 0.09) 25%, rgba(0, 0, 0, 0.06) 50%, rgba(0, 0, 0, 0.09) 75%);
+	background-size: 200% 100%;
+	border-radius: var(--border-radius);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.skeletonCard {
+		animation: shimmer 1.5s infinite;
+	}
+}
+
+@keyframes shimmer {
+	0% {
+		background-position: 200% 0;
+	}
+	100% {
+		background-position: -200% 0;
+	}
+}

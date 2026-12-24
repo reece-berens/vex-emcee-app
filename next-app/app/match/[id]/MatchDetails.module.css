@@ -1,0 +1,521 @@
+/**
+ * Match Detail Page Styles (MatchDetails.module.css)
+ *
+ * Full-screen overlay for match details with:
+ * - Sticky top bar with blur backdrop for back button
+ * - Score display with ratio bar
+ * - Red/blue alliance sections with team cards
+ * - Max-width content area for tablet/desktop
+ */
+
+.page {
+	position: fixed;
+	inset: 0;
+	z-index: 300;
+	background: var(--background-color1);
+	overflow-y: auto;
+	scrollbar-gutter: stable both-edges;
+	scrollbar-width: thin;
+	scrollbar-color: var(--ui-purple) transparent;
+}
+
+/* ============================================
+   STICKY TOP BAR (with blur backdrop)
+   ============================================ */
+
+.topBar {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--space-lg) var(--page-edge);
+	padding-bottom: var(--space-xl);
+}
+
+.topBar::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	-webkit-backdrop-filter: blur(4px);
+	backdrop-filter: blur(4px);
+	-webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+	mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+	z-index: -1;
+}
+
+.backButton {
+	border-radius: var(--border-radius-pill);
+	padding: var(--space-sm);
+	aspect-ratio: 1;
+	box-shadow: var(--shadow-focus);
+}
+
+.backIcon {
+	position: relative;
+	left: -1px;
+}
+
+/* ============================================
+   SCROLLABLE CONTENT
+   ============================================ */
+
+.content {
+	max-width: 600px;
+	margin-inline: auto;
+	margin-bottom: var(--space-xl);
+}
+
+@media (min-width: 768px) {
+	.content {
+		max-width: 900px;
+	}
+}
+
+@media (min-width: 1024px) {
+	.content {
+		max-width: 1100px;
+	}
+}
+
+/* ============================================
+   MATCH HEADER
+   ============================================ */
+
+.matchHeader {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-sm);
+	margin-bottom: var(--space-lg);
+	padding-inline: var(--page-edge);
+}
+
+.matchTitle {
+	font-family: var(--font-display);
+	font-size: var(--font-size-lg);
+	font-weight: 600;
+	color: var(--text-color);
+	overflow-wrap: break-word;
+}
+
+/* ============================================
+   SCORE SECTION
+   ============================================ */
+
+.red {
+	--flag-color: var(--accent-red);
+}
+
+.blue {
+	--flag-color: var(--accent-blue);
+}
+
+/* Lines up with the match list's widest cards on desktop */
+.scoreSection {
+	--tag-size: 12px;
+	margin: 0 max(var(--page-edge), calc((100% - 772px) / 2)) var(--gap-section);
+	padding: var(--pad-panel) 0;
+	background: var(--background-color3);
+	border-radius: var(--border-radius-big);
+	box-shadow: var(--shadow-default);
+}
+
+/* VS stays in the middle, whatever the scores and flags measure */
+.scoreRow {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	align-items: center;
+	gap: var(--space-sm);
+	margin-bottom: var(--space-md);
+}
+
+.scoreSide {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.scoreSide.blue {
+	flex-direction: row-reverse;
+}
+
+.scoreSide :global(.flag-wrap) {
+	font-size: 13px;
+	margin-left: calc(-1 * var(--flag-out));
+}
+
+.scoreSide.red :global(.flag-wrap),
+.teamCardHeaderMain :global(.flag-wrap) {
+	margin-right: auto;
+}
+
+.scoreValue {
+	font-family: var(--font-display);
+	font-size: clamp(24px, 3vw + 13px, 40px);
+	font-weight: 600;
+	line-height: 1;
+	color: var(--text-color);
+}
+
+.winner .scoreValue {
+	font-weight: 800;
+}
+
+.winLetter {
+	padding-inline: var(--space-xs);
+	letter-spacing: 0;
+}
+
+.vs {
+	display: flex;
+	font-size: var(--font-size-xs);
+	font-weight: 500;
+	color: var(--text-muted);
+}
+
+/* ============================================
+   FLAGS (shared .flag-wrap and .flag in globals.css)
+   ============================================ */
+
+.scoreSide :global(.flag) {
+	height: 20px;
+}
+
+.scoreSide.blue :global(.flag-wrap) {
+	margin-left: auto;
+	margin-right: calc(-1 * var(--flag-out));
+}
+
+.scoreSide.blue :global(.flag-wrap)::before {
+	left: auto;
+	right: 0;
+	clip-path: polygon(0 0, 100% 0, 100% 1px, 0 100%);
+}
+
+.scoreSide.blue :global(.flag) {
+	padding: 0 calc(var(--pad-panel) + var(--flag-out)) 0 calc(6px + var(--flag-slope));
+	clip-path: polygon(0 0, 100% 0, 100% 100%, var(--flag-slope) 100%);
+}
+
+/* Score Bar */
+.scoreBar {
+	--bar-inset: var(--pad-panel);
+	display: flex;
+	height: 8px;
+	margin-inline: var(--bar-inset);
+	border-radius: var(--border-radius-label);
+	overflow: hidden;
+	background: var(--background-color2);
+}
+
+.scoreBarBlue {
+	background: var(--accent-blue);
+}
+
+.scoreBarRed {
+	background: var(--accent-red);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.scoreBarBlue,
+	.scoreBarRed {
+		transition: width 0.3s ease;
+	}
+}
+
+/* ============================================
+   ALLIANCE SECTIONS
+   ============================================ */
+
+.alliancesContainer {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xl);
+}
+
+@media (min-width: 768px) {
+	.alliancesContainer {
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 0;
+	}
+}
+
+.allianceSection {
+	flex: 1;
+	padding-inline: var(--page-edge);
+}
+
+.allianceHeader {
+	display: flex;
+	align-items: center;
+	gap: var(--space-sm);
+	margin-bottom: var(--space-lg);
+	padding-bottom: var(--space-sm);
+	border-bottom: 2px solid;
+	min-height: 20px;
+}
+
+/* Collapse-all button, commented out with its markup in AllianceColumn
+.collapseButton {
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	background: none;
+	border: none;
+	cursor: pointer;
+	transition: opacity var(--transition);
+}
+
+@media (hover: hover) {
+	.collapseButton:hover {
+		opacity: 0.7;
+	}
+}
+
+.allianceHeader.red .collapseButton {
+	color: var(--accent-red);
+}
+
+.allianceHeader.blue .collapseButton {
+	color: var(--accent-blue);
+}
+*/
+
+.allianceHeader.blue {
+	border-color: var(--accent-blue);
+}
+
+.allianceHeader.red {
+	border-color: var(--accent-red);
+}
+
+.allianceTitle {
+	font-size: var(--font-size-sm);
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.allianceHeader.blue .allianceTitle {
+	color: var(--accent-blue);
+}
+
+.allianceHeader.red .allianceTitle {
+	color: var(--accent-red);
+}
+
+/* ============================================
+   TEAM CARDS
+   ============================================ */
+
+.teamCard {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-md);
+	background: var(--background-color2);
+	border-radius: var(--border-radius-big);
+	padding-top: var(--pad-panel);
+	margin-bottom: var(--pad-panel);
+}
+
+.teamCardHeader {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xs);
+	padding-inline: var(--pad-panel);
+}
+
+.teamCardHeaderMain {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.teamCardHeaderDetails {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-xs);
+}
+
+.teamNumber {
+	padding-block: 1px;
+	font-size: var(--font-size-md);
+	font-weight: 600;
+}
+
+.teamLink {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--space-xs);
+	background: var(--background-color3);
+	border: 1px solid transparent;
+	border-radius: 50%;
+	color: var(--text-color);
+	cursor: pointer;
+	transition:
+		background var(--transition),
+		border-color var(--transition),
+		transform var(--transition);
+}
+
+@media (hover: hover) {
+	.teamLink:hover {
+		border-color: var(--primary-color);
+		background: var(--ui-purple-light);
+	}
+}
+
+/* Same pressed state as cards and buttons (globals.css) */
+@media (prefers-reduced-motion: no-preference) {
+	.teamLink:active {
+		transform: scale(0.95);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.teamLink:active {
+		filter: brightness(0.95);
+	}
+}
+
+.teamName {
+	font-size: var(--font-size-sm);
+	color: var(--text-color);
+	font-weight: 500;
+	display: block;
+	overflow-wrap: break-word;
+}
+
+.teamLocation {
+	font-size: var(--font-size-xs);
+	color: var(--primary-color);
+	display: block;
+}
+
+/* ============================================
+   HIGHLIGHTS
+   ============================================ */
+.highlightsSection {
+	padding-inline: var(--pad-panel);
+}
+
+/* Both highlights on one light card, label first like a stat read out loud */
+.summaryRow {
+	display: flex;
+	padding: 10px 0;
+	background: var(--background-color3);
+	border-radius: var(--border-radius);
+	box-shadow: var(--shadow-default);
+}
+
+.summaryBox {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 0 12px;
+}
+
+.summaryBox + .summaryBox {
+	border-left: 1px solid var(--stat-line);
+}
+
+.summaryLabel {
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.summaryValue {
+	font-family: var(--font-display);
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+/* ============================================
+   CUSTOM ACCORDION STYLES
+   ============================================ */
+
+.accordionStack {
+	display: flex;
+	flex-direction: column;
+}
+
+.accordionTop {
+	margin-bottom: 0 !important;
+	border-radius: 0 !important;
+}
+
+.accordionBottom {
+	margin-bottom: 0 !important;
+	border-radius: 0 0 var(--border-radius-big) var(--border-radius-big) !important;
+}
+
+@media (hover: hover) {
+	.accordionTop:hover,
+	.accordionBottom:hover {
+		background: rgba(0, 0, 0, 0.02);
+	}
+}
+
+/* ============================================
+   SKELETON LOADING
+   ============================================ */
+
+.skeleton {
+	background: linear-gradient(90deg, rgba(0, 0, 0, 0.09) 25%, rgba(0, 0, 0, 0.06) 50%, rgba(0, 0, 0, 0.09) 75%);
+	background-size: 200% 100%;
+	border-radius: var(--border-radius);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.skeleton,
+	.skeletonCard {
+		animation: shimmer 1.5s infinite;
+	}
+}
+
+.skeletonText {
+	display: inline-block;
+	height: 1em;
+	vertical-align: middle;
+}
+
+.skeletonCard {
+	background: linear-gradient(90deg, rgba(0, 0, 0, 0.09) 25%, rgba(0, 0, 0, 0.06) 50%, rgba(0, 0, 0, 0.09) 75%) 0 0 / 200% 100%;
+	box-shadow: none;
+}
+
+.skeletonCard *,
+.skeletonHidden {
+	visibility: hidden;
+}
+
+.skeletonIcon {
+	width: 16px;
+	height: 16px;
+}
+
+.skeletonAllianceHeader {
+	border-color: transparent;
+}
+
+.skeletonAccordions svg {
+	display: none;
+}
+
+@keyframes shimmer {
+	0% {
+		background-position: 200% 0;
+	}
+	100% {
+		background-position: -200% 0;
+	}
+}

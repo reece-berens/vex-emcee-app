@@ -1,215 +1,867 @@
+/**
+ * Global Styles (globals.css)
+ *
+ * App-wide styles and design system definitions.
+ * This file establishes the visual foundation for the entire app.
+ *
+ * Organization:
+ * 1. CSS Custom Properties (Design Tokens)
+ * 2. CSS Reset
+ * 3. Typography Utilities
+ * 4. Layout System
+ * 5. Button Styles
+ * 6. Input Styles
+ * 7. Dropdown Styles
+ * 8. Card Styles
+ * 9. Responsive Breakpoints
+ */
+
+/* ============================================
+   1. CSS CUSTOM PROPERTIES (Design Tokens)
+   ============================================
+   These variables define the design system and
+   should be used throughout the app for consistency.
+*/
 :root {
-    --text-color: #444; /* Default text color */
-    --primary-color: #465362; /* Dark gray */
-    --secondary-color: #9ba7b5; /* Alt gray */
-    --background-color1: #ecebeb; /* Light gray */
-    --background-color2: #cccccc; /* Medium gray */
-    --font-family: "Inter", Arial, sans-serif;
-    --font-size-lg: 20px;
-    --font-size: 16px;
-    --font-size-sm: 14px;
-    --border-radius: 6px;
-    --transition: 0.2s ease;
+	/* --------------------------------------------
+	   Text Colors
+	   -------------------------------------------- */
+	--text-color: #222228; /* Primary text */
+	--text-muted: #545b6a; /* Secondary/muted text. 4.62:1 on --background-color2, the darkest background it sits on */
 
-    /* Red vs Blue accent colorings */
-    --accent-color1: #ff0035; /* Red */
-    --accent-color2: #3595da; /* Blue */
+	/* --------------------------------------------
+	   Brand Colors
+	   -------------------------------------------- */
+	--primary-color: #465362; /* Dark gray - borders, accents */
+	--primary-color-transparent: rgba(70, 83, 98, 0.5); /* For subtle borders */
+	--secondary-color: #9ba7b5; /* Medium gray */
 
-    /* Common spacing variables */
-    --space-xs: 0.25rem;
-    --space-sm: 0.5rem;
-    --space-md: 0.75rem;
-    --space-lg: 1rem;
-    --space-xl: 1.5rem;
-    --space-xxl: 2rem;
+	/* --------------------------------------------
+	   Background Colors
+	   -------------------------------------------- */
+	--background-color1: #f0ebe5; /* Cream - main bg */
+	--background-color2: #d9d4cc; /* Darker cream - card backs */
+	--background-color3: #faf8f5; /* Lightest - cards, inputs */
+	--stat-line: rgba(34, 34, 40, 0.12); /* Dividers between stat rows on light cards */
+	--background-color1-transparent: rgba(232, 230, 227, 0.5); /* For frosted glass effect */
+	--background-very-transparent: rgba(255, 255, 255, 0.2); /* Subtle overlays */
 
-    /* Common shadow variables */
-    --shadow-inset: inset 0 1px 3px 0 rgba(0, 0, 0, 0.08), inset 0 1.5px 6px 0 rgba(0, 0, 0, 0.04);
-    --shadow-default: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1.5px 6px 0 rgba(0, 0, 0, 0.04);
-    --shadow-darker: 0 4px 12px 0 rgba(0, 0, 0, 0.18), 0 8px 24px 0 rgba(0, 0, 0, 0.12);
+	/* --------------------------------------------
+	   Semantic Colors
+	   -------------------------------------------- */
+	--error-color1: #ef4444; /* Error states, validation */
+
+	/* --------------------------------------------
+	   Purple UI Palette
+	   Used for interactive elements (buttons, links, focus states)
+	   -------------------------------------------- */
+	--ui-purple-light: #f8f6fb; /* Hover backgrounds, subtle highlights */
+	--ui-purple: #7958ae; /* Primary accent - buttons, links. 5.19:1 with --background-color3 text on it */
+	--ui-purple-dark: #7958ae; /* Strong emphasis - active states. Same purple, so every purple in the app matches */
+
+	/* --------------------------------------------
+	   VEX Alliance Colors
+	   Red vs Blue theming for match displays
+	   -------------------------------------------- */
+	--accent-red: #d4042b; /* Red alliance. 4.6:1 on --background-color1, 5.45:1 with white text on it */
+	--accent-blue: #0167cc; /* Blue alliance. 4.65:1 on --background-color1, 5.51:1 with white text on it */
+
+	/* Brighter versions for the page background and the Teams search ring, which have no text on them */
+	--gradient-red: #ff0035;
+	--gradient-blue: #0a84ff;
+	--gradient-purple: #8b6bc2;
+
+	/* --------------------------------------------
+	   Status Colors
+	   Colors used for match success or other statuses
+	   -------------------------------------------- */
+	--ui-gold: gold;
+
+	/* --------------------------------------------
+	   Typography
+	   -------------------------------------------- */
+	--font-family: var(--font-sora), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--font-display: var(--font-sora), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--font-size-hero: 24px; /* Page titles */
+	--font-size-lg: 20px; /* Section headers */
+	--font-size-md: 18px; /* In-between for details page */
+	--font-size: 16px; /* Body text */
+	--font-size-sm: 14px; /* Small text, labels */
+	--font-size-xs: 12px; /* Indiv Match+Team page details */
+
+	/* --------------------------------------------
+	   Border Radius
+	   -------------------------------------------- */
+	--border-radius-label: 3px; /* W, TIE, LIVE and other small tags */
+	--border-radius-input: 8px; /* Form inputs */
+	--border-radius: 8px; /* Cards, buttons, dropdowns, stat boxes */
+	--border-radius-big: 22px; /* Panels: cardbacks, accordions, team cards */
+	--border-radius-pill: 100px; /* Search, nav pill, back buttons */
+
+	/* --------------------------------------------
+	   Spacing Scale
+	   Based on rem units (1rem = 16px default)
+	   -------------------------------------------- */
+	--space-xxs: 2px;
+	--space-xs: 0.25rem; /* 4px */
+	--space-sm: 0.5rem; /* 8px */
+	--space-md: 0.75rem; /* 12px */
+	--space-lg: 1rem; /* 16px */
+	--space-xl: 1.5rem; /* 24px */
+
+	--page-edge: 14px;
+	--pad-panel: 14px; /* --border-radius-big - --border-radius */
+	--pad-card: 16px;
+	--pad-box: 12px;
+	--gap: 10px; /* Between list items, and below headings */
+	--gap-section: 24px;
+
+	--panel-border: 1px;
+	--flag-slope: 1.35em;
+	--flag-out: 4px; /* How far a flag sticks out past its panel */
+
+	/* --------------------------------------------
+	   Transitions
+	   -------------------------------------------- */
+	--transition: 0.15s ease;
+
+	/* --------------------------------------------
+	   Shadows
+	   -------------------------------------------- */
+	/* Inset shadow for "pressed" elements (nav pills, inputs on focus) */
+	--shadow-inset-purple:
+		inset 0 2px 4px rgba(107, 75, 155, 0.35), inset 0 4px 8px rgba(107, 75, 155, 0.25),
+		inset 0 -1px 2px rgba(255, 255, 255, 0.3);
+
+	/* Non-purple version */
+	--shadow-inset:
+		inset 0 2px 4px rgba(0, 0, 0, 0.15), inset 0 4px 8px rgba(0, 0, 0, 0.1),
+		inset 0 -1px 2px rgba(255, 255, 255, 0.3);
+
+	/* Elevation shadows for cards/buttons */
+	--shadow-default: 0 1px 3px 0 rgba(0, 0, 0, 0.12), 0 2px 8px 0 rgba(0, 0, 0, 0.06);
+	--shadow-hover: 0 4px 12px 0 rgba(0, 0, 0, 0.15);
+	--shadow-focus: 0 6px 20px 0 rgba(0, 0, 0, 0.2);
 }
 
-.hidden {
-    display: none;
+/* ============================================
+   2. CSS RESET
+   ============================================
+   Normalize browser defaults for consistent styling
+*/
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+	font-size: inherit;
+	font-weight: inherit;
+	margin: 0;
 }
 
-/* Classic 3-Column Layout using Flexbox */
+/* ============================================
+   3. TYPOGRAPHY UTILITIES
+   ============================================
+   Reusable text styling classes
+*/
+
+/* Size classes */
+.text-lg {
+	font-size: var(--font-size-lg);
+}
+.text-base {
+	font-size: var(--font-size);
+}
+.text-sm {
+	font-size: var(--font-size-sm);
+}
+.text-hero {
+	font-size: var(--font-size-hero);
+}
+
+/* Heading styles with appropriate margins */
+.heading-primary {
+	font-weight: 700;
+	color: var(--text-color);
+	margin-bottom: var(--space-lg);
+}
+
+/* Section heading inside a panel, 20px from the panel's top edge */
+.panel-heading {
+	padding-top: calc(20px - var(--pad-panel));
+}
+
+/* Text modifiers */
+.text-muted {
+	color: var(--text-muted);
+	font-weight: 400;
+}
+.text-bold {
+	font-weight: 600;
+}
+.text-label {
+	color: var(--text-color);
+	margin-bottom: var(--space-xs);
+}
+.text-white {
+	color: var(--background-color3);
+}
+/* Only on a light background, like a cardback */
+.text-error {
+	color: var(--error-color1);
+}
+.text-display {
+	font-family: var(--font-display);
+}
+
+/* Background modifiers */
+.bg-transparent {
+	background: var(--background-very-transparent) !important;
+}
+
+/* Text to be shown instead of a listing when there's an error or no search results */
+.messageSpan {
+	margin: var(--space-md) auto;
+	font-size: var(--font-size-sm);
+	font-weight: 400;
+}
+
+/* ============================================
+   4. LAYOUT SYSTEM
+   ============================================
+   Core layout structure for the app.
+
+   Visual structure:
+   ┌─────────────────────────────┐
+   │ .layout-header (fixed)      │
+   ├─────────────────────────────┤
+   │ .scroll-wrapper             │
+   │   └─ .layout-main           │
+   │        └─ .layout-content   │
+   ├─────────────────────────────┤
+   │ .layout-footer (fixed)      │
+   └─────────────────────────────┘
+*/
+
+/**
+ * Root layout container
+ * - Full viewport height
+ * - Flex column for header/content/footer structure
+ * - Gradient background with noise texture overlay
+ */
 .layout {
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-    background: var(--background-color1);
-    font-family: var(--font-family);
-    margin: 0 !important;
-    color: var(--text-color);
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+	font-family: var(--font-family);
+	font-variant-numeric: tabular-nums;
+	margin: 0 !important;
+	color: var(--text-color);
+	overflow: hidden; /* Prevent body scroll - scroll happens in .scroll-wrapper */
+
+	/* Noise texture over red, purple and blue blobs on a diagonal gradient */
+	background-image:
+		url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E"),
+		radial-gradient(circle at 75% 30%, rgba(10, 132, 255, 0.75) 0%, transparent 55%),
+		radial-gradient(circle at 25% 70%, rgba(255, 0, 53, 0.7) 0%, transparent 55%),
+		radial-gradient(circle at 50% 50%, #8b6bc273 0%, transparent 55%),
+		linear-gradient(230deg, var(--gradient-blue) 0%, var(--gradient-purple) 50%, var(--gradient-red) 100%);
+	background-size:
+		100px 100px,
+		180vw 180vh,
+		160vw 160vh,
+		140vw 140vh,
+		100% 100%;
+	background-position:
+		0 0,
+		-40vw -40vh,
+		-30vw -30vh,
+		-20vw -20vh,
+		center center;
+
+	background-attachment: fixed;
+	min-height: 100vh;
 }
 
+/**
+ * Fixed header. The title and the frosted background fade in separately as you scroll;
+ * the background fades through --header-bg (0 to 1)
+ */
 .layout-header {
-    background: var(--primary-color);
-    color: #fff;
-    padding: var(--space-lg);
-    transition: background var(--transition);
-    text-align: center;
-    box-shadow: var(--shadow-darker);
-    z-index: 1000;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 22px; /* 54px total with the padding */
+	color: var(--text-color);
+	padding: var(--space-lg);
+	text-align: center;
+	z-index: 100;
+	overflow: hidden;
+	flex-shrink: 0;
 }
 
-/* Entire mid-section "body" including the three columns */
-.layout-main {
-    display: flex;
-    flex-grow: 1;
-    width: 100%;
-    height: 100%;
-    overflow-y: hidden;
+/* Frosted glass. The clip-path has to be here: on the header it would stop the blur from reaching the page */
+.layout-header::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	opacity: var(--header-bg, 1);
+	transition: background var(--transition);
+	background: var(--background-color1-transparent);
+	-webkit-backdrop-filter: blur(20px) saturate(200%) brightness(1.1);
+	backdrop-filter: blur(20px) saturate(200%) brightness(1.1);
+	border-bottom: 1px solid var(--primary-color-transparent);
+	clip-path: inset(0 0 0 0);
 }
 
-/* Just the middle column (the main content) */
-.layout-content {
-    flex-grow: 1;
-    min-height: 0;
-    align-items: center;
-    padding: var(--space-lg);
-    overflow-y: auto;
-    margin-inline: auto;
-    max-width: 50vw; /* Limit width to 50% of viewport */
-}
-
-.layout-sidebar {
-    background: var(--background-color2);
-    border-right: 1px solid var(--primary-color);
-    width: 200px;
-    min-width: 150px;
-    box-sizing: border-box;
-    padding: var(--space-lg);
-}
-
-.layout-extra {
-    background: var(--background-color2);
-    border-left: 1px solid var(--primary-color);
-    width: 200px;
-    min-width: 150px;
-    box-sizing: border-box;
-    padding: var(--space-lg);
-}
-
+/**
+ * Fixed footer (contains BottomNav)
+ * Same frosted glass effect as header
+ */
 .layout-footer {
-    background: var(--primary-color);
-    color: #fff;
-    padding: var(--space-lg);
-    transition: background var(--transition);
-    text-align: center;
-    z-index: 1000;
+	color: var(--text-color);
+	transition: background var(--transition);
+	background: var(--background-color1-transparent);
+	-webkit-backdrop-filter: blur(20px) saturate(200%) brightness(1.1);
+	backdrop-filter: blur(20px) saturate(200%) brightness(1.1);
+	border-top: 1px solid var(--primary-color-transparent);
 }
 
-/* Responsive adjustments */
-@media (max-width: 900px) {
-    .layout-sidebar,
-    .layout-extra {
-        display: none; /* Hide sidebars on smaller screens */
-    }
-    .layout-content {
-        max-width: 75vw; /* Allow content to take full width */
-    }
-}
-@media (max-width: 600px) {
-    .layout-header,
-    .layout-footer {
-        text-align: center;
-    }
-    .layout-sidebar,
-    .layout-extra {
-        padding: var(--space-sm);
-    }
-    .layout-content {
-        max-width: 100vw; /* Allow content to take full width */
-    }
+/**
+ * Scrollable content wrapper
+ * This is where page content scrolls, not the body
+ */
+.scroll-wrapper {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 0;
+	min-width: 0;
+	overflow-y: auto;
+
+	/* Reserve scrollbar space on both sides so content stays centered and doesn't shift (phones overlay theirs) */
+	scrollbar-gutter: stable both-edges;
+	scrollbar-width: thin;
+	scrollbar-color: var(--ui-purple-light) transparent;
 }
 
-/* Button Styles */
-button {
-    padding: var(--space-sm) var(--space-md);
-    border-radius: var(--border-radius);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-xs);
-    font-size: var(--font-size);
-    cursor: pointer;
-    border: 1px solid transparent;
-    box-shadow: var(--shadow-default);
-    background: none;
-    color: white;
-    transition: background var(--transition), color var(--transition), border-color var(--transition);
+/**
+ * Main content area
+ * Adds padding and accounts for fixed header height
+ */
+.layout-main {
+	padding-inline: var(--page-edge);
+	padding-top: 54px; /* Height of header */
 }
 
-button > span {
-    padding-top: 2px;
+/**
+ * Content container with max-width
+ * Centers content and constrains width on larger screens
+ */
+.layout-content {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 0;
+	min-height: 0;
+	width: 100%;
+	margin: auto;
+	max-width: 600px;
 }
 
-button:is(:hover, :focus-visible) {
-    background: white;
-    opacity: 0.9;
-    border-color: var(--primary-color);
-    color: var(--primary-color);
+/* ============================================
+   5. BUTTON STYLES
+   ============================================
+*/
+
+/**
+ * Base button style
+ * All buttons should use .btn class plus optional modifiers
+ */
+.btn {
+	color: var(--text-color);
+	background: var(--background-color3);
+	padding: var(--space-sm) var(--space-md);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--space-xs);
+	font-size: var(--font-size);
+	text-decoration: none;
+	font-family: inherit;
+	cursor: pointer;
+	border: 1px solid transparent;
+	border-radius: var(--border-radius);
+	box-shadow: var(--shadow-default);
+	transition:
+		background var(--transition),
+		color var(--transition),
+		border-color var(--transition),
+		transform var(--transition);
 }
 
+@media (hover: hover) {
+	.btn:hover {
+		background: var(--ui-purple-light);
+		border-color: var(--primary-color);
+		color: var(--text-color);
+	}
+}
+
+/* Button variants */
 .btn-primary {
-    background: var(--accent-color2);
-    color: var(--background-color1);
+	background: var(--ui-purple);
+	color: var(--background-color3);
 }
 
 .btn-secondary {
-    background: var(--accent-color1);
-    color: var(--background-color1);
+	background: var(--ui-purple-dark);
+	color: var(--background-color3);
 }
 
-/* Custom dropdown menu styling for <select> */
-select {
-    background: var(--primary-color);
-    color: white;
-    border: 1px solid transparent;
-    border-radius: var(--border-radius);
-    padding: var(--space-lg) var(--space-xl);
-    font-size: var(--font-size-lg);
-    cursor: pointer;
-    text-align: center;
-    transition: background var(--transition), color var(--transition), border-color var(--transition);
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    text-overflow: ellipsis;
+/* Waiting on an earlier step: the light fill turns see-through over the gradient, the text stays readable */
+.btn:disabled {
+	background-color: rgba(250, 248, 245, 0.45);
+	color: var(--text-color);
+	border-color: transparent;
+	pointer-events: none;
+	box-shadow: none;
 }
 
-select:is(:hover, :focus-visible) {
-    background: white;
-    opacity: 0.9;
-    color: var(--primary-color);
-    border: 1px solid var(--primary-color);
-    box-shadow: var(--shadow-inset);
+/* ============================================
+   6. INPUT STYLES
+   ============================================
+*/
+
+/**
+ * Generic input styling
+ * Applied to all <input> elements
+ */
+input {
+	background: var(--background-color3);
+	color: var(--text-color);
+	border-radius: var(--border-radius-input);
+	font-family: inherit;
+	font-size: var(--font-size);
+	transition:
+		background var(--transition),
+		color var(--transition),
+		border-color var(--transition),
+		box-shadow var(--transition);
+
+	/* Subtle inset shadow for "recessed" look */
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+	border: 1px solid transparent;
 }
 
-/* Style the dropdown options (limited browser support) */
-select option {
-    padding: var(--space-md);
-    background: var(--background-color1);
-    color: var(--primary-color);
+input::placeholder {
+	color: var(--text-muted);
+	font-style: italic;
 }
 
-/* Card Styles */
+@media (hover: hover) {
+	input:hover {
+		background: var(--ui-purple-light);
+		box-shadow: var(--shadow-inset);
+		border-color: var(--primary-color);
+	}
+}
+
+/* ============================================
+   7. DROPDOWN STYLES
+   ============================================
+   Styles for the custom ApiDropdown component.
+   These are global because the component uses
+   className strings rather than CSS modules.
+*/
+
+/* Visible name above each dropdown, in the panels' section title style */
+.dropdown-label {
+	margin: 0 0 6px 2px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--background-color3);
+}
+
+/**
+ * Dropdown trigger/button
+ */
+.custom-dropdown {
+	background-color: var(--background-color3);
+	color: var(--text-color);
+	border-radius: var(--border-radius);
+	font-size: var(--font-size);
+	cursor: pointer;
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	border: 1px solid transparent;
+	box-shadow: var(--shadow-default);
+	transition:
+		background-color var(--transition),
+		color var(--transition),
+		border-color var(--transition),
+		box-shadow var(--transition);
+	position: relative;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+/* Same as a button's hover, and kept while the list is open */
+.custom-dropdown.open {
+	background-color: var(--ui-purple-light);
+	border-color: var(--primary-color);
+}
+
+@media (hover: hover) {
+	.custom-dropdown:hover {
+		background-color: var(--ui-purple-light);
+		border-color: var(--primary-color);
+	}
+}
+
+/* Dropdown arrow icon */
+.dropdown-arrow {
+	display: flex;
+	align-items: center;
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.dropdown-arrow {
+		transition: transform var(--transition);
+	}
+}
+
+/* Rotate arrow when open */
+.custom-dropdown.open .dropdown-arrow {
+	transform: rotate(180deg);
+}
+
+/* Placeholder text styling */
+.custom-dropdown .placeholder {
+	color: var(--text-muted);
+	font-style: italic;
+}
+
+/* Loading: a grey shimmering block like the skeletons, the same size as the field */
+.custom-dropdown.loading {
+	background: linear-gradient(90deg, rgba(0, 0, 0, 0.09) 25%, rgba(0, 0, 0, 0.06) 50%, rgba(0, 0, 0, 0.09) 75%) 0 0 / 200% 100%;
+	box-shadow: none;
+	color: transparent;
+	pointer-events: none;
+}
+
+.custom-dropdown.loading .dropdown-arrow {
+	visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.custom-dropdown.loading {
+		animation: dropdown-shimmer 1.5s infinite;
+	}
+}
+
+@keyframes dropdown-shimmer {
+	0% {
+		background-position: 200% 0;
+	}
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+/* Error: readable, with a 2px red edge (the inset shadow adds the second pixel without moving anything) */
+.custom-dropdown.has-error {
+	border-color: var(--accent-red);
+	box-shadow: inset 0 0 0 1px var(--accent-red);
+	pointer-events: none;
+}
+
+/* Waiting on an earlier step, or nothing to pick: the light fill turns see-through, the text stays readable */
+.custom-dropdown.disabled {
+	background-color: rgba(250, 248, 245, 0.45);
+	box-shadow: none;
+	pointer-events: none;
+}
+
+.custom-dropdown.disabled .placeholder {
+	color: var(--text-color);
+}
+
+/* Wrapper for dropdown + error message */
+.dropdown-wrapper {
+	display: flex;
+	flex-direction: column;
+}
+
+/* One line under a field for hints, no results and errors */
+.dropdown-error,
+.dropdown-message {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 6px 0 0 2px;
+	color: var(--background-color3);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.35;
+}
+
+/**
+ * Dropdown options list
+ * Positioned absolutely below the trigger
+ */
+.dropdown-list {
+	position: absolute;
+	top: calc(100% + 4px);
+	left: -1px;
+	width: calc(100% + 2px);
+	background: var(--background-color3);
+	border-radius: var(--border-radius);
+	box-shadow: var(--shadow-focus);
+	z-index: 200;
+	max-height: 60vh;
+	overflow-y: auto;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	opacity: 0;
+	animation: dropdownFade 0.2s ease-out forwards;
+}
+
+@keyframes dropdownFade {
+	to {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	/* Animate in from slightly above */
+	.dropdown-list {
+		transform: translateY(-10px) scale(0.95);
+		animation-name: dropdownOpen;
+	}
+}
+
+@keyframes dropdownOpen {
+	to {
+		transform: translateY(0) scale(1);
+		opacity: 1;
+	}
+}
+
+/* Individual dropdown option */
+.dropdown-list li {
+	padding: var(--space-lg);
+	cursor: pointer;
+	transition: background var(--transition);
+	border-bottom: 1px solid var(--stat-line);
+}
+
+.dropdown-list li:last-child {
+	border-bottom: none;
+}
+
+/* Option content layout (text + checkmark, which takes the row's text color) */
+.dropdown-item {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.dropdown-item.selected {
+	font-weight: 600;
+}
+
+/* Mouse: a light purple tint, a clear step from the plain rows but lighter than the keyboard purple */
+@media (hover: hover) {
+	.dropdown-item:hover {
+		background: color-mix(in srgb, var(--ui-purple) 50%, var(--background-color3));
+	}
+}
+
+/* Keyboard: the solid purple, on the selected row too */
+.dropdown-item.focused {
+	background: var(--ui-purple);
+	color: var(--background-color3);
+}
+
+/* ============================================
+   8. CARD STYLES
+   ============================================
+*/
+
+/**
+ * Card background/container
+ * Used to group related content with subtle styling
+ */
 .cardback {
-    background: var(--background-color2);
-    box-shadow: var(--shadow-inset);
-    border-radius: var(--border-radius);
-    padding: var(--space-lg) var(--space-xl);
-    position: relative;
-    overflow: hidden;
+	background: var(--background-color2);
+	border-radius: var(--border-radius-big);
+	padding: var(--pad-panel);
+	margin-bottom: var(--gap-section);
+	position: relative;
 }
 
+.cardback.bg-transparent {
+	box-shadow: var(--shadow-inset-purple);
+}
+
+/**
+ * Individual card
+ * Interactive element with hover effects
+ */
 .card {
-    background: var(--background-color1);
-    box-shadow: var(--shadow-default);
-    border-radius: var(--border-radius);
-    margin: var(--space-lg) 0;
-    position: relative;
-    overflow: hidden;
+	background: var(--background-color3);
+	box-shadow: var(--shadow-default);
+	border-radius: var(--border-radius);
+	padding: var(--pad-card);
+	position: relative;
+	overflow: hidden;
+	cursor: pointer;
+	transition:
+		background var(--transition),
+		box-shadow var(--transition),
+		transform var(--transition);
+}
+
+@media (hover: hover) {
+	.card:hover {
+		box-shadow: var(--shadow-hover);
+		background: var(--ui-purple-light);
+	}
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.card:hover {
+		transform: translateY(-2px);
+	}
+}
+
+/* Pressed active state. Without motion it darkens whatever background the element has instead. */
+@media (prefers-reduced-motion: no-preference) {
+	:is(.card, .btn):active {
+		transform: scale(0.98);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:is(.card, .btn):active {
+		filter: brightness(0.95);
+	}
+}
+
+/* Card as link - reset link styles */
+a.card {
+	text-decoration: none;
+	color: inherit;
+}
+
+a.card:visited,
+a.card:hover,
+a.card:focus {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* ============================================
+   9. RESPONSIVE BREAKPOINTS
+   ============================================
+*/
+
+/* Desktop (1024px+) */
+@media (min-width: 1024px) {
+	.layout-content {
+		max-width: 800px;
+	}
+
+	.layout-footer {
+		text-align: initial;
+	}
+}
+
+/* Read by screen readers, not shown on screen */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Small status tags. Centered by layout, not by the text line, so it doesn't shift between pixels as it resizes.
+   The extra top padding and the 0.4px on the left move Sora's capitals to the measured middle
+   (the letter spacing also leaves 0.5px after the last letter). */
+.tag {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 1.5em;
+	padding: 0.18em var(--space-xs) 0 calc(var(--space-xs) + 0.4px);
+	font-family: var(--font-display);
+	font-size: var(--tag-size, 12px);
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: 0.5px;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: var(--background-color3);
+	background-color: var(--ui-purple-dark);
+	border-radius: var(--border-radius-label);
+}
+
+/* Black on gold (11.8:1). Dark text on a light background looks lighter, so it's heavier to match */
+.tag-win {
+	font-weight: 700;
+	color: var(--text-color);
+	background-color: var(--ui-gold);
+}
+
+.tag-live {
+	background-color: var(--text-color);
+}
+
+/* A colored flag from a panel's edge, sticking out past it with a darker fold underneath.
+   The wrapper holds the fold, since the clipped flag can't draw outside its own shape.
+   Set --flag-color on a parent. */
+.flag-wrap {
+	position: relative;
+	isolation: isolate;
+	display: inline-flex;
+	flex-shrink: 0;
+	margin-left: calc(-1 * (var(--pad-panel) + var(--flag-out)));
+}
+
+/* Starts 1px up, behind the flag, so the two always overlap at any zoom */
+.flag-wrap::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	top: calc(100% - 1px);
+	left: 0;
+	width: var(--flag-out);
+	height: calc(var(--flag-out) + 1px);
+	background: color-mix(in srgb, var(--flag-color) 55%, #000);
+	clip-path: polygon(0 0, 100% 0, 100% 100%, 0 1px);
+}
+
+.flag {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	padding: 0 calc(6px + var(--flag-slope)) 0 calc(var(--pad-panel) + var(--flag-out));
+	font-family: var(--font-display);
+	color: var(--background-color3);
+	background: var(--flag-color);
+	clip-path: polygon(0 0, 100% 0, calc(100% - var(--flag-slope)) 100%, 0 100%);
 }

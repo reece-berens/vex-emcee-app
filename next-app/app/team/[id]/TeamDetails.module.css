@@ -1,0 +1,180 @@
+/**
+ * Team Detail Page Styles (TeamDetails.module.css)
+ *
+ * Full-screen overlay for team details with:
+ * - Sticky top bar with blur backdrop for back button
+ * - Prev/next navigation with team number centered
+ * - Max-width content area for tablet/desktop
+ * - Accordion sections
+ */
+
+.page {
+	position: fixed;
+	inset: 0;
+	z-index: 300;
+	background: var(--background-color1);
+	overflow-y: auto;
+	scrollbar-gutter: stable both-edges;
+	scrollbar-width: thin;
+	scrollbar-color: var(--ui-purple) transparent;
+}
+
+/* ============================================
+   STICKY TOP BAR (with blur backdrop)
+   ============================================ */
+
+.topBar {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--space-lg) var(--page-edge);
+	padding-bottom: var(--space-xl);
+}
+
+.topBar::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	-webkit-backdrop-filter: blur(4px);
+	backdrop-filter: blur(4px);
+	-webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+	mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+	z-index: -1;
+}
+
+.backButton {
+	border-radius: var(--border-radius-pill);
+	padding: var(--space-sm);
+	aspect-ratio: 1;
+	box-shadow: var(--shadow-focus);
+}
+
+.backIcon {
+	position: relative;
+	left: -1px;
+}
+
+/* ============================================
+   SCROLLABLE CONTENT
+   ============================================ */
+
+.content {
+	max-width: 600px;
+	margin-inline: auto;
+	margin-bottom: var(--space-xl);
+}
+
+@media (min-width: 1024px) {
+	.content {
+		max-width: 800px;
+	}
+}
+
+/* ============================================
+   PREV/NEXT NAVIGATION
+   ============================================ */
+
+.navRow {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--space-md);
+	margin-bottom: var(--space-lg);
+	padding-inline: var(--page-edge);
+}
+
+.navButton {
+	font-size: var(--font-size-sm);
+}
+
+.navButton[aria-disabled="true"] {
+	background-color: var(--background-color3);
+	color: var(--text-muted);
+	opacity: 0.6;
+	box-shadow: none;
+	pointer-events: none;
+}
+
+.navTeamNumber {
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: var(--font-size-hero);
+	color: var(--text-color);
+}
+
+/* ============================================
+   TEAM HEADER
+   ============================================ */
+
+.teamHeader {
+	margin-bottom: var(--space-xl);
+	padding-inline: var(--page-edge);
+}
+
+.teamName {
+	font-size: var(--font-size-lg);
+	color: var(--text-color);
+	margin-bottom: var(--space-xs);
+	overflow-wrap: break-word;
+}
+
+.teamLocation {
+	font-size: var(--font-size-sm);
+	color: var(--text-muted);
+}
+
+/* ============================================
+   SECTION WRAPPER (wraps accordions)
+   ============================================ */
+.sectionWrapper {
+	padding-inline: var(--page-edge);
+}
+
+
+/* ============================================
+   SKELETON LOADING
+   ============================================ */
+
+.skeleton {
+	background: linear-gradient(90deg, rgba(0, 0, 0, 0.09) 25%, rgba(0, 0, 0, 0.06) 50%, rgba(0, 0, 0, 0.09) 75%);
+	background-size: 200% 100%;
+	border-radius: var(--border-radius);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.skeleton,
+	.skeletonCard {
+		animation: shimmer 1.5s infinite;
+	}
+}
+
+.skeletonText {
+	display: inline-block;
+	height: 1em;
+	vertical-align: middle;
+}
+
+.skeletonCard {
+	background: linear-gradient(90deg, rgba(0, 0, 0, 0.09) 25%, rgba(0, 0, 0, 0.06) 50%, rgba(0, 0, 0, 0.09) 75%) 0 0 / 200% 100%;
+	box-shadow: none;
+}
+
+.skeletonCard * {
+	visibility: hidden;
+}
+
+.skeletonAccordions svg {
+	display: none;
+}
+
+@keyframes shimmer {
+	0% {
+		background-position: 200% 0;
+	}
+	100% {
+		background-position: -200% 0;
+	}
+}
