@@ -20,6 +20,7 @@ import type { ReactNode } from "react";
 import BottomNav from "./components/BottomNav";
 import AppWrapper from "./components/AppWrapper";
 import { Sora } from "next/font/google";
+import { SITE_DESCRIPTION } from "./lib/site";
 
 // Sora is a variable font, so one file covers every weight the app uses
 const sora = Sora({
@@ -29,8 +30,16 @@ const sora = Sora({
 
 /** Next.js metadata - used for <title> and <meta> tags */
 export const metadata: Metadata = {
+	// Shared links need the preview image's full address
+	metadataBase: new URL("https://vex-emcee.vercel.app"),
 	title: "VEX Emcee",
-	description: "Description in progress.",
+	description: SITE_DESCRIPTION,
+	openGraph: {
+		title: "VEX Emcee",
+		description: SITE_DESCRIPTION,
+		type: "website",
+	},
+	twitter: { card: "summary_large_image" },
 };
 
 /**
