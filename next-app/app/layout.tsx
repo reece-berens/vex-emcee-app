@@ -15,7 +15,7 @@
  */
 
 import "./globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import BottomNav from "./components/BottomNav";
 import AppWrapper from "./components/AppWrapper";
@@ -40,6 +40,21 @@ export const metadata: Metadata = {
 		type: "website",
 	},
 	twitter: { card: "summary_large_image" },
+	// From the home screen the app draws under the status bar itself, so iOS adds no bar of its own
+	appleWebApp: {
+		capable: true,
+		title: "VEX Emcee",
+		statusBarStyle: "black-translucent",
+	},
+	// Next writes the generic mobile-web-app-capable tag; older iOS only applies the status bar style with Apple's
+	other: { "apple-mobile-web-app-capable": "yes" },
+};
+
+/** Edge to edge, with the safe-area padding in globals.css keeping content clear of the notch and home indicator */
+export const viewport: Viewport = {
+	width: "device-width",
+	initialScale: 1,
+	viewportFit: "cover",
 };
 
 /**

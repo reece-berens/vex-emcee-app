@@ -109,7 +109,10 @@
 	--space-lg: 1rem; /* 16px */
 	--space-xl: 1.5rem; /* 24px */
 
-	--page-edge: 14px;
+	--page-edge: max(14px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+	/* Space under the status bar and above the home indicator when the app draws edge to edge (0 in a browser tab) */
+	--safe-top: env(safe-area-inset-top, 0px);
+	--safe-bottom: env(safe-area-inset-bottom, 0px);
 	--pad-panel: 14px; /* --border-radius-big - --border-radius */
 	--pad-card: 16px;
 	--pad-box: 12px;
@@ -291,6 +294,36 @@ html {
 }
 
 /**
+ * Behind the status bar when the app runs from the home screen (0 tall anywhere else).
+ * iOS draws the clock in white, so this keeps the page gradient there, even over the cream match and team screens.
+ * Same layers as the page, sized to the whole screen so they line up with it. Below the loading overlay (400).
+ */
+.layout::before {
+	content: "";
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: var(--safe-top);
+	z-index: 350;
+	pointer-events: none;
+	background-image: inherit;
+	background-size:
+		100px 100px,
+		180vw 180vh,
+		160vw 160vh,
+		140vw 140vh,
+		100vw 100dvh;
+	background-position:
+		0 0,
+		-40vw -40vh,
+		-30vw -30vh,
+		-20vw -20vh,
+		0 0;
+	background-attachment: fixed;
+}
+
+/**
  * Fixed header. The title and the frosted background fade in separately as you scroll;
  * the background fades through --header-bg (0 to 1)
  */
@@ -299,9 +332,10 @@ html {
 	top: 0;
 	left: 0;
 	right: 0;
-	height: 22px; /* 54px total with the padding */
+	height: 22px; /* 54px total with the padding, plus the status bar */
 	color: var(--text-color);
 	padding: var(--space-lg);
+	padding-top: calc(var(--space-lg) + var(--safe-top));
 	text-align: center;
 	z-index: 100;
 	overflow: hidden;
@@ -359,7 +393,7 @@ html {
  */
 .layout-main {
 	padding-inline: var(--page-edge);
-	padding-top: 54px; /* Height of header */
+	padding-top: calc(54px + var(--safe-top)); /* Height of header */
 }
 
 /**

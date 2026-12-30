@@ -17,6 +17,7 @@
 	scrollbar-gutter: stable both-edges;
 	scrollbar-width: thin;
 	scrollbar-color: var(--ui-purple) transparent;
+	padding-bottom: var(--safe-bottom);
 }
 
 /* ============================================
@@ -31,6 +32,7 @@
 	align-items: center;
 	justify-content: space-between;
 	padding: var(--space-lg) var(--page-edge);
+	padding-top: calc(var(--space-lg) + var(--safe-top));
 	padding-bottom: var(--space-xl);
 }
 

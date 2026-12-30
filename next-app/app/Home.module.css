@@ -9,9 +9,9 @@
  * - mainEventSection: Event dropdown, Division dropdown, Continue button
  */
 
-/** Remove top padding for .layout-main on home page */
+/** Home has no header, so only the status bar space at the top */
 .homeMain {
-	padding-top: 0px;
+	padding-top: var(--safe-top);
 	padding-bottom: 45px; /* Offset for the exact size of the hero text h1 */
 	margin-block: auto;
 }

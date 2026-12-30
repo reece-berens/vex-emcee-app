@@ -35,6 +35,7 @@
 
 	border-top: 1px solid var(--primary-color-transparent);
 	transition: background var(--transition);
+	padding-bottom: var(--safe-bottom);
 }
 
 /* ============================================
@@ -115,7 +116,7 @@
 .pill {
 	position: absolute;
 	top: 0;
-	bottom: 0;
+	bottom: var(--safe-bottom);
 	left: 0;
 
 	/* Width set dynamically via inline style: 100% / numTabs */

@@ -275,7 +275,8 @@ export default function AppWrapper({ children, footer }: { children: ReactNode; 
 							ref={scrollContainerRef}
 							className="scroll-wrapper"
 						>
-							{!isDetailPage && <SampleDataNotice />}
+							{/* Home explains the sample data under its title instead */}
+							{!isDetailPage && !isHomePage && <SampleDataNotice />}
 							{!isHomePage && <Header scrollY={scrollY} />}
 							{children}
 						</div>
