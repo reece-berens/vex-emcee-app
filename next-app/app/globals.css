@@ -245,6 +245,11 @@ p {
    └─────────────────────────────┘
 */
 
+/** The page itself never scrolls, only .scroll-wrapper does */
+html {
+	overflow: hidden;
+}
+
 /**
  * Root layout container
  * - Full viewport height
@@ -255,6 +260,7 @@ p {
 	display: flex;
 	flex-direction: column;
 	height: 100vh;
+	height: 100dvh; /* The visible height; 100vh can be taller in iOS home screen apps */
 	font-family: var(--font-family);
 	font-variant-numeric: tabular-nums;
 	margin: 0 !important;
@@ -282,7 +288,6 @@ p {
 		center center;
 
 	background-attachment: fixed;
-	min-height: 100vh;
 }
 
 /**

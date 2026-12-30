@@ -16,6 +16,8 @@
 
 "use client";
 
+// Before Home.module.css, so the production build keeps the global styles first
+import "./globals.css";
 import styles from "./Home.module.css";
 import { useState, useEffect, useCallback } from "react";
 import ApiDropdown from "./components/ApiDropdown";

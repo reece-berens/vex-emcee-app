@@ -33,6 +33,8 @@
  */
 
 "use client";
+// Also imported in layout.tsx. Importing it here first keeps it ahead of component styles in production builds
+import "../globals.css";
 import { useRef, useState, useEffect, createContext, useContext } from "react";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { usePathname } from "next/navigation";
