@@ -90,7 +90,7 @@ namespace VEXEmcee.Logic.InternalLogic.MatchInfo
 						Definitions.Team teamInfo = teamData.FirstOrDefault(t => t.ID == team.ID);
 						if (teamInfo != null)
 						{
-							team.TeamLocator = $"{teamInfo.Organization} - {teamInfo.CityState_denorm}";
+							team.TeamLocator = Helpers.Team.Location(teamInfo.Organization, teamInfo.CityState_denorm);
 							team.TeamName = teamInfo.TeamName;
 						}
 					}
@@ -99,7 +99,7 @@ namespace VEXEmcee.Logic.InternalLogic.MatchInfo
 						Definitions.Team teamInfo = teamData.FirstOrDefault(t => t.ID == team.ID);
 						if (teamInfo != null)
 						{
-							team.TeamLocator = $"{teamInfo.Organization} - {teamInfo.CityState_denorm}";
+							team.TeamLocator = Helpers.Team.Location(teamInfo.Organization, teamInfo.CityState_denorm);
 							team.TeamName = teamInfo.TeamName;
 						}
 					}

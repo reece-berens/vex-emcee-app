@@ -1,0 +1,239 @@
+"use client";
+import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
+import Link from "next/link";
+import { useParams, useSearchParams } from "next/navigation";
+import ServerConnector from "../../serverConnector";
+import Accordion from "../../components/Accordion";
+import SampleDataNotice from "../../components/SampleDataNotice";
+import StatSections, { StatSectionsSkeleton } from "../../components/StatSections";
+import type { SkeletonSection } from "../../components/StatSections";
+import { isFirstEventOfSeason } from "../../lib/statSections";
+import styles from "./TeamDetails.module.css";
+
+type Team = VEXEmcee.API.Objects.TeamInfo;
+
+const barClass = `${styles.skeleton} ${styles.skeletonText}`;
+
+// Since the chevron is hidden, accordion title bars start where it was (20px icon + 4px gap)
+const CHEVRON_EM = 1.5;
+
+function Bar({ em }: { em: number }) {
+	return (
+		<span
+			className={barClass}
+			style={{ width: `${em}em` }}
+		/>
+	);
+}
+
+// A team with driver and programming skills runs
+const EVENT_SKELETON: SkeletonSection[] = [
+	{ title: 3.7, rows: [[2.5, 1.4], [3.7, 3], [4.2, 3.2], [4.3, 0.7]] },
+	{ title: 7.8, table: { columns: [1.7, 1.3, 1.4], rows: [[2.5, 0.7, 2, 1.4], [9.6, 1.6, 2.3, 1.6]] } },
+	{ title: 2.8, table: { columns: [5.5, 4.9], rows: [[3.1, 1.4, 0.7], [6.9, 1.4, 0.7]] } },
+	{ title: 7.1, rows: [[2.5, 2], [9.6, 2.3]] },
+];
+
+// When there's no team to go to this is an <a> with no href, which loses its link role, so role="link" adds it back
+function TeamNavLink({ href, children }: { href: string | null; children: ReactNode }) {
+	if (!href) {
+		return (
+			<a
+				className={`btn ${styles.navButton}`}
+				role="link"
+				aria-disabled="true"
+			>
+				{children}
+			</a>
+		);
+	}
+	return (
+		<Link
+			className={`btn ${styles.navButton}`}
+			href={href}
+		>
+			{children}
+		</Link>
+	);
+}
+
+export default function TeamDetail() {
+	const { id } = useParams<{ id: string }>();
+	const [team, setTeam] = useState<Team | null>(null);
+	const [loading, setLoading] = useState(true);
+	const [error, setError] = useState<string | null>(null);
+	const searchParams = useSearchParams();
+	const fromRoute = searchParams.get("from"); // returns "/match/abc" or null
+	const fromQuery = fromRoute ? "?from=" + fromRoute : "";
+	const prevHref = !loading && team?.PreviousTeamID ? `/team/${team.PreviousTeamID}${fromQuery}` : null;
+	const nextHref = !loading && team?.NextTeamID ? `/team/${team.NextTeamID}${fromQuery}` : null;
+
+	useEffect(() => {
+		const fetchTeam = async () => {
+			const result = await ServerConnector.GetTeamInfo({ TeamID: Number(id) });
+			if (result.Success && result.TeamInfo) {
+				setTeam(result.TeamInfo);
+			} else {
+				setError(result.ErrorMessage || "Failed to load team");
+			}
+			setLoading(false);
+		};
+		fetchTeam();
+	}, [id]);
+
+	// The season section only repeats This Event until the team has played somewhere else
+	const thisEvent = team?.Sections.find((s) => s.Name === "This Event");
+	const firstEvent = (section: Team["Sections"][number]) =>
+		section !== thisEvent && !!thisEvent && isFirstEventOfSeason(thisEvent.Display, section.Display);
+
+	return (
+		<div className={styles.page}>
+			{/* Sticky top bar with back button */}
+			<div className={styles.topBar}>
+				<Link
+					className={`btn ${styles.backButton}`}
+					href={fromRoute || "/teams"}
+					aria-label={fromRoute ? "Back to match" : "Back to teams"}
+				>
+					<svg
+						className={styles.backIcon}
+						fill="currentColor"
+						viewBox="0 0 24 24"
+						xmlns="http://www.w3.org/2000/svg"
+						aria-hidden="true"
+						height="24"
+						width="24"
+					>
+						<path
+							clipRule="evenodd"
+							fillRule="evenodd"
+							d="M7.72 12.53a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 1 1 1.06 1.06L9.31 12l6.97 6.97a.75.75 0 1 1-1.06 1.06l-7.5-7.5Z"
+						/>
+					</svg>
+				</Link>
+				<SampleDataNotice placement="inline" />
+			</div>
+
+			{/* Scrollable content area */}
+			<div className={styles.content}>
+				{/* Prev/Next navigation - always visible */}
+				<div className={styles.navRow}>
+					<TeamNavLink href={prevHref}>
+						<svg
+							fill="currentColor"
+							viewBox="0 0 24 24"
+							xmlns="http://www.w3.org/2000/svg"
+							aria-hidden="true"
+							height="16"
+							width="16"
+						>
+							<path
+								clipRule="evenodd"
+								fillRule="evenodd"
+								d="M7.72 12.53a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 1 1 1.06 1.06L9.31 12l6.97 6.97a.75.75 0 1 1-1.06 1.06l-7.5-7.5Z"
+							/>
+						</svg>
+						Prev
+					</TeamNavLink>
+					<h1 className={styles.navTeamNumber}>{loading ? <Bar em={4} /> : team?.Number}</h1>
+					<TeamNavLink href={nextHref}>
+						Next
+						<svg
+							fill="currentColor"
+							viewBox="0 0 24 24"
+							xmlns="http://www.w3.org/2000/svg"
+							aria-hidden="true"
+							height="16"
+							width="16"
+						>
+							<path
+								clipRule="evenodd"
+								fillRule="evenodd"
+								d="M16.28 11.47a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06-1.06L14.69 12 7.72 5.03a.75.75 0 0 1 1.06-1.06l7.5 7.5Z"
+							/>
+						</svg>
+					</TeamNavLink>
+				</div>
+
+				{loading && (
+					<>
+						<p
+							className="sr-only"
+							role="status"
+						>
+							Loading team
+						</p>
+
+						<div
+							aria-hidden="true"
+							inert
+						>
+							<div className={styles.teamHeader}>
+								<p className={styles.teamName}>
+									<Bar em={9} />
+								</p>
+								<p className={styles.teamLocation}>
+									<Bar em={21.3} />
+								</p>
+							</div>
+							<div className={`${styles.sectionWrapper} ${styles.skeletonAccordions}`}>
+								<Accordion
+									title={<Bar em={5.2 + CHEVRON_EM} />}
+									defaultOpen={true}
+								>
+									<StatSectionsSkeleton
+										sections={EVENT_SKELETON}
+										barClassName={barClass}
+										cardClassName={styles.skeletonCard}
+									/>
+								</Accordion>
+								<Accordion
+									title={
+										<>
+											<Bar em={13.75 + CHEVRON_EM} /> <Bar em={3.25} />
+										</>
+									}
+									defaultOpen={false}
+								>
+									{null}
+								</Accordion>
+							</div>
+						</div>
+					</>
+				)}
+
+				{error && (
+					<div className="messageSpan" style={{ textAlign: "center", marginTop: "var(--space-xl)" }}>
+						{error}
+					</div>
+				)}
+
+				{team && (
+					<>
+						{/* Team Header */}
+						<div className={styles.teamHeader}>
+							<p className={styles.teamName}>{team.TeamName}</p>
+							{team.Location && <p className={styles.teamLocation}>{team.Location}</p>}
+						</div>
+						<div className={styles.sectionWrapper}>
+							{/* Dynamic Sections as Accordions */}
+							{team.Sections.map((section, sectionIdx) => (
+								<Accordion
+									key={section.Order}
+									title={section.Name}
+									defaultOpen={sectionIdx === 0}
+								>
+									<StatSections
+										items={section.Display}
+										note={firstEvent(section) ? "First event this season" : undefined}
+									/>
+								</Accordion>
+							))}
+						</div>
+					</>
+				)}
+			</div>
+		</div>
+	);
+}

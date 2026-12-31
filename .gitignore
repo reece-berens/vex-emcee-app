@@ -60,7 +60,7 @@ node_modules/
 
 # Nextjs App gitignore:
 # dependencies
-/node_modules
+next-app/node_modules
 /.pnp
 .pnp.*
 .yarn/*
@@ -73,9 +73,14 @@ node_modules/
 /coverage
 
 # next.js
+next-app/.next/
+next-app/out/
 /.next/
 /out/
 next-app/.next
+
+# Node.js dependencies (for any location)
+node_modules/
 
 # production
 /build
@@ -92,6 +97,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
